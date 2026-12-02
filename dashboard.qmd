@@ -6,6 +6,7 @@ description: "Interactive annual and cumulative Delftia publication counts, geno
 
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="dashboard-heading">
+  <p class="page-eyebrow">Live Data · NCBI Taxon 80865 · Europe PMC &amp; ENA</p>
   <h1 id="dashboard-heading">Dashboard</h1>
   <p class="hero-subtitle">A live window into the growing body of <em>Delftia</em> research across public databases.</p>
 </section>

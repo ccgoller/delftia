@@ -6,6 +6,7 @@ description: "Explore Delftia through a visual presentation, course resources, t
 
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="learn-heading">
+  <p class="page-eyebrow">Education &amp; Citizen Science · Courses &amp; Guides</p>
   <h1 id="learn-heading">Learn</h1>
   <p class="hero-subtitle">Course resources, <em>The Delftia Book</em>, a visual science story, key terms, and interactive knowledge checks.</p>
 </section>

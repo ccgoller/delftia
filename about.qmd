@@ -7,6 +7,7 @@ page-layout: full
 
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="about-heading">
+  <p class="page-eyebrow">About · NC State University · Est. 2013</p>
   <h1 id="about-heading">About The Delftia Project</h1>
   <p class="hero-subtitle">
     A community of undergraduate researchers, citizen scientists, and educators

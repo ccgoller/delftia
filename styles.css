@@ -229,7 +229,7 @@ a:focus {
 #quarto-header,
 #quarto-footer,
 .page-footer,
-.hero-section,
+body.home .hero-section,
 .cta-section {
   color-scheme: dark;
   --page-text: var(--delftia-title-dark);
@@ -547,33 +547,32 @@ html body:not(.home) .hero-section h1 {
   color: var(--delftia-hero-accent);
 }
 
-/* ---- Buttons ---------------------------------------------- */
+/* ---- Buttons (aligned with Delftia Atlas) ----------------- */
 .btn-hero {
-  display: inline-block;
-  padding: 0.75rem 2rem;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 1rem;
-  text-decoration: none !important;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
-  margin: 0.4rem;
-  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0.65rem 1.45rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none !important;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  margin: 0.35rem;
+  min-height: 44px;
 }
 
 .btn-hero--compact {
-  padding: 0.55rem 1.4rem;
-  font-size: 0.9rem;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.88rem;
 }
 
 .hero-section--compact {
-  padding: 3.5rem 2rem 3rem;
+  padding: 2.25rem 0 1.75rem;
 }
 
 .hero-section--compact h1 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
 }
 
 .hero-section--compact .hero-subtitle {
@@ -586,37 +585,38 @@ html body:not(.home) .hero-section h1 {
 }
 
 .btn-hero:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(23, 23, 23, 0.14);
 }
 
 .btn-primary-hero {
-  background: linear-gradient(135deg, #FFC72C 0%, #FFE082 50%, #FFB81C 100%);
-  color: #000000 !important;
+  background: #E39E3D;
+  color: #171717 !important;
   font-weight: 700;
-  border: 1px solid #FFE082;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.35), 0 0 20px rgba(255, 199, 44, 0.35);
+  border: 1px solid #C98627;
+  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.08);
 }
 
 .btn-primary-hero:hover {
-  background: linear-gradient(135deg, #FFD54F 0%, #FFF9C4 50%, #FFC72C 100%);
-  color: #000000 !important;
-  box-shadow: 0 12px 28px rgba(0,0,0,0.45), 0 0 25px rgba(255, 218, 115, 0.5);
+  background: #D48B28;
+  color: #171717 !important;
+  border-color: #B5731D;
+  box-shadow: 0 3px 10px rgba(23, 23, 23, 0.14);
 }
 
 .btn-outline-hero {
   background: transparent;
-  color: #FFE082 !important;
-  font-weight: 700;
-  border: 2px solid #FFC72C;
-  box-shadow: inset 0 0 0 1px rgba(255, 199, 44, 0.25), 0 0 15px rgba(255, 199, 44, 0.15);
+  color: #FCE4C3 !important;
+  font-weight: 600;
+  border: 1.5px solid rgba(227, 158, 61, 0.75);
+  box-shadow: none;
 }
 
 .btn-outline-hero:hover {
-  background: rgba(255, 199, 44, 0.2);
+  background: rgba(227, 158, 61, 0.16);
   color: #FFFFFF !important;
-  border-color: #FFE082;
-  box-shadow: inset 0 0 0 1px rgba(255, 224, 130, 0.35), 0 0 20px rgba(255, 199, 44, 0.3);
+  border-color: #FFDA73;
+  box-shadow: none;
 }
 
 /* ---- Homepage discovery (Atlas field-guide aesthetic) ----- */
@@ -2295,16 +2295,15 @@ body.atlas-page main.content {
 }
 
 .atlas-toolbar {
-  background: linear-gradient(140deg, #171411 0%, #1f1914 60%, #14110e 100%);
-  color: var(--delftia-title-dark);
-  --page-text: var(--delftia-title-dark);
-  --page-text-secondary: var(--delftia-subtitle-dark);
-  --page-heading: #ffffff;
-  --page-link: var(--delftia-link-on-dark);
-  --page-link-hover: var(--delftia-link-hover-on-dark);
-  --delftia-focus: #FFDA73;
-  border-bottom: 3px solid #E39E3D;
+  background: var(--page-bg);
+  color: var(--page-text);
+  border-bottom: 1px solid var(--page-border);
   padding: 1.75rem clamp(1rem, 3vw, 2.25rem) 1.25rem;
+}
+
+.atlas-toolbar .atlas-eyebrow {
+  color: var(--page-accent);
+  margin: 0 0 0.5rem;
 }
 
 .atlas-toolbar-inner {
@@ -2318,22 +2317,22 @@ body.atlas-page main.content {
 }
 
 .atlas-toolbar-copy {
-  max-width: 720px;
+  max-width: 740px;
 }
 
 .atlas-toolbar h1 {
-  color: #ffffff;
-  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
-  margin: 0 0 0.4rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  color: var(--page-text);
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+  margin: 0 0 0.45rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .atlas-toolbar-subtitle {
-  color: var(--delftia-subtitle-dark);
+  color: var(--page-text-secondary);
   margin: 0;
   font-size: 0.98rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .atlas-toolbar-actions {
@@ -2343,11 +2342,23 @@ body.atlas-page main.content {
   gap: 0.5rem;
 }
 
+.atlas-toolbar .btn-outline-hero {
+  background: var(--page-surface);
+  color: var(--page-text) !important;
+  border: 1px solid var(--page-border);
+}
+
+.atlas-toolbar .btn-outline-hero:hover {
+  background: var(--page-bg-secondary);
+  color: var(--page-text) !important;
+  border-color: var(--page-decoration);
+}
+
 .atlas-jump-nav {
   max-width: 1400px;
   margin: 1.15rem auto 0;
   padding-top: 0.9rem;
-  border-top: 1px solid rgba(255, 218, 115, 0.2);
+  border-top: 1px solid var(--page-border);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2356,38 +2367,38 @@ body.atlas-page main.content {
 
 .atlas-jump-label {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--delftia-subtitle-dark);
+  color: var(--page-text-secondary);
   margin-right: 0.25rem;
 }
 
 .atlas-jump-btn {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  padding: 0.42rem 0.85rem;
-  min-height: 38px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 218, 115, 0.4);
-  background: rgba(255, 255, 255, 0.06);
-  color: #FCE4C3;
+  padding: 0.4rem 0.85rem;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--page-border);
+  background: var(--page-surface);
+  color: var(--page-text);
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .atlas-jump-btn:hover,
 .atlas-jump-btn:focus-visible {
-  background: rgba(255, 218, 115, 0.2);
-  color: #ffffff;
-  border-color: #FFDA73;
+  background: var(--page-chip-bg);
+  color: var(--page-text);
+  border-color: var(--page-decoration);
 }
 
 .atlas-jump-btn.is-active {
-  background: #FFC72C;
-  color: #171411;
-  border-color: #FFE082;
+  background: #E39E3D;
+  color: #171717;
+  border-color: #C98627;
   font-weight: 600;
 }
 
@@ -2403,7 +2414,7 @@ body.atlas-page main.content {
   overflow: hidden;
   border: 1px solid var(--page-border);
   background: #FAFAF7;
-  box-shadow: 0 4px 20px var(--page-shadow-color);
+  box-shadow: 0 2px 12px var(--page-shadow-color);
 }
 
 .atlas-frame {
@@ -2428,6 +2439,172 @@ body.atlas-page main.content {
   text-align: center;
   font-size: 0.92rem;
   color: var(--page-text-secondary);
+}
+
+/* ---- Atlas Editorial Style for Interior Pages -------------- */
+.page-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--page-accent);
+  margin: 0 0 0.65rem;
+}
+
+body:not(.home) .hero-section {
+  background: var(--page-bg);
+  color: var(--page-text);
+  text-align: left;
+  padding: 2.25rem 0 1.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--page-border);
+  overflow: visible;
+}
+
+body:not(.home) .hero-section::before,
+body:not(.home) .hero-section::after,
+body:not(.home) .hero-section h1::after {
+  display: none;
+  content: none;
+}
+
+body:not(.home) .hero-section h1 {
+  color: var(--page-text);
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.85rem;
+  text-shadow: none;
+}
+
+body:not(.home) .hero-section .hero-subtitle {
+  color: var(--page-text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0;
+  text-shadow: none;
+}
+
+body:not(.home) .hero-section .hero-subtitle em {
+  color: var(--page-text);
+}
+
+/* Clean Atlas hairline cards across all pages */
+.feature-card,
+.news-card,
+.team-card,
+.timeline-card,
+.ref-list li {
+  border: 1px solid var(--page-border);
+  border-top: 1px solid var(--page-border);
+  border-left: 1px solid var(--page-border);
+  box-shadow: 0 1px 2px var(--page-shadow-color);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.feature-card:hover,
+.news-card:hover,
+.team-card:hover,
+.timeline-card:hover,
+.ref-list li:hover {
+  border-color: var(--page-decoration);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--page-hover-shadow-color);
+}
+
+/* Left-aligned editorial cards on interior pages (matching Atlas) */
+body:not(.home) .card-grid > .feature-card {
+  max-width: none;
+  text-align: left;
+  padding: 1.5rem 1.5rem;
+}
+
+body:not(.home) .feature-card .card-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.45rem;
+  border-radius: 10px;
+  border: 1px solid var(--page-border);
+  margin-bottom: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  html:not([data-reading-focus="true"]) body:not(.home) .card-grid:has(> .feature-card:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Monospace tag chips & metadata badges */
+.tag-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--page-border);
+  background: var(--page-chip-bg);
+  color: var(--page-accent);
+  padding: 0.22rem 0.65rem;
+}
+
+.news-card-date,
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+/* Crisp Atlas-style squircle avatar on People page */
+.team-card {
+  text-align: left;
+  padding: 1.5rem;
+}
+
+.team-card .team-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: #171717;
+  color: #E39E3D;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}
+
+html[data-theme="dark"] .team-card .team-avatar {
+  background: #E39E3D;
+  color: #171717;
+}
+
+/* Clean framed spotlights, citations, and references */
+.research-spotlight--alt {
+  border: 1px solid var(--page-border);
+}
+
+.ref-list li {
+  color: var(--page-text);
+  padding: 1.15rem 1.4rem;
+}
+
+.reference-note,
+.archive-note {
+  border: 1px solid var(--page-border);
+  border-left: 3px solid var(--page-decoration);
+  border-radius: 10px;
+}
+
+/* Restrained Atlas-style CTA band */
+.cta-section,
+body.home .cta-section {
+  background: #171411;
+  border-top: 1px solid var(--page-border);
+  padding: 3.25rem 2rem;
+}
+
+.cta-section h2 {
+  text-shadow: none;
+  letter-spacing: -0.02em;
 }
 
 html[data-reading-focus="true"] .atlas-card-grid {
