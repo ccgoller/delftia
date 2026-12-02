@@ -1,12 +1,12 @@
 ---
 title: ""
 pagetitle: "Genome Comparison"
-description: "Select two Delftia genome assemblies to compare their reported features, or explore a published strain comparison."
+description: "Select two Delftia genome assemblies to compare their reported features, explore a published strain comparison, and check your understanding."
 ---
 
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="genome-comparison-heading">
-  <h1 id="genome-comparison-heading">Compare Delftia Genomes</h1>
+  <h1 id="genome-comparison-heading">Compare <em>Delftia</em> Genomes</h1>
   <p class="hero-subtitle">Select two <em>Delftia</em> genome assemblies and compare their reported features.</p>
 </section>
 ```
@@ -48,31 +48,107 @@ These are database-reported assembly statistics, not a sequence alignment, avera
 
 ## Published example: MTQ3 and HA60
 
-The table summarizes features reported in the genome announcements for strains MTQ3 and HA60. Both are *D. tsuruhatensis*, not representatives of every strain in the species.
+The table summarizes features reported in the genome announcements for strains MTQ3 ([Hou et al., 2015](#gc-ref-hou)) and HA60 ([Wang et al., 2024](#gc-ref-wang)). Both are *D. tsuruhatensis*, not representatives of every strain in the species.
 
 ::: {#genome-comparison-table .genome-comparison-table-wrap role="region" aria-label="Genome feature comparison" tabindex="0"}
 
 | Feature | MTQ3 | HA60 |
 |:--|:--|:--|
-| Genome status | Draft genome | Complete genome; circular chromosome |
+| Genome status | Draft genome (12 scaffolds) | Complete genome; circular chromosome |
 | Genome length | 6.27 Mb | 6,922,195 bp (about 6.92 Mb) |
 | G+C content | 66.79% | 66.45% |
-| Isolation context | Tobacco rhizosphere | Commercial nano-hydroxyapatite product |
-| Published focus | Described in its genome announcement as a plant growth-promoting rhizobacterium | Genome sequence report for a strain isolated from a nano-hydroxyapatite product |
+| Isolation context | Tobacco rhizosphere (Guizhou, China) | Commercial nano-hydroxyapatite product |
+| Published focus | Described in its genome announcement as a plant growth-promoting rhizobacterium with antimicrobial activity | Complete chromosome sequence report for a strain isolated from a nano-hydroxyapatite product |
 | GenBank sequence | [LCZH01000000](https://www.ncbi.nlm.nih.gov/nuccore/LCZH01000000) | [CP135236.1](https://www.ncbi.nlm.nih.gov/nuccore/CP135236.1) |
 
 :::
 
 ### What the publications report
 
-Hou et al. (2015) reported the MTQ3 draft genome and described the tobacco-rhizosphere isolate as a plant growth-promoting rhizobacterium with antimicrobial activity. A follow-up comparative-genomics study by Guo et al. (2016) compared MTQ3 with related *Delftia* strains and used gene knockouts to show that three nonribosomal peptide synthetase genes are involved in siderophore production. These findings suggest a potential role in iron acquisition and microbial interactions; they do not establish that every *Delftia* strain has the same traits.
+[Hou et al. (2015)](#gc-ref-hou) reported the MTQ3 draft genome and described the tobacco-rhizosphere isolate as a plant growth-promoting rhizobacterium with antimicrobial activity. A follow-up comparative-genomics study by [Guo et al. (2016)](#gc-ref-guo) compared MTQ3 with related *Delftia* strains and used gene knockouts to show that three nonribosomal peptide synthetase genes are involved in siderophore production. These findings suggest a potential role in iron acquisition and microbial interactions; they do not establish that every *Delftia* strain has the same traits.
 
-Wang et al. (2024) reported HA60 as a complete circular genome from a strain isolated from a commercial nano-hydroxyapatite product. The study deposited the chromosome sequence and provides a genome reference for that isolate; its origin alone does not demonstrate that HA60 makes or degrades the product.
+[Wang et al. (2024)](#gc-ref-wang) reported HA60 as a complete circular genome from a strain isolated from a commercial nano-hydroxyapatite product. The study deposited the chromosome sequence and provides a genome reference for that isolate; its origin alone does not demonstrate that HA60 makes or degrades the product.
+
+```{=html}
+<section class="knowledge-check" aria-labelledby="gc-kc-heading" data-knowledge-check>
+  <div class="kc-header">
+    <h2 id="gc-kc-heading">Knowledge Check: Interpreting Genome Comparisons</h2>
+    <p class="kc-intro">Test your ability to interpret assembly statistics and published genome announcements accurately.</p>
+  </div>
+
+  <form class="kc-form" novalidate>
+    <fieldset class="kc-question" data-kc-question data-correct="b">
+      <legend class="kc-legend">1. What does comparing two assemblies in the tool above provide?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="gc-kc-q1" value="a">
+          <span>A full whole-genome sequence alignment and average nucleotide identity (ANI) score</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="gc-kc-q1" value="b">
+          <span>Side-by-side database-reported assembly statistics (such as length, G+C content, contigs, and assembly level) that depend on how each genome was sequenced and assembled</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="gc-kc-q1" value="c">
+          <span>Proof that both strains perform the exact same metabolic functions in nature</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> Side-by-side database-reported assembly statistics (such as length, G+C content, contigs, and assembly level) that depend on how each genome was sequenced and assembled.</p>
+          <p>Assembly summaries from NCBI Datasets are a helpful starting point, not a standardized reannotation or ANI alignment. Separate studies (like <a href="#gc-ref-hou">Hou et al., 2015</a> and <a href="#gc-ref-wang">Wang et al., 2024</a>) use different sequencing technologies and assemblers.</p>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset class="kc-question" data-kc-question data-correct="c">
+      <legend class="kc-legend">2. Strain HA60 was isolated from a commercial nano-hydroxyapatite product. What can we safely conclude from that isolation context alone?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="gc-kc-q2" value="a">
+          <span>HA60 manufactures commercial nano-hydroxyapatite at industrial scale.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="gc-kc-q2" value="b">
+          <span>Every <em>D. tsuruhatensis</em> strain has a 6.92 Mb circular genome.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="gc-kc-q2" value="c">
+          <span>Isolation context tells us where the strain was found and provides a reference genome, but does not by itself prove that HA60 makes or degrades the product.</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> Isolation context tells us where the strain was found and provides a reference genome, but does not by itself prove that HA60 makes or degrades the product.</p>
+          <p>Experimental testing — such as the gene-knockout siderophore assays performed by <a href="#gc-ref-guo">Guo et al. (2016)</a> on MTQ3 — is needed to confirm predicted functions beyond sequence reports (<a href="#gc-ref-wang">Wang et al., 2024</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+  </form>
+
+  <div class="kc-footer">
+    <button type="button" class="btn btn-primary kc-check-all" hidden>Check all answers</button>
+    <button type="button" class="btn btn-outline-primary kc-reset" hidden>Reset quiz</button>
+    <p class="kc-score" role="status" aria-live="polite"></p>
+  </div>
+</section>
+<script src="knowledge-check.js" defer></script>
+```
 
 ## Sources
 
-- Draft Genome Sequence of *Delftia tsuruhatensis* MTQ3, a Strain of Plant Growth-Promoting Rhizobacterium Isolated from Tobacco Rhizosphere (2015). [Read the PubMed record](https://pubmed.ncbi.nlm.nih.gov/26251486/).
-- Guo H, Yang Y, Liu K, et al. 2016. Comparative Genomic Analysis of *Delftia tsuruhatensis* MTQ3 and the Identification of Functional NRPS Genes for Siderophore Production. [Read the article](https://doi.org/10.1155/2016/3687619).
-- Complete genome sequence of *Delftia tsuruhatensis* strain HA60 isolated from a commercial nano-hydroxyapatite product (2024). [Find the article on PubMed](https://pubmed.ncbi.nlm.nih.gov/?term=10.1128%2Fmra.00171-24) · [Read the full text in PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC11237730/) · [DOI: 10.1128/mra.00171-24](https://doi.org/10.1128/mra.00171-24).
+- <span id="gc-ref-hou">Hou Q, Wang C, Guo H, et al. 2015. Draft genome sequence of *Delftia tsuruhatensis* MTQ3, a strain of plant growth-promoting rhizobacterium with antimicrobial activity. *Genome Announc*. 3(4):e00822-15. [DOI: 10.1128/genomeA.00822-15](https://doi.org/10.1128/genomeA.00822-15) · [Read the PubMed record](https://pubmed.ncbi.nlm.nih.gov/26251486/).</span>
+- <span id="gc-ref-guo">Guo H, Yang Y, Liu K, Xu W, Gao J, Duan H, Du B, Ding Y, Wang C. 2016. Comparative genomic analysis of *Delftia tsuruhatensis* MTQ3 and the identification of functional NRPS genes for siderophore production. *BioMed Res Int*. 2016:3687619. [Read the article](https://doi.org/10.1155/2016/3687619).</span>
+- <span id="gc-ref-wang">Wang SX, Park M, Kim SG. 2024. Complete genome sequence of *Delftia tsuruhatensis* strain HA60 isolated from a commercial hydroxyapatite nano-particle product (nano-hydroxyapatite). *Microbiol Resour Announc*. 13(6):e00171-24. [View HA60 on PubMed](https://pubmed.ncbi.nlm.nih.gov/38700346/) · [Read the full text in PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC11237730/) · [DOI: 10.1128/mra.00171-24](https://doi.org/10.1128/mra.00171-24).</span>
 
 Genome sizes, G+C percentages, assembly status, isolation contexts, and descriptions above are reported by the cited articles. Accession links point to the deposited sequences. The studies used separate sequencing and annotation methods and are not a standardized reanalysis; differences should not be interpreted as species-wide traits.

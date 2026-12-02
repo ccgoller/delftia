@@ -243,6 +243,7 @@ jobs:
             "dashboard-genome-comparison.html"
             "learn.html"
             "dashboard.js"
+            "knowledge-check.js"
             "styles.css"
           )
           mismatched_paths=()

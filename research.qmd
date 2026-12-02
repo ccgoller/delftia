@@ -1,17 +1,17 @@
 ---
 title: ""
 pagetitle: "Research"
-description: "Explore Delftia research projects in microbiology, genomics, and community science."
+description: "Explore Delftia research projects in hands-on microbiology, comparative genomics, small-molecule chassis biology, and community science."
 ---
 
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="research-heading">
   <h1 id="research-heading">Research</h1>
-  <p class="hero-subtitle">Projects connecting microbiology, genomics, and community science.</p>
+  <p class="hero-subtitle">Projects connecting microbiology, comparative genomics, small-molecule chemistry, and community science.</p>
 </section>
 ```
 
-Our research connects undergraduate learning with questions about the biology and applications of *Delftia acidovorans*.
+Our research connects undergraduate inquiry with peer-reviewed questions about the biology, lineage diversity, and applied potential of *Delftia* species ([Riley et al., 2020](#res-ref-riley); [Sai et al., 2026](#res-ref-sai)).
 
 ## Projects
 
@@ -19,7 +19,7 @@ Our research connects undergraduate learning with questions about the biology an
 ::: {.feature-card}
 ### Hands-on Microbiology
 
-Students in MB 360 and LSC 170 investigate *Delftia* through laboratory work, spot-plate assays, and analysis of scientific publications.
+Students in MB 360, LSC 170, and interdisciplinary courses investigate *Delftia* through culturing, spot-plate assays, high-throughput qPCR screening, and structured literature analysis ([Riley et al., 2020](#res-ref-riley); [Spence et al., 2025](#res-ref-spence)).
 
 [Explore student projects](news.qmd)
 :::
@@ -27,28 +27,116 @@ Students in MB 360 and LSC 170 investigate *Delftia* through laboratory work, sp
 ::: {.feature-card}
 ### Genomics and Bioinformatics
 
-Explore *Delftia* sequences using BLAST and comparative genomics to investigate the organism's biology and environmental capabilities.
+Using BLAST, comparative genomics, and cloud-based KBase metagenomics workflows, students investigate sequence diversity across *Delftia* strains and reconstruct metagenome-assembled genomes (MAGs) ([Riley et al., 2020](#res-ref-riley); [Whitham & Goller, 2026](#res-ref-whitham)).
 
 [Browse the genomes dashboard](dashboard.qmd#latest-genomes)
 :::
 
 ::: {.feature-card}
-### Gold Recovery and E-Waste
+### Gold Biomineralization &amp; Small-Molecule Chassis
 
-Literature-based projects examine *Delftia*'s gold-biomineralizing abilities and their potential relevance to sustainable biotechnology.
+Research and literature reviews examine how characterized *Delftia* strains secrete small molecules — including delftibactin for Au(III) detoxification in *D. acidovorans* and harmane in *D. tsuruhatensis* TC1 — while testing where strain-resolved evidence supports or limits translation ([Johnston et al., 2013](#res-ref-johnston); [Sai et al., 2026](#res-ref-sai)).
 
 [Browse publications](references.qmd)
 :::
 
 ::: {.feature-card}
-### Citizen Science and Communication
+### Citizen Science, Clinical Context &amp; Communication
 
-Community annotation and WikiEDU projects help make research about *Delftia*, including its environmental roles and occurrence in clinical reports, more accessible.
+Campus sampling, Hypothes.is article annotation, and WikiEDU editing broaden access to research on *Delftia*'s environmental habitats and clinical relevance as an opportunistic pathogen ([McNeill et al., 2015](#res-ref-mcneill); [Spence et al., 2025](#res-ref-spence)).
 
 [See community and student contributions](news.qmd)
 :::
 :::
 
+```{=html}
+<section class="knowledge-check" aria-labelledby="research-kc-heading" data-knowledge-check>
+  <div class="kc-header">
+    <h2 id="research-kc-heading">Knowledge Check: Research Methods &amp; Evidence</h2>
+    <p class="kc-intro">Check your understanding of how the Delftia Project evaluates microbial traits and metagenomic data.</p>
+  </div>
+
+  <form class="kc-form" novalidate>
+    <fieldset class="kc-question" data-kc-question data-correct="a">
+      <legend class="kc-legend">1. In Sai et al. (2026), what does evaluating <em>Delftia</em> as a “small-molecule chassis” emphasize?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="res-kc-q1" value="a">
+          <span>Testing strain-resolved evidence — community persistence, niche retention, measurable extracellular activity, and genetic basis — rather than assuming all <em>Delftia</em> share the same traits.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="res-kc-q1" value="b">
+          <span>Assuming every <em>Delftia</em> species is automatically safe and identical for industrial deployment.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="res-kc-q1" value="c">
+          <span>Studying only gold precipitation and ignoring other secreted metabolites such as harmane.</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> Testing strain-resolved evidence — community persistence, niche retention, measurable extracellular activity, and genetic basis — rather than assuming all <em>Delftia</em> share the same traits.</p>
+          <p>Sai, Hoyek, and Goller (2026) emphasize that small-molecule traits are lineage- and strain-specific and that some <em>Delftia</em> lineages are represented among opportunistic clinical isolates, requiring careful, case-by-case evaluation (<a href="#res-ref-sai">Sai et al., 2026</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset class="kc-question" data-kc-question data-correct="b">
+      <legend class="kc-legend">2. In the KBase metagenomics case study described by Whitham &amp; Goller (2026), what happens when students mine real environmental metagenomes for <em>Delftia</em> MAGs?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="res-kc-q2" value="a">
+          <span>Every environmental dataset always yields a 100% complete <em>Delftia</em> genome on the first try.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="res-kc-q2" value="b">
+          <span>Students test multiple assembly tools and sometimes find no <em>Delftia</em> MAGs — reflecting authentic scientific discovery and teaching the assumptions behind bioinformatics pipelines.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="res-kc-q2" value="c">
+          <span>Students skip reading primary literature and rely solely on automated output without interpretation.</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> Students test multiple assembly tools and sometimes find no <em>Delftia</em> MAGs — reflecting authentic scientific discovery and teaching the assumptions behind bioinformatics pipelines.</p>
+          <p>Pairing guided KBase narratives with collaborative annotation of primary bioinformatics articles strengthens conceptual understanding of how metagenome-assembled genomes are built and interpreted (<a href="#res-ref-whitham">Whitham &amp; Goller, 2026</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+  </form>
+
+  <div class="kc-footer">
+    <button type="button" class="btn btn-primary kc-check-all" hidden>Check all answers</button>
+    <button type="button" class="btn btn-outline-primary kc-reset" hidden>Reset quiz</button>
+    <p class="kc-score" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="site-sources" aria-labelledby="res-sources-heading">
+  <h2 id="res-sources-heading">Sources Cited on This Page</h2>
+  <ol>
+    <li id="res-ref-johnston">Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. 2013. Gold biomineralization by a metallophore from a gold-associated microbe. <em>Nat Chem Biol</em>. 9(4):241–243. <a href="https://doi.org/10.1038/nchembio.1179">doi:10.1038/nchembio.1179</a>.</li>
+    <li id="res-ref-mcneill">McNeill RM, DeFoor WM, Goller CC, Ott LE. 2015. <em>Delftia</em> spp. elicit a pro-inflammatory response in monocytes. <em>J Young Investigators</em>. 29 (November 2015). <a href="https://www.jyi.org/2015-november/2017/3/22/new">Read article at JYI</a>.</li>
+    <li id="res-ref-riley">Riley NG, Goller CC, Leggett ZH, Lewis DM, Ciccone K, Dunn RR. 2020. Catalyzing rapid discovery of gold-precipitating bacterial lineages with university students. <em>PeerJ</em>. 8:e8925. <a href="https://doi.org/10.7717/peerj.8925">doi:10.7717/peerj.8925</a>.</li>
+    <li id="res-ref-spence">Spence PL, Goller C, Riley N, Norman D, Leggett Z. 2025. Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum. <em>J Microbiol Biol Educ</em>. 26(1):e00088-24. <a href="https://doi.org/10.1128/jmbe.00088-24">doi:10.1128/jmbe.00088-24</a>.</li>
+    <li id="res-ref-sai">Sai P, Hoyek A, Goller CC. 2026. <em>Delftia</em> as a small-molecule chassis: lessons from delftibactin and harmane. <em>Appl Environ Microbiol</em>. 92(5):e00277-25. <a href="https://doi.org/10.1128/aem.00277-25">doi:10.1128/aem.00277-25</a>.</li>
+    <li id="res-ref-whitham">Whitham JM, Goller CC. 2026. Improving knowledge of metagenome-assembled genomes (MAGs) through bioinformatics and article annotation. <em>J Microbiol Biol Educ</em>. 27(1):e00226-25. <a href="https://doi.org/10.1128/jmbe.00226-25">doi:10.1128/jmbe.00226-25</a>.</li>
+  </ol>
+</section>
+<script src="knowledge-check.js" defer></script>
+```
+
 ## Explore and Participate
 
-Follow the [latest publications](dashboard.qmd#latest-publications), meet our [people](people.qmd), or [get involved](about.qmd#get-involved).
+Follow the [latest publications](dashboard.qmd#latest-publications), compare [published genomes](dashboard-genome-comparison.qmd), meet our [people](people.qmd), or [get involved](about.qmd#get-involved).

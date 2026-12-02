@@ -61,6 +61,18 @@ html[data-theme="light"] {
   --delftia-link-hover-on-dark: #FCE4C3; /* brighter orange on hover  */
   --delftia-link-visited-on-dark: #E8954B; /* muted orange visited     */
   
+  /* Knowledge check semantic feedback tokens (WCAG AAA contrast) */
+  --kc-correct-bg:     #EEF7F0;
+  --kc-correct-border: #1E6B38;
+  --kc-correct-text:   #13381F;
+  --kc-incorrect-bg:   #FDF1EE;
+  --kc-incorrect-border:#9E2A2B;
+  --kc-incorrect-text: #4A1212;
+  --kc-prompt-bg:      #FAF7F0;
+  --kc-prompt-border:  #704A1F;
+  --kc-prompt-text:    #1a1208;
+  --kc-feedback-link:  #5A3A15;
+
   /* Spacing & Timing */
   --card-radius:       12px;
   --transition-fast:   0.2s ease;
@@ -91,6 +103,16 @@ html[data-theme="dark"] {
   --page-button-text:  #1a1410;
   --page-button-hover: #F4A854;
   --delftia-focus:     #FFDA73;
+  --kc-correct-bg:     #14261B;
+  --kc-correct-border: #6EE7A0;
+  --kc-correct-text:   #E6F9ED;
+  --kc-incorrect-bg:   #2E1616;
+  --kc-incorrect-border:#F89696;
+  --kc-incorrect-text: #FDECEC;
+  --kc-prompt-bg:      #2B2118;
+  --kc-prompt-border:  #F4A854;
+  --kc-prompt-text:    #F5E6D3;
+  --kc-feedback-link:  #FFDA73;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -118,12 +140,23 @@ html[data-theme="dark"] {
     --page-button-text:  #1a1410;
     --page-button-hover: #F4A854;
     --delftia-focus:     #FFDA73;
+    --kc-correct-bg:     #14261B;
+    --kc-correct-border: #6EE7A0;
+    --kc-correct-text:   #E6F9ED;
+    --kc-incorrect-bg:   #2E1616;
+    --kc-incorrect-border:#F89696;
+    --kc-incorrect-text: #FDECEC;
+    --kc-prompt-bg:      #2B2118;
+    --kc-prompt-border:  #F4A854;
+    --kc-prompt-text:    #F5E6D3;
+    --kc-feedback-link:  #FFDA73;
   }
 }
 
 /* ---- Base Typography & HTML -------------------------------------- */
-html {
-  color-scheme: light;
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
   --bs-body-bg: var(--page-bg);
   --bs-body-color: var(--page-text);
   --bs-secondary-color: var(--page-text-secondary);
@@ -131,6 +164,10 @@ html {
   --bs-link-color: var(--page-link);
   --bs-link-hover-color: var(--page-link-hover);
   --bs-border-color: var(--page-border);
+}
+
+html {
+  color-scheme: light;
   scroll-behavior: smooth;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
@@ -360,29 +397,13 @@ a:focus {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid var(--delftia-focus);
   outline-offset: 3px;
-}
-
-/* Improved skip link styling for accessibility */
-.skip-link {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  background: var(--delftia-gold);
-  color: white;
-  padding: 8px;
-  text-decoration: none;
-  z-index: 100;
-  font-weight: 600;
-  border-radius: 4px;
-}
-
-.skip-link:focus {
-  top: 0;
-  outline: 3px solid var(--delftia-umber);
-  outline-offset: 2px;
 }
 
 /* ---- Hero section ----------------------------------------- */
@@ -596,6 +617,10 @@ body.home .discover-delftia {
 body.home .discover-intro {
   background: linear-gradient(120deg, #71300d, #8b3a12 52%, #57250f);
   color: #ffffff;
+  --page-link: #fff3d2;
+  --page-link-hover: #ffffff;
+  --page-link-visited: #ffe49e;
+  --delftia-focus: #ffda73;
   padding: 3rem 1.5rem;
   text-align: center;
 }
@@ -608,6 +633,18 @@ body.home .discover-intro h2 {
 
 body.home .discover-intro em {
   color: #ffda73;
+}
+
+body.home .discover-intro a,
+body.home .discover-intro a:visited {
+  color: #fff3d2;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body.home .discover-intro a:hover,
+body.home .discover-intro a:focus {
+  color: #ffffff;
 }
 
 .discover-intro p,
@@ -1310,14 +1347,15 @@ body:not(.home) .hero-section .hero-subtitle {
     0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-/* Links ------------------------------------------------------------ */
-body:not(.home) a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):not([class*="btn-"]) {
+/* Links (WCAG 1.4.1 — do not rely on color alone for body links) --- */
+main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):not([class*="btn-"]),
+.page-footer a:not(.btn):not([class*="btn-"]) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-/* Focus styles ----------------------------------------------------- */
-body:not(.home) :focus-visible {
+/* Focus styles (WCAG 2.4.7 — consistent visible focus indicator) --- */
+:focus-visible {
   outline: 3px solid var(--delftia-focus);
   outline-offset: 3px;
 }
@@ -1327,9 +1365,8 @@ body:not(.home) :focus-visible {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -1860,3 +1897,270 @@ html[data-reading-focus="true"] .cta-section {
 .nav-footer a:focus .footer-github-icon {
   color: var(--delftia-gold-bright);
 }
+
+/* ---- In-text citations & Sources blocks ------------------- */
+.site-sources {
+  max-width: 1100px;
+  margin: 2.5rem auto 2rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--page-bg-secondary);
+  border: 1px solid var(--page-border);
+  border-left: 4px solid var(--page-decoration);
+  border-radius: var(--card-radius);
+  overflow-wrap: anywhere;
+}
+
+.site-sources h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}
+
+.site-sources ol,
+.site-sources ul {
+  margin-bottom: 0;
+  padding-left: 1.35rem;
+}
+
+.site-sources li {
+  margin-bottom: 0.65rem;
+  line-height: 1.6;
+  color: var(--page-text);
+}
+
+.site-sources li:last-child {
+  margin-bottom: 0;
+}
+
+.ref-summary {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--page-text);
+  font-size: 0.9rem;
+}
+
+.ref-section-heading {
+  margin-top: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---- Interactive Knowledge Checks ------------------------- */
+.knowledge-check {
+  max-width: 960px;
+  margin: 2.5rem auto;
+  padding: 2rem clamp(1.1rem, 3vw, 2rem);
+  background: var(--page-bg-secondary);
+  border: 1px solid var(--page-border);
+  border-top: 4px solid var(--page-decoration);
+  border-radius: var(--card-radius);
+  color: var(--page-text);
+}
+
+.kc-header h2 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--page-heading);
+}
+
+.kc-intro {
+  margin-bottom: 1.5rem;
+  color: var(--page-text);
+}
+
+.kc-question {
+  background: var(--page-surface);
+  border: 1px solid var(--page-border);
+  border-radius: var(--card-radius);
+  padding: 1.25rem 1.4rem;
+  margin: 0 0 1.25rem;
+  box-shadow: 0 2px 8px var(--page-shadow-color);
+}
+
+.kc-legend {
+  float: none;
+  width: auto;
+  padding: 0;
+  margin-bottom: 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--page-heading);
+}
+
+.kc-options {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.kc-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--page-border);
+  border-radius: 8px;
+  background: var(--page-bg);
+  color: var(--page-text);
+  cursor: pointer;
+  line-height: 1.5;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.kc-option:hover {
+  border-color: var(--page-accent);
+  background: var(--page-bg-secondary);
+}
+
+.kc-option input[type="radio"] {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--page-accent);
+}
+
+.kc-option[data-result="correct"] {
+  background: var(--kc-correct-bg);
+  border-color: var(--kc-correct-border);
+  color: var(--kc-correct-text);
+  font-weight: 600;
+}
+
+.kc-option[data-result="incorrect"] {
+  background: var(--kc-incorrect-bg);
+  border-color: var(--kc-incorrect-border);
+  color: var(--kc-incorrect-text);
+}
+
+.kc-question-actions {
+  margin-top: 0.9rem;
+}
+
+.kc-check-btn,
+.kc-check-all,
+.kc-reset {
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  font-weight: 600;
+}
+
+.kc-feedback {
+  margin-top: 0.9rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--kc-prompt-border);
+  border-left-width: 5px;
+  background: var(--kc-prompt-bg);
+  color: var(--kc-prompt-text);
+  line-height: 1.55;
+}
+
+.kc-feedback[data-state="correct"] {
+  background: var(--kc-correct-bg);
+  border-color: var(--kc-correct-border);
+  color: var(--kc-correct-text);
+}
+
+.kc-feedback[data-state="incorrect"] {
+  background: var(--kc-incorrect-bg);
+  border-color: var(--kc-incorrect-border);
+  color: var(--kc-incorrect-text);
+}
+
+.kc-feedback a,
+.kc-feedback a:visited {
+  color: var(--kc-feedback-link);
+}
+
+.kc-feedback p {
+  margin: 0 0 0.45rem;
+  color: inherit;
+}
+
+.kc-feedback p:last-child {
+  margin-bottom: 0;
+}
+
+.kc-verdict {
+  font-weight: 700;
+}
+
+.kc-answer-key {
+  margin-top: 0.9rem;
+}
+
+.kc-answer-key summary {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  background: var(--page-button-bg);
+  color: var(--page-button-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kc-explanation {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--page-accent);
+  background: var(--page-bg-secondary);
+  border-radius: 6px;
+}
+
+.kc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.kc-score {
+  margin: 0;
+  font-weight: 700;
+  color: var(--page-heading);
+}
+
+/* ---- Plain-language Glossary ------------------------------ */
+.glossary-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.glossary-item {
+  background: var(--page-surface);
+  border: 1px solid var(--page-border);
+  border-left: 4px solid var(--page-decoration);
+  border-radius: 8px;
+  padding: 0.85rem 1.15rem;
+}
+
+.glossary-item summary {
+  font-weight: 700;
+  color: var(--page-heading);
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.glossary-item p {
+  margin: 0.65rem 0 0;
+  color: var(--page-text);
+  line-height: 1.6;
+}
+
+html[data-reading-focus="true"] .kc-question {
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .kc-option[data-result="correct"],
+  .kc-option[data-result="incorrect"],
+  .kc-feedback {
+    border: 2px solid CanvasText;
+  }
+}
+

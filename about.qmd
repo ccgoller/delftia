@@ -1,6 +1,7 @@
 ---
 title: ""
 pagetitle: "About The Delftia Project"
+description: "Learn about NC State's Delftia Project — our mission, undergraduate CUREs, citizen science partnerships, and ways to get involved."
 page-layout: full
 ---
 
@@ -9,16 +10,16 @@ page-layout: full
   <h1 id="about-heading">About The Delftia Project</h1>
   <p class="hero-subtitle">
     A community of undergraduate researchers, citizen scientists, and educators
-    dedicated to exploring one of microbiology's most extraordinary organisms.
+    dedicated to exploring the biology and applications of <em>Delftia</em>.
   </p>
 </section>
 ```
 
 ## Our Mission {#mission}
 
-The Delftia Project is a collaborative research and education initiative based at **NC State University**, focused on *Delftia acidovorans*. We bring together undergraduate researchers, citizen scientists, and educators to explore the biology, applications, and broader impacts of this remarkable microorganism.
+The Delftia Project is a collaborative research and education initiative based at **North Carolina State University** (NC State), focused on *Delftia acidovorans* and related species in the genus *Delftia* ([Wen et al., 1999](#about-ref-wen)). Since 2013, we have brought together undergraduate researchers, citizen scientists, and educators to investigate the biology, strain-level diversity, and real-world relevance of this microorganism ([Riley et al., 2020](#about-ref-riley); [Spence et al., 2025](#about-ref-spence)).
 
-We believe that science is most powerful when it is **collaborative, transparent, and accessible** — to students, researchers, and the general public alike.
+We believe science is strongest when it is **collaborative, transparent, and accessible** — connecting classrooms, open datasets, and community contributors to peer-reviewed discovery ([Whitham & Goller, 2026](#about-ref-whitham)).
 
 ---
 
@@ -30,32 +31,40 @@ We believe that science is most powerful when it is **collaborative, transparent
     <div class="card-icon" aria-hidden="true">🔬</div>
     <h3>Research &amp; Discovery</h3>
     <p>
-      Investigating the genomics, metabolism, and environmental roles of <em>Delftia</em>
-      through wet-lab experiments, sequencing, and bioinformatics.
+      Investigating the genomics, secreted small molecules, host interactions, and environmental
+      roles of <em>Delftia</em> through wet-lab experiments, high-throughput sequencing, and
+      comparative bioinformatics (<a href="#about-ref-mcneill">McNeill et al., 2015</a>;
+      <a href="#about-ref-sai">Sai et al., 2026</a>).
     </p>
   </div>
   <div class="feature-card">
     <div class="card-icon" aria-hidden="true">🎓</div>
     <h3>Undergraduate Education</h3>
     <p>
-      Integrating <em>Delftia</em> research into course-based learning experiences
-      — giving students authentic research opportunities early in their careers.
+      Integrating <em>Delftia</em> into course-based undergraduate research experiences (CUREs)
+      across NC State and partner campuses — giving students authentic research opportunities
+      early in their careers (<a href="#about-ref-spence">Spence et al., 2025</a>;
+      <a href="#about-ref-whitham">Whitham &amp; Goller, 2026</a>).
     </p>
   </div>
   <div class="feature-card">
     <div class="card-icon" aria-hidden="true">🌐</div>
     <h3>Citizen Science</h3>
     <p>
-      Engaging the broader community in collaborative annotation and scientific
-      discovery via platforms like Hypothes.is and WikiEDU.
+      Engaging students and the public in environmental sampling, collaborative literature
+      annotation via Hypothes.is, and open knowledge editing through WikiEDU
+      (<a href="#about-ref-riley">Riley et al., 2020</a>;
+      <a href="#about-ref-wikiedu">The Delftia Book</a>).
     </p>
   </div>
   <div class="feature-card">
     <div class="card-icon" aria-hidden="true">♻️</div>
     <h3>Applied Biotechnology</h3>
     <p>
-      Exploring <em>Delftia</em>'s potential in bioremediation, gold recovery from
-      e-waste, and sustainable biotechnology applications.
+      Critically evaluating strain-specific capabilities in metal detoxification, gold
+      biomineralization, bioremediation, and small-molecule chassis design — while carefully
+      weighing clinical safety and scalability (<a href="#about-ref-johnston">Johnston et al., 2013</a>;
+      <a href="#about-ref-sai">Sai et al., 2026</a>).
     </p>
   </div>
 </div>
@@ -69,31 +78,24 @@ We believe that science is most powerful when it is **collaborative, transparent
 ::: {.research-spotlight-text}
 ### Undergraduate Research Experiences
 
-Students in courses like **MB 360** and **LSC 170 (Microbial Superheroes)** at NC State
-participate in genuine research experiences. They culture *Delftia* in the lab, perform
-spot-plate assays, analyze published literature collaboratively, and contribute to our
-growing understanding of this organism.
+Students across introductory and upper-level courses — including **MB 360**, **LSC 170 (Microbial Superheroes)**, **ES 100**, **BIT 477/577**, **BIT 479/579**, and **BIOL 2700** at North Carolina Central University — participate in genuine research ([Riley et al., 2020](#about-ref-riley); [Spence et al., 2025](#about-ref-spence); [Whitham & Goller, 2026](#about-ref-whitham)). They collect environmental swabs, culture *Delftia* in the lab, run spot-plate and qPCR assays, mine metagenome-assembled genomes (MAGs) on KBase, and collaboratively analyze primary literature.
 
-These course-based undergraduate research experiences (CUREs) give students the skills,
-confidence, and connections to pursue scientific careers.
+These course-based undergraduate research experiences (CUREs) build practical skills, scientific confidence, and lasting research communities.
 
 <a href="news.html" class="btn-hero btn-primary-hero btn-hero--compact">See Student Work →</a>
 :::
-![Spot plate with Delftia colonies](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Spot plate showing Delftia bacterial growth" .spotlight-image}
+![Spot plate with *Delftia* colonies](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Spot plate showing Delftia bacterial colonies after 48 hours of growth" .spotlight-image}
 :::
 
 ::: {.research-spotlight .reverse .research-spotlight--alt}
-![DELFTIA citizen science graphic](images/DELFTIA.jpg){fig-alt="DELFTIA citizen science community project" .spotlight-image}
+![DELFTIA citizen science graphic](images/DELFTIA.jpg){fig-alt="The Delftia Project citizen science community outreach graphic" .spotlight-image}
 
 ::: {.research-spotlight-text}
 ### Citizen Science &amp; Community Annotation
 
-Through our partnership with **WikiEDU** and **Hypothes.is**, community volunteers
-contribute to annotating and improving scientific knowledge about *Delftia*. In 2020,
-17 undergraduate volunteers enrolled in the Delftia WikiEDU program to improve
-information equity about this organism on Wikipedia.
+Through partnerships with **WikiEDU** and **Hypothes.is**, students and community volunteers expand open, cited information about *Delftia* ([Spence et al., 2025](#about-ref-spence); [Whitham & Goller, 2026](#about-ref-whitham)). In 2020, 17 undergraduate volunteers took part in the Delftia WikiEDU program to improve public access to accurate Wikipedia articles on *D. acidovorans* and *D. lacustris* ([The Delftia Book](#about-ref-wikiedu)).
 
-These projects bridge the gap between academic research and public knowledge.
+These efforts bridge the gap between specialized microbiology journals and public understanding.
 
 <a href="news.html" class="btn-hero btn-primary-hero btn-hero--compact">Explore Student Projects →</a>
 :::
@@ -103,8 +105,7 @@ These projects bridge the gap between academic research and public knowledge.
 
 ## Get Involved {#get-involved}
 
-Whether you are a student, educator, or simply curious about microbiology,
-there are multiple ways to contribute to the Delftia Project:
+Whether you are a student, educator, or curious community member, there are several ways to contribute to The Delftia Project:
 
 ```{=html}
 <div class="card-grid get-involved-grid">
@@ -113,14 +114,15 @@ there are multiple ways to contribute to the Delftia Project:
     <h3>Undergraduate Researcher</h3>
     <p>
       Join our lab or enroll in a course-based research experience at NC State.
-      Gain hands-on skills in microbiology, genomics, and bioinformatics.
+      Build hands-on skills in microbiology, qPCR, comparative genomics, and bioinformatics.
     </p>
   </div>
   <div class="feature-card">
     <div class="card-icon" aria-hidden="true">✏️</div>
     <h3>Citizen Scientist</h3>
     <p>
-      Participate in our Hypothes.is annotation groups or WikiEDU programs.
+      Participate in Hypothes.is literature annotation groups, WikiEDU writing initiatives,
+      or our <a href="learn.html#knowledge-check">interactive learning resources</a>.
       No lab required — just curiosity and a web browser.
     </p>
   </div>
@@ -130,12 +132,28 @@ there are multiple ways to contribute to the Delftia Project:
     <p>
       Are you a researcher, educator, or institution with shared interests?
       We welcome interdisciplinary collaborations in genomics, bioremediation,
-      education, and beyond.
+      biology education, and open science.
     </p>
   </div>
 </div>
 ```
 
 ::: {.involvement-note}
-For more information, visit [NC State University's website](https://www.ncsu.edu) or explore our [undergraduate research projects](news.html).
+Explore our [publications](references.qmd), [live research dashboard](dashboard.qmd), or [NC State Department of Biological Sciences profile](https://bio.sciences.ncsu.edu/people/ccgoller/).
 :::
+
+```{=html}
+<section class="site-sources" aria-labelledby="about-sources-heading">
+  <h2 id="about-sources-heading">Sources Cited on This Page</h2>
+  <ol>
+    <li id="about-ref-wen">Wen A, Fegan M, Hayward C, Chakraborty S, Sly LI. 1999. Phylogenetic relationships among members of the Comamonadaceae, and description of <em>Delftia acidovorans</em> (den Dooren de Jong 1926 and Tamaoka et al. 1987) gen. nov., comb. nov. <em>Int J Syst Bacteriol</em>. 49(2):567–576. <a href="https://doi.org/10.1099/00207713-49-2-567">doi:10.1099/00207713-49-2-567</a>.</li>
+    <li id="about-ref-johnston">Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. 2013. Gold biomineralization by a metallophore from a gold-associated microbe. <em>Nat Chem Biol</em>. 9(4):241–243. <a href="https://doi.org/10.1038/nchembio.1179">doi:10.1038/nchembio.1179</a>.</li>
+    <li id="about-ref-mcneill">McNeill RM, DeFoor WM, Goller CC, Ott LE. 2015. <em>Delftia</em> spp. elicit a pro-inflammatory response in monocytes. <em>J Young Investigators</em>. 29 (November 2015). <a href="https://www.jyi.org/2015-november/2017/3/22/new">Read article at JYI</a>.</li>
+    <li id="about-ref-riley">Riley NG, Goller CC, Leggett ZH, Lewis DM, Ciccone K, Dunn RR. 2020. Catalyzing rapid discovery of gold-precipitating bacterial lineages with university students. <em>PeerJ</em>. 8:e8925. <a href="https://doi.org/10.7717/peerj.8925">doi:10.7717/peerj.8925</a>.</li>
+    <li id="about-ref-spence">Spence PL, Goller C, Riley N, Norman D, Leggett Z. 2025. Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum. <em>J Microbiol Biol Educ</em>. 26(1):e00088-24. <a href="https://doi.org/10.1128/jmbe.00088-24">doi:10.1128/jmbe.00088-24</a>.</li>
+    <li id="about-ref-sai">Sai P, Hoyek A, Goller CC. 2026. <em>Delftia</em> as a small-molecule chassis: lessons from delftibactin and harmane. <em>Appl Environ Microbiol</em>. 92(5):e00277-25. <a href="https://doi.org/10.1128/aem.00277-25">doi:10.1128/aem.00277-25</a>.</li>
+    <li id="about-ref-whitham">Whitham JM, Goller CC. 2026. Improving knowledge of metagenome-assembled genomes (MAGs) through bioinformatics and article annotation. <em>J Microbiol Biol Educ</em>. 27(1):e00226-25. <a href="https://doi.org/10.1128/jmbe.00226-25">doi:10.1128/jmbe.00226-25</a>.</li>
+    <li id="about-ref-wikiedu">NC State University Pressbooks. <em>The Delftia Book</em> — WikiEdu chapter. <a href="https://ncstate.pressbooks.pub/delftia/chapter/66/">Read the WikiEdu chapter</a>.</li>
+  </ol>
+</section>
+```

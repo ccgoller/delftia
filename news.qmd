@@ -1,6 +1,7 @@
 ---
 title: ""
 pagetitle: "Undergraduate Research Projects"
+description: "Explore undergraduate student research projects on Delftia acidovorans across lab work, gold biomineralization, opportunistic pathogenicity, and WikiEDU."
 page-layout: full
 ---
 
@@ -8,7 +9,7 @@ page-layout: full
 <section class="hero-section hero-section--compact" aria-labelledby="projects-heading">
   <h1 id="projects-heading">Undergraduate Research Projects</h1>
   <p class="hero-subtitle">
-    Explore student research on <em>Delftia acidovorans</em>, from hands-on lab work
+    Explore student research on <em>Delftia</em>, from hands-on lab work and metagenomics
     to collaborative investigations of the scientific literature.
   </p>
 </section>
@@ -16,17 +17,18 @@ page-layout: full
 
 ## Explore Student Projects
 
-Students have contributed to a range of research and education projects through
-course-based research experiences and community collaboration.
+Undergraduate students contribute across lab-based courses, independent research, and community science initiatives ([Riley et al., 2020](#news-ref-riley); [Spence et al., 2025](#news-ref-spence)).
 
 ```{=html}
 <div class="card-grid">
   <article class="feature-card">
-    <h3>Hands-on Microbiology</h3>
+    <h3>Hands-on Microbiology &amp; Discovery</h3>
     <p>
-      Students in MB 360 and LSC 170 explore <em>Delftia</em> through lab work,
-      including spot-plate assays, and investigate its biology through scientific
-      publications.
+      Students in MB 360, LSC 170, ES 100, BIOL 2700, and BIT 479/579 investigate
+      <em>Delftia</em> through environmental sampling, spot-plate assays, high-throughput
+      qPCR, and structured analysis of primary publications
+      (<a href="#news-ref-riley">Riley et al., 2020</a>;
+      <a href="#news-ref-spence">Spence et al., 2025</a>).
     </p>
     <p class="timeline-tags">
       <span class="tag-chip">MB 360</span>
@@ -36,11 +38,14 @@ course-based research experiences and community collaboration.
   </article>
 
   <article class="feature-card">
-    <h3>Gold Recovery and E-Waste</h3>
+    <h3>Gold Biomineralization &amp; E-Waste Context</h3>
     <p>
-      Students and community annotators investigated how <em>Delftia</em>'s
-      gold-biomineralizing abilities might contribute to recovering gold from
-      electronic waste.
+      Students and community annotators examine how <em>D. acidovorans</em> uses
+      delftibactin to precipitate dissolved gold ions and evaluate what laboratory
+      evidence means — and does not yet prove — for addressing the global e-waste
+      challenge (<a href="#news-ref-johnston">Johnston et al., 2013</a>;
+      <a href="#news-ref-balde">Baldé et al., 2024</a>;
+      <a href="#news-ref-sai">Sai et al., 2026</a>).
     </p>
     <p class="timeline-tags">
       <span class="tag-chip">Biotechnology</span>
@@ -50,24 +55,28 @@ course-based research experiences and community collaboration.
   </article>
 
   <article class="feature-card">
-    <h3>Exploring <em>Delftia</em> as a Pathogen</h3>
+    <h3>Exploring <em>Delftia</em> as an Opportunistic Pathogen</h3>
     <p>
-      Collaborative literature reviews and annotations examined published case
-      studies of <em>Delftia acidovorans</em> infections and how this bacterium is
-      identified in medical research.
+      Student lab studies and collaborative Hypothes.is annotations investigate how
+      <em>Delftia</em> spp. stimulate pro-inflammatory responses in human monocytes and
+      how clinical case reports identify catheter-associated and opportunistic infections
+      (<a href="#news-ref-mcneill">McNeill et al., 2015</a>;
+      <a href="#news-ref-sai">Sai et al., 2026</a>).
     </p>
     <p class="timeline-tags">
+      <span class="tag-chip">Immunology</span>
       <span class="tag-chip">Literature Review</span>
       <span class="tag-chip">Collaborative Annotation</span>
     </p>
   </article>
 
   <article class="feature-card">
-    <h3>WikiEDU and Science Communication</h3>
+    <h3>WikiEDU &amp; Science Communication</h3>
     <p>
-      In 2020, 17 undergraduate volunteers took part in the Delftia WikiEDU
-      program, working to improve access to information about <em>Delftia</em>
-      on Wikipedia.
+      In 2020, 17 undergraduate volunteers took part in the Delftia WikiEDU program,
+      authoring and improving open Wikipedia entries on <em>D. acidovorans</em> and
+      <em>D. lacustris</em> to expand public access to cited microbiology
+      (<a href="#news-ref-wikiedu">The Delftia Book</a>).
     </p>
     <p class="timeline-tags">
       <span class="tag-chip">WikiEDU</span>
@@ -81,22 +90,32 @@ course-based research experiences and community collaboration.
 ::: {.research-spotlight-text}
 ### Student Research in Action
 
-Course-based research experiences give students the opportunity to ask questions,
-work with scientific evidence, and share what they learn. The projects above
-reflect contributions to microbiology, biotechnology, and public access to
-science.
+Course-based research experiences give students the opportunity to ask original questions, work with real sequence and laboratory evidence, and share their findings publicly — including as co-authors on peer-reviewed articles ([McNeill et al., 2015](#news-ref-mcneill); [Spence et al., 2025](#news-ref-spence); [Sai et al., 2026](#news-ref-sai)).
 
 <a href="about.html#get-involved" class="btn-hero btn-primary-hero btn-hero--compact">Get Involved →</a>
 :::
-![Spot plate with Delftia colonies](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Spot plate showing Delftia bacterial growth" .spotlight-image}
+![Spot plate with *Delftia* colonies](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Spot plate showing Delftia bacterial colonies after 48 hours of growth" .spotlight-image}
 :::
 
 ```{=html}
+<section class="site-sources" aria-labelledby="news-sources-heading">
+  <h2 id="news-sources-heading">Sources Cited on This Page</h2>
+  <ol>
+    <li id="news-ref-johnston">Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. 2013. Gold biomineralization by a metallophore from a gold-associated microbe. <em>Nat Chem Biol</em>. 9(4):241–243. <a href="https://doi.org/10.1038/nchembio.1179">doi:10.1038/nchembio.1179</a>.</li>
+    <li id="news-ref-mcneill">McNeill RM, DeFoor WM, Goller CC, Ott LE. 2015. <em>Delftia</em> spp. elicit a pro-inflammatory response in monocytes. <em>J Young Investigators</em>. 29 (November 2015). <a href="https://www.jyi.org/2015-november/2017/3/22/new">Read article at JYI</a>.</li>
+    <li id="news-ref-riley">Riley NG, Goller CC, Leggett ZH, Lewis DM, Ciccone K, Dunn RR. 2020. Catalyzing rapid discovery of gold-precipitating bacterial lineages with university students. <em>PeerJ</em>. 8:e8925. <a href="https://doi.org/10.7717/peerj.8925">doi:10.7717/peerj.8925</a>.</li>
+    <li id="news-ref-balde">Baldé CP, Kuehr R, Yamamoto T, et al. 2024. <em>The Global E-waste Monitor 2024</em>. ITU and UNITAR, Geneva/Bonn. <a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/">Read the report</a>.</li>
+    <li id="news-ref-spence">Spence PL, Goller C, Riley N, Norman D, Leggett Z. 2025. Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum. <em>J Microbiol Biol Educ</em>. 26(1):e00088-24. <a href="https://doi.org/10.1128/jmbe.00088-24">doi:10.1128/jmbe.00088-24</a>.</li>
+    <li id="news-ref-sai">Sai P, Hoyek A, Goller CC. 2026. <em>Delftia</em> as a small-molecule chassis: lessons from delftibactin and harmane. <em>Appl Environ Microbiol</em>. 92(5):e00277-25. <a href="https://doi.org/10.1128/aem.00277-25">doi:10.1128/aem.00277-25</a>.</li>
+    <li id="news-ref-wikiedu">NC State University Pressbooks. <em>The Delftia Book</em> — WikiEdu chapter. <a href="https://ncstate.pressbooks.pub/delftia/chapter/66/">Read the WikiEdu chapter</a>.</li>
+  </ol>
+</section>
+
 <section class="cta-section" aria-labelledby="projects-cta-heading">
   <h2 id="projects-cta-heading">Interested in Undergraduate Research?</h2>
   <p>
     Students, educators, and collaborators can learn more about research
-    opportunities with the Delftia Project.
+    opportunities with The Delftia Project.
   </p>
   <a href="about.html#get-involved" class="btn-hero btn-primary-hero">Get Involved</a>
 </section>

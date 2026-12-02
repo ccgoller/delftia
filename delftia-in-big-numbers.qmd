@@ -186,7 +186,7 @@ Responsible collection and recycling matter **today**, while researchers investi
 ::: {.deck-card}
 <h3>1 · Dissolved gold</h3>
 
-Gold can be toxic to bacteria.
+Gold ions (Au³⁺) can be toxic to bacteria.
 :::
 ::: {.deck-card}
 <h3>2 · Delftibactin</h3>
@@ -232,15 +232,15 @@ Gold changes form; it is **not created from nothing**. [2]
 
 ## Works cited · gold, e-waste & learning {.references-slide}
 
-1. Baldé CP, et al. **The Global E-waste Monitor 2024.** International Telecommunication Union and United Nations Institute for Training and Research, 2024. [Read the report](https://ewastemonitor.info/the-global-e-waste-monitor-2024/).
-2. Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. “Gold biomineralization by a metallophore from a gold-associated microbe.” *Nature Chemical Biology*. 2013;9:241–243. [doi:10.1038/nchembio.1179](https://doi.org/10.1038/nchembio.1179).
+1. Baldé CP, Kuehr R, Yamamoto T, et al. **The Global E-waste Monitor 2024.** International Telecommunication Union (ITU) and United Nations Institute for Training and Research (UNITAR), Geneva/Bonn, 2024. [Read the report](https://ewastemonitor.info/the-global-e-waste-monitor-2024/).
+2. Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. “Gold biomineralization by a metallophore from a gold-associated microbe.” *Nat Chem Biol*. 2013;9(4):241–243. [doi:10.1038/nchembio.1179](https://doi.org/10.1038/nchembio.1179).
 3. Riley NG, Goller CC, Leggett ZH, Lewis DM, Ciccone K, Dunn RR. “Catalyzing rapid discovery of gold-precipitating bacterial lineages with university students.” *PeerJ*. 2020;8:e8925. [doi:10.7717/peerj.8925](https://doi.org/10.7717/peerj.8925).
 
 ---
 
 ## Works cited · beyond gold {.references-slide}
 
-4. Hou et al. “Draft Genome Sequence of *Delftia tsuruhatensis* MTQ3, a Strain of Plant Growth-Promoting Rhizobacterium Isolated from Tobacco Rhizosphere.” 2015. [PubMed: 26251486](https://pubmed.ncbi.nlm.nih.gov/26251486/).
-5. Guo H, Yang Y, Liu K, et al. “Comparative Genomic Analysis of *Delftia tsuruhatensis* MTQ3 and the Identification of Functional NRPS Genes for Siderophore Production.” 2016. [doi:10.1155/2016/3687619](https://doi.org/10.1155/2016/3687619).
+4. Hou Q, Wang C, Guo H, et al. “Draft genome sequence of *Delftia tsuruhatensis* MTQ3, a strain of plant growth-promoting rhizobacterium with antimicrobial activity.” *Genome Announc*. 2015;3(4):e00822-15. [doi:10.1128/genomeA.00822-15](https://doi.org/10.1128/genomeA.00822-15).
+5. Guo H, Yang Y, Liu K, et al. “Comparative genomic analysis of *Delftia tsuruhatensis* MTQ3 and the identification of functional NRPS genes for siderophore production.” *BioMed Res Int*. 2016:3687619. [doi:10.1155/2016/3687619](https://doi.org/10.1155/2016/3687619).
 6. Spence PL, Goller C, Riley N, Norman D, Leggett Z. “Where is *Delftia*? Implementing citizen science into the biotechnology and environmental science curriculum.” *J Microbiol Biol Educ*. 2025;26(1):e00088-24. [doi:10.1128/jmbe.00088-24](https://doi.org/10.1128/jmbe.00088-24).
-7. Wang et al. “Complete genome sequence of *Delftia tsuruhatensis* strain HA60 isolated from a commercial nano-hydroxyapatite product.” 2024. [doi:10.1128/mra.00171-24](https://doi.org/10.1128/mra.00171-24).
+7. Wang SX, Park M, Kim SG. “Complete genome sequence of *Delftia tsuruhatensis* strain HA60 isolated from a commercial hydroxyapatite nano-particle product (nano-hydroxyapatite).” *Microbiol Resour Announc*. 2024;13(6):e00171-24. [doi:10.1128/mra.00171-24](https://doi.org/10.1128/mra.00171-24).

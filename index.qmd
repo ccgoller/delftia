@@ -1,6 +1,7 @@
 ---
 title: ""
 pagetitle: "The Delftia Project"
+description: "Explore the biology, genomics, gold biomineralization, and educational citizen science of Delftia acidovorans through NC State's Delftia Project."
 page-layout: full
 body-classes: home
 ---
@@ -10,9 +11,9 @@ body-classes: home
 <section class="hero-section" aria-labelledby="hero-heading">
   <h1 id="hero-heading">The Delftia Project</h1>
   <p class="hero-subtitle">
-    Unlocking the secrets of <em>Delftia acidovorans</em> — a remarkable bacterium
-    that biomineralizes gold, thrives in toxic environments, and holds promise for
-    bioremediation and biotechnology.
+    Exploring the biology of <em>Delftia acidovorans</em> — a remarkable Gram-negative
+    bacterium whose characterized strains biomineralize gold, persist in metal-rich and
+    built environments, and power hands-on undergraduate research and citizen science.
   </p>
   <div class="hero-actions">
     <a href="about.html#get-involved" class="btn-hero btn-primary-hero">Get Involved</a>
@@ -23,96 +24,107 @@ body-classes: home
 <section class="discover-delftia" role="region" aria-labelledby="discover-heading">
   <div class="discover-intro">
     <h2 id="discover-heading">Discover <em>Delftia</em></h2>
-    <p><strong>Tiny microbes. Big impact.</strong> <em>Delftia</em> bacteria are found in soil,
-      water, plant roots, and engineered environments. Scientists study them
-      because of their remarkable environmental versatility and unusual
-      biochemical capabilities.</p>
+    <p><strong>Tiny microbes. Big impact.</strong> <em>Delftia</em> bacteria occur in soil,
+      freshwater, plant roots, and built environments such as sinks and drains
+      (<a href="#discover-ref-genus">Wen et al., 1999</a>; <a href="#ref-riley-2020">Riley et al., 2020</a>).
+      Scientists study them for their ecological versatility and strain-specific
+      small-molecule chemistry (<a href="#ref-sai-2026">Sai et al., 2026</a>).</p>
   </div>
-  <p class="discover-tagline">From microscopic genomes to environmental innovation,
-    <em>Delftia</em> demonstrates how tiny organisms can have an outsized
-    impact on our planet.</p>
+  <p class="discover-tagline">From microscopic genomes to classroom discovery,
+    <em>Delftia</em> demonstrates how tiny organisms spark big questions across
+    microbiology, genomics, and environmental science.</p>
   <div class="card-grid discover-grid">
     <article class="feature-card discover-card" aria-labelledby="discover-genus">
       <div class="discover-icon" aria-hidden="true">🧫</div>
       <div class="discover-stat">1999</div>
       <h3 id="discover-genus">A New Genus</h3>
-      <p>The bacterial genus <em>Delftia</em> was established in 1999,
-        giving these versatile microbes a name of their own.</p>
+      <p>The bacterial genus <em>Delftia</em> was formally established in 1999,
+        giving these versatile microbes a name of their own
+        (<a href="#discover-ref-genus">Wen et al., 1999</a>).</p>
       <details>
         <summary>Explore the name</summary>
         <div class="discover-details">
-          <p><em>Delftia acidovorans</em> was previously classified as
-            <em>Comamonas acidovorans</em>. The new genus was named after
-            Delft, the Dutch city associated with its early isolation.</p>
+          <p>First isolated in 1926 as <em>Pseudomonas acidovorans</em> and later reclassified
+            as <em>Comamonas acidovorans</em> (1987), the type species became
+            <em>Delftia acidovorans</em> in 1999 (<a href="#discover-ref-genus">Wen et al., 1999</a>).
+            The genus honors Delft, Netherlands — the site of its original isolation and a
+            historic center of bacteriology.</p>
         </div>
       </details>
-      <p class="discover-source">Source: <a href="#discover-ref-genus">Genus description (1999)</a></p>
+      <p class="discover-source">Source: <a href="#discover-ref-genus">Wen et al. (1999) / LPSN</a></p>
     </article>
     <article class="feature-card discover-card" aria-labelledby="discover-genome">
       <div class="discover-icon" aria-hidden="true">🧬</div>
       <div class="discover-stat">6.27 Mb</div>
       <h3 id="discover-genome">A World Inside a Genome</h3>
       <p>The draft genome of <em>D. tsuruhatensis</em> MTQ3 contains
-        about 6.27 million DNA base pairs.</p>
+        about 6.27 million DNA base pairs (<a href="#discover-ref-genome">Hou et al., 2015</a>).</p>
       <details>
         <summary>Explore the genome</summary>
         <div class="discover-details">
-          <p>MTQ3 was isolated from the tobacco rhizosphere—the soil around roots.
-            Its genome helps researchers ask how bacteria interact with plants.
-            This is one strain, not a genome size shared by every <em>Delftia</em>.</p>
+          <p>MTQ3 was isolated from the tobacco rhizosphere — the soil directly surrounding
+            plant roots (<a href="#discover-ref-genome">Hou et al., 2015</a>). Its genome helps
+            researchers ask how bacteria interact with plants. This size reflects one strain
+            and draft assembly, not a genome size shared by every <em>Delftia</em> isolate.</p>
           <p><a href="dashboard-genome-comparison.html">Compare two published genomes</a></p>
         </div>
       </details>
-      <p class="discover-source">Source: <a href="#discover-ref-genome">MTQ3 genome report (2015)</a></p>
+      <p class="discover-source">Source: <a href="#discover-ref-genome">Hou et al. (2015)</a></p>
     </article>
     <article class="feature-card discover-card" aria-labelledby="discover-gold">
       <div class="discover-icon" aria-hidden="true">🪙</div>
       <div class="discover-stat">2013</div>
       <h3 id="discover-gold">Turning Gold Toxicity into Opportunity</h3>
-      <p>Scientists reported how a molecule from <em>D. acidovorans</em>
-        helps turn dissolved gold into solid particles.</p>
+      <p>Scientists discovered how a secreted molecule from <em>D. acidovorans</em>
+        converts toxic dissolved gold into inert solid particles
+        (<a href="#discover-ref-gold">Johnston et al., 2013</a>).</p>
       <details>
         <summary>Explore gold biomineralization</summary>
         <div class="discover-details">
-          <p>Delftibactin protects the bacterium from toxic dissolved gold by
-            promoting its precipitation. The gold changes form—it is not created
-            from nothing. This laboratory finding is not proof of safe,
-            economical recycling of mixed electronic waste at industrial scale.</p>
+          <p>Delftibactin, a nonribosomal peptide metallophore, protects <em>D. acidovorans</em>
+            from toxic soluble gold ions (Au³⁺) by chelating and reducing them into solid gold
+            nanoparticles (<a href="#discover-ref-gold">Johnston et al., 2013</a>). Gold changes
+            chemical form — it is never created from nothing. This laboratory discovery is not
+            yet proof of safe, economical recycling of mixed electronic waste at industrial scale.</p>
           <p><a href="research.html">Discover our research projects</a></p>
         </div>
       </details>
-      <p class="discover-source">Source: <a href="#discover-ref-gold">Delftibactin study (2013)</a></p>
+      <p class="discover-source">Source: <a href="#discover-ref-gold">Johnston et al. (2013)</a></p>
     </article>
     <article class="feature-card discover-card" aria-labelledby="discover-community">
       <div class="discover-icon" aria-hidden="true">🌱</div>
       <div class="discover-stat">2025</div>
       <h3 id="discover-community">Discovery for Everyone</h3>
       <p>“Where is <em>Delftia</em>?” brings citizen science into
-        biotechnology and environmental science curricula.</p>
+        biotechnology and environmental science curricula
+        (<a href="#discover-ref-community">Spence et al., 2025</a>).</p>
       <details>
         <summary>Explore citizen science</summary>
         <div class="discover-details">
-          <p>Students and communities can ask questions about microbes in their
-            surroundings, investigate scientific literature, and share what
-            they learn. The project connects classroom learning with real research.</p>
+          <p>Students and community members sample local environments, investigate scientific
+            literature, analyze DNA sequences, and share what they learn — connecting classroom
+            learning with authentic research (<a href="#ref-riley-2020">Riley et al., 2020</a>;
+            <a href="#discover-ref-community">Spence et al., 2025</a>).</p>
           <p><a href="learn.html">Find learning resources</a> or
             <a href="about.html#get-involved">get involved in the project</a>.</p>
         </div>
       </details>
-      <p class="discover-source">Source: <a href="#discover-ref-community">Citizen science publication (2025)</a></p>
+      <p class="discover-source">Source: <a href="#discover-ref-community">Spence et al. (2025)</a></p>
     </article>
   </div>
   <div class="discover-sources" role="group" aria-labelledby="discover-sources-heading">
     <h3 id="discover-sources-heading">Explore the Sources</h3>
     <ol>
-      <li id="discover-ref-genus"><em>Delftia</em> Wen et al. 1999.
-        <a href="https://lpsn.dsmz.de/genus/delftia">Genus record in the List of Prokaryotic names with Standing in Nomenclature</a>.</li>
-      <li id="discover-ref-genome">Hou et al. (2015).
-        <a href="https://pubmed.ncbi.nlm.nih.gov/26251486/">Draft genome sequence of <em>D. tsuruhatensis</em> MTQ3</a>.</li>
-      <li id="discover-ref-gold">Johnston et al. (2013).
-        <a href="https://doi.org/10.1038/nchembio.1179">Gold biomineralization by a metallophore from a gold-associated microbe</a>.</li>
-      <li id="discover-ref-community">Spence et al. (2025).
-        <a href="https://doi.org/10.1128/jmbe.00088-24">Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum</a>.</li>
+      <li id="discover-ref-genus">Wen A, Fegan M, Hayward C, Chakraborty S, Sly LI. 1999. Phylogenetic relationships among members of the Comamonadaceae, and description of <em>Delftia acidovorans</em> (den Dooren de Jong 1926 and Tamaoka et al. 1987) gen. nov., comb. nov. <em>Int J Syst Bacteriol</em>. 49(2):567–576.
+        <a href="https://doi.org/10.1099/00207713-49-2-567">doi:10.1099/00207713-49-2-567</a> ·
+        <a href="https://lpsn.dsmz.de/genus/delftia">LPSN genus record</a>.</li>
+      <li id="discover-ref-genome">Hou Q, Wang C, Guo H, et al. 2015. Draft genome sequence of <em>Delftia tsuruhatensis</em> MTQ3, a strain of plant growth-promoting rhizobacterium with antimicrobial activity. <em>Genome Announc</em>. 3(4):e00822-15.
+        <a href="https://doi.org/10.1128/genomeA.00822-15">doi:10.1128/genomeA.00822-15</a> ·
+        <a href="https://pubmed.ncbi.nlm.nih.gov/26251486/">PubMed: 26251486</a>.</li>
+      <li id="discover-ref-gold">Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. 2013. Gold biomineralization by a metallophore from a gold-associated microbe. <em>Nat Chem Biol</em>. 9(4):241–243.
+        <a href="https://doi.org/10.1038/nchembio.1179">doi:10.1038/nchembio.1179</a>.</li>
+      <li id="discover-ref-community">Spence PL, Goller C, Riley N, Norman D, Leggett Z. 2025. Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum. <em>J Microbiol Biol Educ</em>. 26(1):e00088-24.
+        <a href="https://doi.org/10.1128/jmbe.00088-24">doi:10.1128/jmbe.00088-24</a>.</li>
     </ol>
   </div>
 </section>
@@ -122,15 +134,15 @@ body-classes: home
   <div class="stats-grid">
     <div class="stat-item">
       <div class="stat-number" aria-hidden="true">5</div>
-      <div class="stat-label"><span class="visually-hidden">5 </span>Publications</div>
+      <div class="stat-label"><span class="visually-hidden">5 </span>Goller Lab Publications</div>
     </div>
     <div class="stat-item">
       <div class="stat-number" aria-hidden="true">13</div>
-      <div class="stat-label"><span class="visually-hidden">13 </span>years of <em>Delftia</em> research</div>
+      <div class="stat-label"><span class="visually-hidden">13 </span>Years of <em>Delftia</em> Research (Since 2013)</div>
     </div>
     <div class="stat-item">
       <div class="stat-number" aria-hidden="true">3</div>
-      <div class="stat-label"><span class="visually-hidden">3 </span>Research Initiatives</div>
+      <div class="stat-label"><span class="visually-hidden">3 </span>Core Project Pillars</div>
     </div>
   </div>
 </section>
@@ -140,21 +152,21 @@ body-classes: home
 
 ::: {.research-spotlight}
 ::: {.research-spotlight-text}
-*Delftia acidovorans* is a gram-negative, non-fermentative bacterium first identified in Delft, Netherlands, in soil enriched with acetamide. It thrives in habitats containing high concentrations of heavy metals — copper, cobalt, and even **gold** — and produces a nonribosomal peptide that allows it to precipitate gold out of solution, avoiding toxicity.
+*Delftia acidovorans* is a Gram-negative, aerobic, non-fermentative, rod-shaped bacterium originally isolated in 1926 in Delft, Netherlands, from soil enriched with acetamide and formally placed in the new genus *Delftia* in 1999 ([Wen et al., 1999](#discover-ref-genus)). Characterized *D. acidovorans* strains persist in metal-stressed biofilms — including natural gold grains — and secrete **delftibactin**, a nonribosomal peptide metallophore that chelates and precipitates toxic dissolved gold ions (Au³⁺) into solid gold nanoparticles ([Johnston et al., 2013](#discover-ref-gold); [Sai et al., 2026](#ref-sai-2026)).
 
-Today, *Delftia* is found in waste-contaminated soil, water systems, and drains. Beyond its remarkable environmental capabilities, it is studied as an opportunistic pathogen and explored for applications in:
+Today, *Delftia* species are detected across soil, freshwater, plant rhizospheres, and built environments such as sinks and drains ([Riley et al., 2020](#ref-riley-2020)). Because small-molecule and metabolic traits vary across strains rather than being universal across the genus, comparative genomics is essential ([Sai et al., 2026](#ref-sai-2026)). While generally low-virulence environmental microbes, some *Delftia* isolates act as opportunistic pathogens in clinical settings — particularly in immunocompromised patients or with indwelling catheters — and *Delftia* spp. elicit pro-inflammatory responses in human monocytes in vitro ([McNeill et al., 2015](#ref-mcneill-2015); [Sai et al., 2026](#ref-sai-2026)). Researchers explore *Delftia* in:
 
 <span class="tag-chip"><span aria-hidden="true">🏅</span> Gold Biomineralization</span>
-<span class="tag-chip"><span aria-hidden="true">♻️</span> E-Waste Recycling</span>
+<span class="tag-chip"><span aria-hidden="true">♻️</span> Sustainable Biotechnology</span>
 <span class="tag-chip"><span aria-hidden="true">🌿</span> Bioremediation</span>
-<span class="tag-chip"><span aria-hidden="true">🧬</span> Genomics</span>
+<span class="tag-chip"><span aria-hidden="true">🧬</span> Comparative Genomics</span>
 <span class="tag-chip"><span aria-hidden="true">🔬</span> Undergraduate Research</span>
 
 <br/><br/>
 <a href="references.html" class="btn-hero btn-primary-hero btn-hero--compact">View Publications →</a>
 :::
 
-![Colonies of *Delftia acidovorans* on agar](images/photo.jpg){fig-alt="Colonies of Delftia acidovorans on agar" .spotlight-image}
+![Colonies of *Delftia acidovorans* on agar](images/photo.jpg){fig-alt="Colonies of Delftia acidovorans growing on an agar plate" .spotlight-image}
 :::
 
 ---
@@ -164,16 +176,17 @@ Today, *Delftia* is found in waste-contaminated soil, water systems, and drains.
 <section id="research-highlights" class="section-alt research-highlights" aria-labelledby="research-highlights-heading">
   <div class="research-highlights-inner">
     <h2 id="research-highlights-heading" class="section-title">Research Highlights</h2>
-    <p class="section-subtitle">Three pillars of the Delftia Project — from the classroom to the community</p>
+    <p class="section-subtitle">Three core pillars of the Delftia Project — from the classroom to the community</p>
     <div class="card-grid">
 
       <div class="feature-card">
         <div class="card-icon" aria-hidden="true">🎓</div>
         <h3>Undergraduate Research</h3>
         <p>
-          Students in MB 360 and LSC 170 engage in hands-on course-based research experiences —
-          growing <em>Delftia</em> in the lab, analyzing spot plates, and dissecting
-          "Microbial Superheroes" publications.
+          Students in MB 360, LSC 170, and biotechnology lab courses engage in course-based
+          research experiences — culturing <em>Delftia</em>, running spot-plate assays, and
+          critically analyzing "Microbial Superheroes" literature
+          (<a href="#discover-ref-community">Spence et al., 2025</a>).
         </p>
       </div>
 
@@ -181,9 +194,11 @@ Today, *Delftia* is found in waste-contaminated soil, water systems, and drains.
         <div class="card-icon" aria-hidden="true">🤖</div>
         <h3>Genomics &amp; Automation</h3>
         <p>
-          High-throughput sequencing and automation tools help us decode the genome of
-          <em>Delftia</em>. BLAST analyses, bioinformatics pipelines, and cloud computing
-          accelerate discovery.
+          High-throughput liquid handling, qPCR, Sanger sequencing, BLAST comparisons, and
+          cloud-based KBase metagenomics help students detect <em>Delftia</em> lineages and
+          explore metagenome-assembled genomes
+          (<a href="#ref-riley-2020">Riley et al., 2020</a>;
+          <a href="#ref-whitham-2026">Whitham &amp; Goller, 2026</a>).
         </p>
       </div>
 
@@ -191,8 +206,11 @@ Today, *Delftia* is found in waste-contaminated soil, water systems, and drains.
         <div class="card-icon" aria-hidden="true">🌐</div>
         <h3>Citizen Science</h3>
         <p>
-          Community annotators collaborate via Hypothes.is to mine the scientific literature
-          on <em>Delftia</em> as a pathogen, gold-biomineralizing agent, and e-waste recycler.
+          Students and community contributors collect environmental swabs and collaborate via
+          Hypothes.is and WikiEDU to expand open knowledge on <em>Delftia</em>'s environmental
+          roles, clinical relevance, and biomineralization research
+          (<a href="#ref-riley-2020">Riley et al., 2020</a>;
+          <a href="#discover-ref-community">Spence et al., 2025</a>).
         </p>
       </div>
 
@@ -205,28 +223,28 @@ Today, *Delftia* is found in waste-contaminated soil, water systems, and drains.
 
 ::: {.gallery-grid}
 ::: {.gallery-item}
-![Spot plate showing *Delftia* growth](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Laboratory spot plate with Delftia colonies"}
+![Spot plate showing *Delftia* growth](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Laboratory spot plate showing Delftia colonies after 48 hours of growth"}
 
 **Spot Plate — 48 hrs**  
 *MB 360 course-based research*
 :::
 
 ::: {.gallery-item}
-![LSC 170 Microbial Superheroes](images/LSC-170-Goller-Microbial-Superheroes.jpg){fig-alt="LSC 170 students analyzing Delftia publications"}
+![LSC 170 Microbial Superheroes](images/LSC-170-Goller-Microbial-Superheroes.jpg){fig-alt="LSC 170 Microbial Superheroes students analyzing Delftia publications"}
 
 **LSC 170 — Microbial Superheroes**  
 *Publication analysis workshop*
 :::
 
 ::: {.gallery-item}
-![BLAST sequence results](images/Blast-of-reverse-primer.png){fig-alt="BLAST results for Delftia reverse primer"}
+![BLAST sequence results](images/Blast-of-reverse-primer.png){fig-alt="NCBI BLAST alignment results for a Delftia reverse primer sequence"}
 
 **BLAST Analysis**  
 *Reverse primer sequence search*
 :::
 
 ::: {.gallery-item}
-![DELFTIA citizen science](images/DELFTIA.jpg){fig-alt="DELFTIA citizen science graphic"}
+![DELFTIA citizen science](images/DELFTIA.jpg){fig-alt="The Delftia Project citizen science outreach graphic"}
 
 **Citizen Science**  
 *Community annotation project*
@@ -236,6 +254,94 @@ Today, *Delftia* is found in waste-contaminated soil, water systems, and drains.
 ---
 
 ```{=html}
+<!-- ===== QUICK KNOWLEDGE CHECK ===== -->
+<section class="knowledge-check" aria-labelledby="home-kc-heading" data-knowledge-check>
+  <div class="kc-header">
+    <h2 id="home-kc-heading">Quick Knowledge Check</h2>
+    <p class="kc-intro">
+      Check your understanding of two core concepts from this page. Want more practice?
+      Try the full five-question quiz on the <a href="learn.html#knowledge-check">Learn page</a>.
+    </p>
+  </div>
+
+  <form class="kc-form" novalidate>
+    <fieldset class="kc-question" data-kc-question data-correct="b">
+      <legend class="kc-legend">1. How does delftibactin protect <em>Delftia acidovorans</em> from dissolved gold ions (Au³⁺)?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="home-kc-q1" value="a">
+          <span>It synthesizes brand-new gold atoms inside the bacterial nucleus.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="home-kc-q1" value="b">
+          <span>It binds and reduces toxic dissolved gold ions into inert solid gold nanoparticles outside the cell.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="home-kc-q1" value="c">
+          <span>It converts solid gold electronics directly into harmless carbon dioxide.</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> It binds and reduces toxic dissolved gold ions into inert solid gold nanoparticles outside the cell.</p>
+          <p>Delftibactin is a secreted nonribosomal peptide metallophore that detoxifies soluble gold by precipitating it as solid nanoparticles — gold changes form rather than being created from nothing (<a href="#discover-ref-gold">Johnston et al., 2013</a>; <a href="#ref-sai-2026">Sai et al., 2026</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset class="kc-question" data-kc-question data-correct="c">
+      <legend class="kc-legend">2. In campus citizen science sampling at NC State, where were the highest <em>Delftia</em> DNA counts most frequently detected?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="home-kc-q2" value="a">
+          <span>Only in deep underground gold mines</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="home-kc-q2" value="b">
+          <span>Exclusively in dry outdoor soil</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="home-kc-q2" value="c">
+          <span>Swabs from indoor sinks and drains</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> Swabs from indoor sinks and drains.</p>
+          <p>In the NC State Wolfpack Citizen Science Challenge, 92.6% of matched samples had detectable <em>Delftia</em> target DNA, and the 20 samples with the highest counts came primarily from swabs of sinks and drains (<a href="#ref-riley-2020">Riley et al., 2020</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+  </form>
+
+  <div class="kc-footer">
+    <button type="button" class="btn btn-primary kc-check-all" hidden>Check all answers</button>
+    <button type="button" class="btn btn-outline-primary kc-reset" hidden>Reset quiz</button>
+    <p class="kc-score" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="site-sources" aria-labelledby="home-additional-sources">
+  <h2 id="home-additional-sources">Additional Sources Cited on This Page</h2>
+  <ol>
+    <li id="ref-mcneill-2015">McNeill RM, DeFoor WM, Goller CC, Ott LE. 2015. <em>Delftia</em> spp. elicit a pro-inflammatory response in monocytes. <em>J Young Investigators</em>. 29 (November 2015). <a href="https://www.jyi.org/2015-november/2017/3/22/new">Read the article at JYI</a>.</li>
+    <li id="ref-riley-2020">Riley NG, Goller CC, Leggett ZH, Lewis DM, Ciccone K, Dunn RR. 2020. Catalyzing rapid discovery of gold-precipitating bacterial lineages with university students. <em>PeerJ</em>. 8:e8925. <a href="https://doi.org/10.7717/peerj.8925">doi:10.7717/peerj.8925</a>.</li>
+    <li id="ref-sai-2026">Sai P, Hoyek A, Goller CC. 2026. <em>Delftia</em> as a small-molecule chassis: lessons from delftibactin and harmane. <em>Appl Environ Microbiol</em>. 92(5):e00277-25. <a href="https://doi.org/10.1128/aem.00277-25">doi:10.1128/aem.00277-25</a>.</li>
+    <li id="ref-whitham-2026">Whitham JM, Goller CC. 2026. Improving knowledge of metagenome-assembled genomes (MAGs) through bioinformatics and article annotation. <em>J Microbiol Biol Educ</em>. 27(1):e00226-25. <a href="https://doi.org/10.1128/jmbe.00226-25">doi:10.1128/jmbe.00226-25</a>.</li>
+  </ol>
+</section>
+<script src="knowledge-check.js" defer></script>
+
 <!-- ===== CALL TO ACTION ===== -->
 <section class="cta-section" aria-labelledby="cta-heading">
   <h2 id="cta-heading">Interested in Joining the Delftia Project?</h2>

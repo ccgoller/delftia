@@ -1,6 +1,7 @@
 ---
 title: ""
 pagetitle: "Publications"
+description: "Verified peer-reviewed publications from the Goller Lab and foundational scientific references cited across The Delftia Project."
 page-layout: full
 ---
 
@@ -8,39 +9,82 @@ page-layout: full
 <section class="hero-section hero-section--compact" aria-labelledby="publications-heading">
   <h1 id="publications-heading">Publications</h1>
   <p class="hero-subtitle">
-    Publications from the Goller lab on <em>Delftia acidovorans</em> — research driven
-    in partnership with undergraduate students.
+    Peer-reviewed publications from the Goller Lab on <em>Delftia</em> — research conducted
+    in partnership with undergraduate students — alongside foundational sources cited across this site.
   </p>
 </section>
 ```
 
 <div class="content-wrap references-content">
 
+<h2 id="goller-lab-publications">Goller Lab Publications</h2>
+
 <p class="reference-note">
-  <strong>Note:</strong> All publications listed here include Goller as an author and reflect
-  collaborative work conducted with undergraduate researchers.
+  <strong>Note:</strong> All five publications listed below include Dr. Carlos C. Goller as an
+  author and reflect collaborative microbiology, genomics, and education research conducted with
+  undergraduate researchers. Every citation has been verified against journal records.
 </p>
 
 <ol class="ref-list">
 
-<li>
-McNeill RM, DeFoor WM, Goller CC, Ott LE. 2015. <em>Delftia</em> spp. elicit a pro-inflammatory response in monocytes. <em>J Young Investigators</em>. 29.
+<li id="pub-mcneill-2015">
+McNeill RM, DeFoor WM, Goller CC, Ott LE. 2015. <em>Delftia</em> spp. elicit a pro-inflammatory response in monocytes. <em>J Young Investigators</em>. 29 (November 2015). <a href="https://www.jyi.org/2015-november/2017/3/22/new" target="_blank" rel="noopener noreferrer">Read article at JYI<span class="visually-hidden"> (opens in new tab)</span></a>
+<span class="ref-summary">Demonstrates that heat-killed <em>D. acidovorans</em> ATCC 13751 and <em>Delftia</em> sp. Cs1-4 trigger pro-inflammatory markers (COX-2, MARCKS, and TNF) and increased mortality in human THP-1 monocytes.</span>
 </li>
 
-<li>
-Riley NG, Goller CC, Leggett ZH, Lewis DM, Ciccone K, Dunn RR. 2020. Catalyzing rapid discovery of gold-precipitating bacterial lineages with university students. <em>PeerJ</em>. 8: e8925. <a href="https://doi.org/10.7717/peerj.8925" target="_blank" rel="noopener">doi:10.7717/peerj.8925<span class="visually-hidden"> (opens in new tab)</span></a>
+<li id="pub-riley-2020">
+Riley NG, Goller CC, Leggett ZH, Lewis DM, Ciccone K, Dunn RR. 2020. Catalyzing rapid discovery of gold-precipitating bacterial lineages with university students. <em>PeerJ</em>. 8:e8925. <a href="https://doi.org/10.7717/peerj.8925" target="_blank" rel="noopener noreferrer">doi:10.7717/peerj.8925<span class="visually-hidden"> (opens in new tab)</span></a>
+<span class="ref-summary">Reports the NC State Wolfpack Citizen Science Challenge, detecting target <em>Delftia</em> gold-gene DNA in 92.6% of matched campus samples, with highest abundance in sink and drain swabs.</span>
 </li>
 
-<li>
-Spence PL, Goller C, Riley N, Norman D, Leggett Z. 2025. Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum. <em>J Microbiol Biol Educ</em>. 26(1): e00088-24. <a href="https://doi.org/10.1128/jmbe.00088-24" target="_blank" rel="noopener">doi:10.1128/jmbe.00088-24<span class="visually-hidden"> (opens in new tab)</span></a>
+<li id="pub-spence-2025">
+Spence PL, Goller C, Riley N, Norman D, Leggett Z. 2025. Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum. <em>J Microbiol Biol Educ</em>. 26(1):e00088-24. <a href="https://doi.org/10.1128/jmbe.00088-24" target="_blank" rel="noopener noreferrer">doi:10.1128/jmbe.00088-24<span class="visually-hidden"> (opens in new tab)</span></a>
+<span class="ref-summary">Evaluates an interdisciplinary curriculum connecting introductory environmental science courses (ES 100 and BIOL 2700) with high-throughput molecular biology (BIT 479/579) to investigate <em>Delftia</em> diversity.</span>
 </li>
 
-<li>
-Sai P, Hoyek A, Goller CC. 2026. <em>Delftia</em> as a small-molecule chassis: lessons from delftibactin and harmane. <em>Appl Environ Microbiol</em>. e00277-25. <a href="https://doi.org/10.1128/aem.00277-25" target="_blank" rel="noopener">doi:10.1128/aem.00277-25<span class="visually-hidden"> (opens in new tab)</span></a>
+<li id="pub-sai-2026">
+Sai P, Hoyek A, Goller CC. 2026. <em>Delftia</em> as a small-molecule chassis: lessons from delftibactin and harmane. <em>Appl Environ Microbiol</em>. 92(5):e00277-25. <a href="https://doi.org/10.1128/aem.00277-25" target="_blank" rel="noopener noreferrer">doi:10.1128/aem.00277-25<span class="visually-hidden"> (opens in new tab)</span></a>
+<span class="ref-summary">Applies a strain-resolved small-molecule chassis framework to delftibactin-mediated gold biomineralization in <em>D. acidovorans</em> and harmane-linked antiparasitic activity in <em>D. tsuruhatensis</em> TC1, emphasizing lineage-specific traits and clinical safety caution.</span>
 </li>
 
-<li>
-Whitham JM, Goller CC. 2026. Improving knowledge of metagenome-assembled genomes (MAGs) through bioinformatics and article annotation. <em>J Microbiol Biol Educ</em>. <a href="https://doi.org/10.1128/jmbe.00226-25" target="_blank" rel="noopener">doi:10.1128/jmbe.00226-25<span class="visually-hidden"> (opens in new tab)</span></a>
+<li id="pub-whitham-2026">
+Whitham JM, Goller CC. 2026. Improving knowledge of metagenome-assembled genomes (MAGs) through bioinformatics and article annotation. <em>J Microbiol Biol Educ</em>. 27(1):e00226-25. <a href="https://doi.org/10.1128/jmbe.00226-25" target="_blank" rel="noopener noreferrer">doi:10.1128/jmbe.00226-25<span class="visually-hidden"> (opens in new tab)</span></a>
+<span class="ref-summary">Combines collaborative literature annotation with guided KBase metagenomics case studies — including mining metagenomes for <em>Delftia</em> MAGs — to strengthen student conceptual understanding.</span>
+</li>
+
+</ol>
+
+<h2 id="external-sources" class="ref-section-heading">Foundational &amp; External Sources Cited Across This Site</h2>
+
+<p class="reference-note">
+  The external peer-reviewed papers, taxonomic records, and global reports below support
+  background claims, genome comparisons, and sustainability context throughout The Delftia Project.
+</p>
+
+<ol class="ref-list">
+
+<li id="ext-wen-1999">
+Wen A, Fegan M, Hayward C, Chakraborty S, Sly LI. 1999. Phylogenetic relationships among members of the Comamonadaceae, and description of <em>Delftia acidovorans</em> (den Dooren de Jong 1926 and Tamaoka et al. 1987) gen. nov., comb. nov. <em>Int J Syst Bacteriol</em>. 49(2):567–576. <a href="https://doi.org/10.1099/00207713-49-2-567" target="_blank" rel="noopener noreferrer">doi:10.1099/00207713-49-2-567<span class="visually-hidden"> (opens in new tab)</span></a> · <a href="https://lpsn.dsmz.de/genus/delftia" target="_blank" rel="noopener noreferrer">LPSN genus record<span class="visually-hidden"> (opens in new tab)</span></a>
+</li>
+
+<li id="ext-johnston-2013">
+Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. 2013. Gold biomineralization by a metallophore from a gold-associated microbe. <em>Nat Chem Biol</em>. 9(4):241–243. <a href="https://doi.org/10.1038/nchembio.1179" target="_blank" rel="noopener noreferrer">doi:10.1038/nchembio.1179<span class="visually-hidden"> (opens in new tab)</span></a>
+</li>
+
+<li id="ext-hou-2015">
+Hou Q, Wang C, Guo H, Xia Z, Ye J, Liu K, Yang Y, Hou X, Liu H, Wang J, Du B, Ding Y. 2015. Draft genome sequence of <em>Delftia tsuruhatensis</em> MTQ3, a strain of plant growth-promoting rhizobacterium with antimicrobial activity. <em>Genome Announc</em>. 3(4):e00822-15. <a href="https://doi.org/10.1128/genomeA.00822-15" target="_blank" rel="noopener noreferrer">doi:10.1128/genomeA.00822-15<span class="visually-hidden"> (opens in new tab)</span></a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26251486/" target="_blank" rel="noopener noreferrer">PubMed: 26251486<span class="visually-hidden"> (opens in new tab)</span></a>
+</li>
+
+<li id="ext-guo-2016">
+Guo H, Yang Y, Liu K, Xu W, Gao J, Duan H, Du B, Ding Y, Wang C. 2016. Comparative genomic analysis of <em>Delftia tsuruhatensis</em> MTQ3 and the identification of functional NRPS genes for siderophore production. <em>BioMed Res Int</em>. 2016:3687619. <a href="https://doi.org/10.1155/2016/3687619" target="_blank" rel="noopener noreferrer">doi:10.1155/2016/3687619<span class="visually-hidden"> (opens in new tab)</span></a>
+</li>
+
+<li id="ext-wang-2024">
+Wang SX, Park M, Kim SG. 2024. Complete genome sequence of <em>Delftia tsuruhatensis</em> strain HA60 isolated from a commercial hydroxyapatite nano-particle product (nano-hydroxyapatite). <em>Microbiol Resour Announc</em>. 13(6):e00171-24. <a href="https://doi.org/10.1128/mra.00171-24" target="_blank" rel="noopener noreferrer">doi:10.1128/mra.00171-24<span class="visually-hidden"> (opens in new tab)</span></a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38700346/" target="_blank" rel="noopener noreferrer">PubMed: 38700346<span class="visually-hidden"> (opens in new tab)</span></a>
+</li>
+
+<li id="ext-balde-2024">
+Baldé CP, Kuehr R, Yamamoto T, McDonald R, D'Angelo E, Althaf S, et al. 2024. <em>The Global E-waste Monitor 2024</em>. International Telecommunication Union (ITU) and United Nations Institute for Training and Research (UNITAR), Geneva/Bonn. <a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/" target="_blank" rel="noopener noreferrer">Read the report<span class="visually-hidden"> (opens in new tab)</span></a>
 </li>
 
 </ol>

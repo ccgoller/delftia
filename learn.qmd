@@ -1,17 +1,17 @@
 ---
 title: ""
 pagetitle: "Learn"
-description: "Explore Delftia through a visual presentation, course resources, and the Delftia book."
+description: "Explore Delftia through a visual presentation, course resources, the Delftia book, a plain-language glossary, and interactive knowledge checks."
 ---
 
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="learn-heading">
   <h1 id="learn-heading">Learn</h1>
-  <p class="hero-subtitle">Course resources, the Delftia book, and a big-picture science story.</p>
+  <p class="hero-subtitle">Course resources, <em>The Delftia Book</em>, a visual science story, key terms, and interactive knowledge checks.</p>
 </section>
 ```
 
-Explore microbiology and *Delftia* with these learning resources.
+Explore microbiology and the genus *Delftia* with these open learning resources.
 
 ::: {.card-grid}
 ::: {.feature-card}
@@ -19,7 +19,7 @@ Explore microbiology and *Delftia* with these learning resources.
 
 ## Delftia in Big Numbers
 
-Discover *Delftia* beyond gold: genomes, plant-associated bacteria, and community science, alongside the global e-waste challenge.
+Discover *Delftia* beyond gold: published genomes ([Hou et al., 2015](#learn-ref-hou); [Wang et al., 2024](#learn-ref-wang)), siderophore genes ([Guo et al., 2016](#learn-ref-guo)), and citizen science ([Spence et al., 2025](#learn-ref-spence)), alongside global e-waste context ([Baldé et al., 2024](#learn-ref-balde)).
 
 [Explore the presentation](delftia-in-big-numbers.qmd)
 :::
@@ -29,7 +29,7 @@ Discover *Delftia* beyond gold: genomes, plant-associated bacteria, and communit
 
 ## MB 360
 
-Access the MB 360 course resource.
+Access the NC State MB 360 course resource for hands-on microbiology inquiry and *Delftia* lab activities.
 
 [Visit MB 360](https://go.ncsu.edu/mb360)
 :::
@@ -39,11 +39,235 @@ Access the MB 360 course resource.
 
 ## Delftia Book
 
-Explore the Delftia book for learning about this remarkable bacterium.
+Explore *The Delftia Book* on NC State Pressbooks — including LSC 170 *Microbial Superheroes* modules, student essays, and WikiEDU contributions.
 
 [Read the Delftia book](https://go.ncsu.edu/delftiabook)
 :::
 
 :::
 
-Connect your learning to our [research projects](research.qmd) and [publications](references.qmd).
+## Plain-Language Glossary {#glossary}
+
+New to microbiology or genomics? Expand any term below for a plain-language definition grounded in the primary literature.
+
+```{=html}
+<div class="glossary-list">
+  <details class="glossary-item">
+    <summary>Biomineralization</summary>
+    <p>The process by which living organisms promote the formation of solid minerals. In characterized <em>Delftia acidovorans</em> strains, the secreted molecule delftibactin converts toxic dissolved gold ions (Au³⁺) into inert solid gold nanoparticles (<a href="#learn-ref-johnston">Johnston et al., 2013</a>).</p>
+  </details>
+  <details class="glossary-item">
+    <summary>Delftibactin</summary>
+    <p>A secreted nonribosomal peptide metallophore produced by characterized <em>D. acidovorans</em> strains that binds and reduces soluble gold ions, protecting the bacterium from gold toxicity (<a href="#learn-ref-johnston">Johnston et al., 2013</a>; <a href="#learn-ref-sai">Sai et al., 2026</a>).</p>
+  </details>
+  <details class="glossary-item">
+    <summary>Gram-negative bacterium</summary>
+    <p>A bacterium with a thin peptidoglycan cell wall surrounded by an outer lipid membrane containing lipopolysaccharide (LPS). Members of the genus <em>Delftia</em> are Gram-negative, rod-shaped, aerobic, and non-fermentative (<a href="#learn-ref-wen">Wen et al., 1999</a>).</p>
+  </details>
+  <details class="glossary-item">
+    <summary>Metagenome-assembled genome (MAG)</summary>
+    <p>A microbial genome reconstructed computationally by assembling and grouping DNA sequences directly from a mixed environmental sample rather than culturing a single isolate first (<a href="#learn-ref-whitham">Whitham &amp; Goller, 2026</a>).</p>
+  </details>
+  <details class="glossary-item">
+    <summary>Nonribosomal peptide synthetase (NRPS)</summary>
+    <p>Large multi-enzyme complexes that assemble specialized peptide molecules independently of ribosomes. NRPS genes are involved in producing both delftibactin and siderophores in studied <em>Delftia</em> strains (<a href="#learn-ref-johnston">Johnston et al., 2013</a>; <a href="#learn-ref-guo">Guo et al., 2016</a>).</p>
+  </details>
+  <details class="glossary-item">
+    <summary>Opportunistic pathogen</summary>
+    <p>An organism that typically lives harmlessly in the environment or on surfaces but can cause infection under specific host vulnerabilities — such as weakened immunity or indwelling medical devices like catheters (<a href="#learn-ref-mcneill">McNeill et al., 2015</a>; <a href="#learn-ref-sai">Sai et al., 2026</a>).</p>
+  </details>
+  <details class="glossary-item">
+    <summary>Rhizosphere</summary>
+    <p>The narrow zone of soil directly influenced by plant roots and root exudates. <em>D. tsuruhatensis</em> strain MTQ3 was isolated from the tobacco rhizosphere (<a href="#learn-ref-hou">Hou et al., 2015</a>).</p>
+  </details>
+  <details class="glossary-item">
+    <summary>Siderophore</summary>
+    <p>A small, high-affinity iron-chelating molecule secreted by microbes to scavenge scarce iron from their environment (<a href="#learn-ref-guo">Guo et al., 2016</a>).</p>
+  </details>
+</div>
+```
+
+```{=html}
+<section id="knowledge-check" class="knowledge-check" aria-labelledby="learn-kc-heading" data-knowledge-check>
+  <div class="kc-header">
+    <h2 id="learn-kc-heading">Knowledge Check: Test Your Understanding of <em>Delftia</em></h2>
+    <p class="kc-intro">
+      Select one answer per question and click <strong>Check answer</strong> (or <strong>Check all answers</strong>)
+      to view immediate feedback with citations to the primary literature.
+    </p>
+  </div>
+
+  <form class="kc-form" novalidate>
+    <fieldset class="kc-question" data-kc-question data-correct="b">
+      <legend class="kc-legend">1. Why was the bacterial genus <em>Delftia</em> given its name in 1999?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q1" value="a">
+          <span>After the Latin word for gold-producing bacteria</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q1" value="b">
+          <span>After the Dutch city of Delft, where the type species was originally isolated and in recognition of Delft's bacteriology groups</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q1" value="c">
+          <span>After the researcher who first sequenced the MTQ3 genome</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> After the Dutch city of Delft, where the type species was originally isolated and in recognition of Delft's bacteriology groups.</p>
+          <p>When Wen et al. (1999) reclassified <em>Comamonas acidovorans</em> into the new genus <em>Delftia</em>, they named it after Delft, Netherlands, where L. E. den Dooren de Jong first isolated the organism in 1926 (<a href="#learn-ref-wen">Wen et al., 1999</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset class="kc-question" data-kc-question data-correct="c">
+      <legend class="kc-legend">2. What is the most accurate statement about <em>D. acidovorans</em>, gold biomineralization, and global e-waste?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q2" value="a">
+          <span><em>D. acidovorans</em> creates new gold atoms and already recycles most of the world's e-waste.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q2" value="b">
+          <span>Because 77.7% of global e-waste in 2022 was undocumented, all of it was confirmed dumped in landfills.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q2" value="c">
+          <span>Delftibactin transforms dissolved gold ions into solid nanoparticles in lab studies, which motivates research but is not yet a proven industrial e-waste recycling solution.</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> Delftibactin transforms dissolved gold ions into solid nanoparticles in lab studies, which motivates research but is not yet a proven industrial e-waste recycling solution.</p>
+          <p>Gold changes chemical form rather than being created from nothing (<a href="#learn-ref-johnston">Johnston et al., 2013</a>). Globally, 62 million metric tonnes of e-waste were generated in 2022 and 22.3% was documented as formally collected and recycled — the remaining 77.7% includes informal handling and tracking gaps, not exclusively landfilling (<a href="#learn-ref-balde">Baldé et al., 2024</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset class="kc-question" data-kc-question data-correct="a">
+      <legend class="kc-legend">3. Why should researchers avoid treating a trait found in one <em>Delftia</em> genome — such as MTQ3 or TC1 — as true for every strain in the genus?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q3" value="a">
+          <span><em>Delftia</em> has a large accessory gene pool, so small-molecule and metabolic capabilities are strain- and lineage-specific rather than genus-universal.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q3" value="b">
+          <span>All <em>Delftia</em> strains have identical circular chromosomes of exactly 6.27 Mb.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q3" value="c">
+          <span>Draft genomes cannot contain any coding sequences.</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> <em>Delftia</em> has a large accessory gene pool, so small-molecule and metabolic capabilities are strain- and lineage-specific rather than genus-universal.</p>
+          <p>Comparative genomics shows an open pangenome across <em>Delftia</em>, and biosynthetic clusters like the <em>del</em> cluster are incomplete or absent in subsets of strains (<a href="#learn-ref-sai">Sai et al., 2026</a>). Even within <em>D. tsuruhatensis</em>, published reports vary in genome length and assembly status — e.g., MTQ3 (6.27 Mb draft; <a href="#learn-ref-hou">Hou et al., 2015</a>) versus HA60 (6.92 Mb complete; <a href="#learn-ref-wang">Wang et al., 2024</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset class="kc-question" data-kc-question data-correct="b">
+      <legend class="kc-legend">4. Why does clinical research pay close attention to <em>Delftia</em> species even though they are common environmental bacteria?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q4" value="a">
+          <span>They are strict human-only pathogens that cannot survive in soil or water.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q4" value="b">
+          <span>Certain isolates act as opportunistic pathogens (often linked to indwelling catheters or immunocompromised hosts), can resist common antibiotics like aminoglycosides, and stimulate pro-inflammatory responses in monocytes.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q4" value="c">
+          <span>They are viruses that infect human monocytes directly.</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> Certain isolates act as opportunistic pathogens (often linked to indwelling catheters or immunocompromised hosts), can resist common antibiotics like aminoglycosides, and stimulate pro-inflammatory responses in monocytes.</p>
+          <p>Laboratory work with THP-1 monocytes showed elevated COX-2, MARCKS, and TNF inflammatory markers upon stimulation with heat-killed <em>Delftia</em> spp. (<a href="#learn-ref-mcneill">McNeill et al., 2015</a>), and recent reviews emphasize evaluating safety carefully before considering applied deployment (<a href="#learn-ref-sai">Sai et al., 2026</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset class="kc-question" data-kc-question data-correct="c">
+      <legend class="kc-legend">5. How did the “Where is <em>Delftia</em>?” curriculum connect introductory and advanced undergraduate students?</legend>
+      <div class="kc-options">
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q5" value="a">
+          <span>Students only memorized textbook definitions without collecting or analyzing data.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q5" value="b">
+          <span>Only graduate students were allowed to participate in environmental sampling.</span>
+        </label>
+        <label class="kc-option">
+          <input type="radio" name="learn-kc-q5" value="c">
+          <span>Introductory environmental science students collected environmental samples while upper-level biotechnology students analyzed genetic diversity in a key delftibactin gene using high-throughput molecular methods.</span>
+        </label>
+      </div>
+      <div class="kc-question-actions">
+        <button type="button" class="btn btn-primary kc-check-btn" hidden>Check answer</button>
+      </div>
+      <div class="kc-feedback" role="status" aria-live="polite" hidden></div>
+      <details class="kc-answer-key">
+        <summary>Reveal answer and explanation</summary>
+        <div class="kc-explanation">
+          <p><strong>Answer:</strong> Introductory environmental science students collected environmental samples while upper-level biotechnology students analyzed genetic diversity in a key delftibactin gene using high-throughput molecular methods.</p>
+          <p>Spence et al. (2025) integrated sampling from ES 100 and BIOL 2700 with automated high-throughput molecular analysis in BIT 479/579, building on the campus-wide citizen science model reported by Riley et al. (2020) (<a href="#learn-ref-spence">Spence et al., 2025</a>; <a href="#learn-ref-riley">Riley et al., 2020</a>).</p>
+        </div>
+      </details>
+    </fieldset>
+  </form>
+
+  <div class="kc-footer">
+    <button type="button" class="btn btn-primary kc-check-all" hidden>Check all answers</button>
+    <button type="button" class="btn btn-outline-primary kc-reset" hidden>Reset quiz</button>
+    <p class="kc-score" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="site-sources" aria-labelledby="learn-sources-heading">
+  <h2 id="learn-sources-heading">Sources Cited on This Page</h2>
+  <ol>
+    <li id="learn-ref-wen">Wen A, Fegan M, Hayward C, Chakraborty S, Sly LI. 1999. Phylogenetic relationships among members of the Comamonadaceae, and description of <em>Delftia acidovorans</em> (den Dooren de Jong 1926 and Tamaoka et al. 1987) gen. nov., comb. nov. <em>Int J Syst Bacteriol</em>. 49(2):567–576. <a href="https://doi.org/10.1099/00207713-49-2-567">doi:10.1099/00207713-49-2-567</a>.</li>
+    <li id="learn-ref-johnston">Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. 2013. Gold biomineralization by a metallophore from a gold-associated microbe. <em>Nat Chem Biol</em>. 9(4):241–243. <a href="https://doi.org/10.1038/nchembio.1179">doi:10.1038/nchembio.1179</a>.</li>
+    <li id="learn-ref-hou">Hou Q, Wang C, Guo H, et al. 2015. Draft genome sequence of <em>Delftia tsuruhatensis</em> MTQ3, a strain of plant growth-promoting rhizobacterium with antimicrobial activity. <em>Genome Announc</em>. 3(4):e00822-15. <a href="https://doi.org/10.1128/genomeA.00822-15">doi:10.1128/genomeA.00822-15</a>.</li>
+    <li id="learn-ref-mcneill">McNeill RM, DeFoor WM, Goller CC, Ott LE. 2015. <em>Delftia</em> spp. elicit a pro-inflammatory response in monocytes. <em>J Young Investigators</em>. 29 (November 2015). <a href="https://www.jyi.org/2015-november/2017/3/22/new">Read article at JYI</a>.</li>
+    <li id="learn-ref-guo">Guo H, Yang Y, Liu K, et al. 2016. Comparative genomic analysis of <em>Delftia tsuruhatensis</em> MTQ3 and the identification of functional NRPS genes for siderophore production. <em>BioMed Res Int</em>. 2016:3687619. <a href="https://doi.org/10.1155/2016/3687619">doi:10.1155/2016/3687619</a>.</li>
+    <li id="learn-ref-riley">Riley NG, Goller CC, Leggett ZH, Lewis DM, Ciccone K, Dunn RR. 2020. Catalyzing rapid discovery of gold-precipitating bacterial lineages with university students. <em>PeerJ</em>. 8:e8925. <a href="https://doi.org/10.7717/peerj.8925">doi:10.7717/peerj.8925</a>.</li>
+    <li id="learn-ref-wang">Wang SX, Park M, Kim SG. 2024. Complete genome sequence of <em>Delftia tsuruhatensis</em> strain HA60 isolated from a commercial hydroxyapatite nano-particle product (nano-hydroxyapatite). <em>Microbiol Resour Announc</em>. 13(6):e00171-24. <a href="https://doi.org/10.1128/mra.00171-24">doi:10.1128/mra.00171-24</a>.</li>
+    <li id="learn-ref-balde">Baldé CP, Kuehr R, Yamamoto T, et al. 2024. <em>The Global E-waste Monitor 2024</em>. ITU and UNITAR, Geneva/Bonn. <a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/">Read the report</a>.</li>
+    <li id="learn-ref-spence">Spence PL, Goller C, Riley N, Norman D, Leggett Z. 2025. Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum. <em>J Microbiol Biol Educ</em>. 26(1):e00088-24. <a href="https://doi.org/10.1128/jmbe.00088-24">doi:10.1128/jmbe.00088-24</a>.</li>
+    <li id="learn-ref-sai">Sai P, Hoyek A, Goller CC. 2026. <em>Delftia</em> as a small-molecule chassis: lessons from delftibactin and harmane. <em>Appl Environ Microbiol</em>. 92(5):e00277-25. <a href="https://doi.org/10.1128/aem.00277-25">doi:10.1128/aem.00277-25</a>.</li>
+    <li id="learn-ref-whitham">Whitham JM, Goller CC. 2026. Improving knowledge of metagenome-assembled genomes (MAGs) through bioinformatics and article annotation. <em>J Microbiol Biol Educ</em>. 27(1):e00226-25. <a href="https://doi.org/10.1128/jmbe.00226-25">doi:10.1128/jmbe.00226-25</a>.</li>
+  </ol>
+</section>
+<script src="knowledge-check.js" defer></script>
+```
+
+Connect your learning to our [research projects](research.qmd), [genome comparison tool](dashboard-genome-comparison.qmd), and [publications](references.qmd).

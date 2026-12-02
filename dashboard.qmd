@@ -7,17 +7,17 @@ description: "Interactive annual and cumulative Delftia publication counts, geno
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="dashboard-heading">
   <h1 id="dashboard-heading">Dashboard</h1>
-  <p class="hero-subtitle">A live window into the growing body of Delftia research.</p>
+  <p class="hero-subtitle">A live window into the growing body of <em>Delftia</em> research across public databases.</p>
 </section>
 ```
 
-Explore research across the genus *Delftia*. These live public database results are not limited to the Delftia Project.
+Explore peer-reviewed publications and genome assemblies across the entire genus *Delftia* (NCBI Taxonomy ID **80865**; [Wen et al., 1999](references.qmd#ext-wen-1999)). These live public database results reflect global scientific output and are not limited to The Delftia Project.
 
 [Compare features reported for two *Delftia* genomes](dashboard-genome-comparison.qmd).
 
 ## Research Growth by Year
 
-Orange shows **PubMed publications**, blue shows **cumulative publications**, gray shows **genome assemblies by release year**, and yellow shows **cumulative genome assemblies** through each year. These counts cover all matching records in today's databases, not historical database snapshots or unique strains. Assemblies are retrieved from ENA; genome years use NCBI Datasets **assembly release dates** matched by accession and version, never record update dates. ENA's assembly search does not provide first-public dates. Assemblies without a matching valid release date are excluded from both genome lines. Release dates describe the reported assembly version, not necessarily a strain's first genome release. The current year is incomplete.
+Orange shows **PubMed publications**, blue shows **cumulative publications**, gray shows **genome assemblies by release year**, and yellow shows **cumulative genome assemblies** through each year. These counts cover all matching records in today's databases, not historical database snapshots or unique strains. Assemblies are retrieved from the European Nucleotide Archive (ENA); genome years use NCBI Datasets **assembly release dates** matched by accession and version, never record update dates. ENA's assembly search does not provide first-public dates. Assemblies without a matching valid release date are excluded from both genome lines. Release dates describe the reported assembly version, not necessarily a strain's first genome release. The current year is incomplete.
 
 [Browse Delftia assemblies on NCBI Datasets](https://www.ncbi.nlm.nih.gov/datasets/genome/?taxon=80865)
 
@@ -89,7 +89,7 @@ Counts of articles matching **Delftia** in PubMed, retrieved through Europe PMC 
 </section>
 ```
 
-### Delftia Genome Assemblies by Species
+### *Delftia* Genome Assemblies by Species
 
 Counts of all *Delftia* genome assembly records in ENA (genus taxonomy **80865**), grouped by scientific name. Assemblies are not necessarily unique strains or complete genomes. Date sorting uses the most recent record update for each species. This is a current database inventory, **not a release-year graph**: record update dates do not establish when a genome was first published.
 
@@ -123,7 +123,7 @@ Up to 10 publications matching **Delftia**, newest publication date first, from 
 
 ## Latest Genomes {#latest-genomes}
 
-Up to 10 *Delftia* genome assemblies from the European Nucleotide Archive (ENA), including assembly names, species and strains within the genus. Choose name order or newest/oldest record updates first. **Updated dates refer to database records, not necessarily new genome releases.**
+Up to 10 *Delftia* genome assemblies from the European Nucleotide Archive (ENA), including assembly names, species, and strains within the genus. Choose name order or newest/oldest record updates first. **Updated dates refer to database records, not necessarily new genome releases.**
 
 [Browse Delftia genome assemblies on ENA](https://www.ebi.ac.uk/ena/browser/advanced-search?result=assembly&amp;query=tax_tree%2880865%29)
 
@@ -141,4 +141,4 @@ Up to 10 *Delftia* genome assemblies from the European Nucleotide Archive (ENA),
 ```
 :::
 
-For background, explore our [research projects](research.qmd) and [publications](references.qmd).
+For background and guided interpretation, explore our [research projects](research.qmd), [publications](references.qmd), and [learning resources & knowledge checks](learn.qmd#knowledge-check).
