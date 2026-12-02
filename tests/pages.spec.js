@@ -595,3 +595,41 @@ test('people page separates current contributors from lab alumni', async ({ page
     await expect(alumniCards.filter({ hasText: name })).toHaveCount(1);
   }
 });
+
+for (const theme of ['light', 'dark']) {
+  test(`atlas page embeds Delftia Atlas and supports chapter deep-linking in ${theme} mode`, async ({ page }) => {
+    await page.addInitScript(value => localStorage.setItem('delftia-theme', value), theme);
+    await page.route('https://delftia-atlas.ai.studio/**', route =>
+      route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><body><main>Delftia Atlas mock</main></body></html>' }));
+    await page.goto('/atlas.html#genomics');
+    await expect(page.getByRole('heading', { level: 1, name: 'Delftia Atlas' })).toBeVisible();
+    const frame = page.locator('#delftia-atlas-frame');
+    await expect(frame).toHaveAttribute('src', 'https://delftia-atlas.ai.studio/#genomics');
+    await expect(page.locator('#atlas-external-link')).toHaveAttribute('href', 'https://delftia-atlas.ai.studio/#genomics');
+    const genomicsBtn = page.getByRole('button', { name: 'Comparative Genomics' });
+    await expect(genomicsBtn).toHaveAttribute('aria-pressed', 'true');
+
+    await page.getByRole('button', { name: 'Capabilities & Gold' }).click();
+    await expect(frame).toHaveAttribute('src', 'https://delftia-atlas.ai.studio/#capabilities');
+    await expect(page.getByRole('button', { name: 'Capabilities & Gold' })).toHaveAttribute('aria-pressed', 'true');
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    const results = await new AxeBuilder({ page })
+      .exclude('#delftia-atlas-frame')
+      .withRules(['color-contrast'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
+
+test('homepage Atlas launcher links directly into Atlas chapters', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('.hero-section').getByRole('link', { name: 'Launch Delftia Atlas' }))
+    .toHaveAttribute('href', /atlas\.html$/);
+  const atlasSection = page.locator('.atlas-launcher');
+  await expect(atlasSection.locator('.atlas-card')).toHaveCount(4);
+  for (const hash of ['#distribution', '#genomics', '#capabilities', '#check']) {
+    await expect(atlasSection.locator(`a[href$="atlas.html${hash}"]`)).toHaveCount(1);
+  }
+});
+

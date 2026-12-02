@@ -1,0 +1,127 @@
+---
+title: ""
+pagetitle: "Delftia Atlas"
+description: "Interactive microbiology field guide exploring Delftia acidovorans global biogeography, comparative genomics across 61 genomes, biodegradation, and heavy-metal tolerance."
+page-layout: full
+body-classes: atlas-page
+---
+
+```{=html}
+<section class="atlas-toolbar" aria-labelledby="atlas-heading">
+  <div class="atlas-toolbar-inner">
+    <div class="atlas-toolbar-copy">
+      <p class="atlas-eyebrow">Interactive Field Guide · 61 Genomes · Biogeography &amp; Metabolism</p>
+      <h1 id="atlas-heading">Delftia Atlas</h1>
+      <p class="atlas-toolbar-subtitle">
+        Explore <em>Delftia acidovorans</em> global distribution, chromosomal synteny, open pangenomics,
+        biodegradation pathways, and gold-binding metallophores in one interactive workspace.
+      </p>
+    </div>
+    <div class="atlas-toolbar-actions">
+      <a
+        id="atlas-external-link"
+        href="https://delftia-atlas.ai.studio/"
+        class="btn-hero btn-primary-hero btn-hero--compact"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Open Full Screen ↗</a>
+      <a href="dashboard.html" class="btn-hero btn-outline-hero btn-hero--compact">Live Database Dashboard</a>
+    </div>
+  </div>
+
+  <nav class="atlas-jump-nav" aria-label="Jump to an Atlas chapter">
+    <span class="atlas-jump-label">Chapters:</span>
+    <button type="button" class="atlas-jump-btn is-active" data-atlas-section="" aria-pressed="true">Overview</button>
+    <button type="button" class="atlas-jump-btn" data-atlas-section="distribution" aria-pressed="false">Biogeography</button>
+    <button type="button" class="atlas-jump-btn" data-atlas-section="genomics" aria-pressed="false">Comparative Genomics</button>
+    <button type="button" class="atlas-jump-btn" data-atlas-section="capabilities" aria-pressed="false">Capabilities &amp; Gold</button>
+    <button type="button" class="atlas-jump-btn" data-atlas-section="check" aria-pressed="false">Knowledge Check</button>
+  </nav>
+</section>
+
+<section class="atlas-embed-section" aria-label="Embedded Delftia Atlas application">
+  <div class="atlas-frame-wrap">
+    <iframe
+      id="delftia-atlas-frame"
+      class="atlas-frame"
+      src="https://delftia-atlas.ai.studio/"
+      title="Delftia Atlas — Comparative Genomics, Distribution and Microbiology"
+      loading="eager"
+      allow="clipboard-write"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
+  <noscript>
+    <p class="atlas-fallback-note">
+      JavaScript is disabled in your browser. You can open the interactive app directly at
+      <a href="https://delftia-atlas.ai.studio/">delftia-atlas.ai.studio</a>.
+    </p>
+  </noscript>
+  <p class="atlas-footnote">
+    Looking for course materials, live PubMed/ENA counts, or how to join?
+    Visit <a href="learn.html">Learn</a>, <a href="dashboard.html">Dashboard</a>, or
+    <a href="about.html#get-involved">Get Involved</a>.
+  </p>
+</section>
+
+<script>
+  (function() {
+    const BASE_URL = 'https://delftia-atlas.ai.studio/';
+    const VALID_SECTIONS = new Set([
+      '',
+      'general-intro',
+      'distribution',
+      'genomics',
+      'capabilities',
+      'scientific-context',
+      'check',
+    ]);
+
+    const frame = document.getElementById('delftia-atlas-frame');
+    const externalLink = document.getElementById('atlas-external-link');
+    const buttons = [...document.querySelectorAll('.atlas-jump-btn')];
+
+    function normalizeSection(raw) {
+      const cleaned = (raw || '').replace(/^#/, '').trim();
+      return VALID_SECTIONS.has(cleaned) ? cleaned : '';
+    }
+
+    function setSection(section, updateHistory) {
+      const target = normalizeSection(section);
+      const url = target ? `${BASE_URL}#${target}` : BASE_URL;
+      if (frame && frame.getAttribute('src') !== url) {
+        frame.setAttribute('src', url);
+      }
+      if (externalLink) {
+        externalLink.setAttribute('href', url);
+      }
+      for (const btn of buttons) {
+        const active = btn.getAttribute('data-atlas-section') === target;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      }
+      if (updateHistory && window.history && window.history.replaceState) {
+        const nextHash = target ? `#${target}` : window.location.pathname;
+        window.history.replaceState(null, '', nextHash);
+      }
+    }
+
+    const initialSection = normalizeSection(
+      window.location.hash || new URLSearchParams(window.location.search).get('section')
+    );
+    if (initialSection) {
+      setSection(initialSection, false);
+    }
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', function() {
+        setSection(btn.getAttribute('data-atlas-section'), true);
+      });
+    }
+
+    window.addEventListener('hashchange', function() {
+      setSection(window.location.hash, false);
+    });
+  })();
+</script>
+```

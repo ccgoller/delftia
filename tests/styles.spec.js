@@ -13,7 +13,7 @@ async function ready(page) {
 async function checkStyles(page, theme) {
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   await expect(page.locator('body')).toHaveCSS('background-color',
-    theme === 'dark' ? 'rgb(15, 13, 10)' : 'rgb(255, 255, 255)');
+    theme === 'dark' ? 'rgb(15, 13, 10)' : 'rgb(250, 250, 247)');
   for (const card of await page.locator('.feature-card, .news-card, .team-card, .timeline-card, .ref-list li').all()) {
     await expect(card).toHaveCSS('background-color',
       theme === 'dark' ? 'rgb(36, 27, 19)' : 'rgb(255, 255, 255)');

@@ -27,6 +27,8 @@ website:
     foreground: "white"
     search: false
     right:
+      - href: atlas.qmd
+        text: Atlas
       - href: about.qmd
         text: About
       - href: learn.qmd
@@ -53,6 +55,8 @@ website:
     right:
       - text: "Home"
         href: index.qmd
+      - text: "Atlas"
+        href: atlas.qmd
       - text: "About"
         href: about.qmd
       - text: "Research"
@@ -77,4 +81,5 @@ format:
       - theme.scss
     css: styles.css
     toc: false
+    include-in-header: _head-fonts.html
     include-before-body: _before-body.html
