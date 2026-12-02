@@ -6,6 +6,7 @@ description: "Select two Delftia genome assemblies to compare their reported fea
 
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="genome-comparison-heading">
+  <p class="page-eyebrow">Comparative Genomics · Two-Genome Feature Explorer</p>
   <h1 id="genome-comparison-heading">Compare <em>Delftia</em> Genomes</h1>
   <p class="hero-subtitle">Select two <em>Delftia</em> genome assemblies and compare their reported features.</p>
 </section>

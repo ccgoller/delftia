@@ -6,6 +6,7 @@ description: "Explore Delftia research projects in hands-on microbiology, compar
 
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="research-heading">
+  <p class="page-eyebrow">Research Program · Genomics, Biomineralization &amp; Ecology</p>
   <h1 id="research-heading">Research</h1>
   <p class="hero-subtitle">Projects connecting microbiology, comparative genomics, small-molecule chemistry, and community science.</p>
 </section>

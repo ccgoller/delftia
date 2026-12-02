@@ -6,6 +6,7 @@ description: "Meet the educators, undergraduate researchers, lab alumni, and com
 
 ```{=html}
 <section class="hero-section hero-section--compact" aria-labelledby="people-heading">
+  <p class="page-eyebrow">People · Contributors &amp; Lab Alumni</p>
   <h1 id="people-heading">People</h1>
   <p class="hero-subtitle">Meet the educators, students, alumni, and community contributors behind The Delftia Project.</p>
 </section>
