@@ -9,6 +9,7 @@ body-classes: home
 ```{=html}
 <!-- ===== HERO ===== -->
 <section class="hero-section" aria-labelledby="hero-heading">
+  <p class="hero-eyebrow">Delftia acidovorans · Interactive Field Guide &amp; Research Hub</p>
   <h1 id="hero-heading">The Delftia Project</h1>
   <p class="hero-subtitle">
     Exploring the biology of <em>Delftia acidovorans</em> — a remarkable Gram-negative
@@ -16,8 +17,9 @@ body-classes: home
     built environments, and power hands-on undergraduate research and citizen science.
   </p>
   <div class="hero-actions">
-    <a href="about.html#get-involved" class="btn-hero btn-primary-hero">Get Involved</a>
+    <a href="atlas.html" class="btn-hero btn-primary-hero">Launch Delftia Atlas</a>
     <a href="#research-highlights" class="btn-hero btn-outline-hero">Explore Research</a>
+    <a href="about.html#get-involved" class="btn-hero btn-outline-hero">Get Involved</a>
   </div>
 </section>
 
@@ -146,6 +148,67 @@ body-classes: home
     </div>
   </div>
 </section>
+
+<!-- ===== EXPLORE THE DELFTIA ATLAS ===== -->
+<section class="atlas-launcher" aria-labelledby="atlas-launcher-heading">
+  <div class="atlas-launcher-inner">
+    <div class="atlas-launcher-header">
+      <p class="atlas-eyebrow atlas-eyebrow--light">Interactive Field Guide · delftia-atlas.ai.studio</p>
+      <h2 id="atlas-launcher-heading" class="section-title">Explore the Delftia Atlas</h2>
+      <p class="section-subtitle">
+        Jump straight into any chapter of the interactive field guide — or browse the full workspace inside
+        <a href="atlas.html">delftia.org/atlas</a>.
+      </p>
+    </div>
+
+    <div class="card-grid atlas-card-grid">
+      <article class="feature-card atlas-card">
+        <span class="atlas-meta-badge">01 · Biogeography · Est. 5 min</span>
+        <h3>Global Distribution &amp; Ecology</h3>
+        <p>
+          Explore where <em>Delftia</em> thrives across soils, freshwater, rhizospheres, and built environments
+          with Natural Earth biogeography and literature trends.
+        </p>
+        <p class="atlas-card-cta"><a href="atlas.html#distribution">Open Biogeography →</a></p>
+      </article>
+
+      <article class="feature-card atlas-card">
+        <span class="atlas-meta-badge">02 · 61 Genomes · Est. 12 min</span>
+        <h3>Comparative Genomics &amp; Synteny</h3>
+        <p>
+          Inspect open pangenomics, chromosomal synteny, pairwise core-vs.-unique gene comparisons, and
+          MB 360 summary reports.
+        </p>
+        <p class="atlas-card-cta"><a href="atlas.html#genomics">Open Genomics Workspace →</a></p>
+      </article>
+
+      <article class="feature-card atlas-card">
+        <span class="atlas-meta-badge">03 · Metabolism &amp; Gold</span>
+        <h3>Biodegradation &amp; Metallophores</h3>
+        <p>
+          Investigate the <em>delA–delH</em> delftibactin metallophore island, heavy-metal defense,
+          nitrile degradation, and secretion traits.
+        </p>
+        <p class="atlas-card-cta"><a href="atlas.html#capabilities">Open Capabilities →</a></p>
+      </article>
+
+      <article class="feature-card atlas-card">
+        <span class="atlas-meta-badge">04 · Interactive Check</span>
+        <h3>Field Guide Knowledge Check</h3>
+        <p>
+          Test your understanding of <em>Delftia</em> ecology, comparative genomics, and strain-level
+          chemistry directly inside the Atlas.
+        </p>
+        <p class="atlas-card-cta"><a href="atlas.html#check">Open Atlas Check →</a></p>
+      </article>
+    </div>
+
+    <div class="atlas-launcher-footer">
+      <a href="atlas.html" class="btn btn-primary">Open Full Delftia Atlas</a>
+      <a href="dashboard.html" class="btn btn-outline-primary">View Live PubMed &amp; ENA Dashboard</a>
+    </div>
+  </div>
+</section>
 ```
 
 ## What is *Delftia acidovorans*? {#about-delftia}
@@ -188,6 +251,7 @@ Today, *Delftia* species are detected across soil, freshwater, plant rhizosphere
           critically analyzing "Microbial Superheroes" literature
           (<a href="#discover-ref-community">Spence et al., 2025</a>).
         </p>
+        <p class="card-section-link"><a href="learn.html">Explore Learn &amp; Courses →</a></p>
       </div>
 
       <div class="feature-card">
@@ -200,6 +264,7 @@ Today, *Delftia* species are detected across soil, freshwater, plant rhizosphere
           (<a href="#ref-riley-2020">Riley et al., 2020</a>;
           <a href="#ref-whitham-2026">Whitham &amp; Goller, 2026</a>).
         </p>
+        <p class="card-section-link"><a href="research.html">Browse Research Projects →</a></p>
       </div>
 
       <div class="feature-card">
@@ -212,6 +277,7 @@ Today, *Delftia* species are detected across soil, freshwater, plant rhizosphere
           (<a href="#ref-riley-2020">Riley et al., 2020</a>;
           <a href="#discover-ref-community">Spence et al., 2025</a>).
         </p>
+        <p class="card-section-link"><a href="people.html">Meet the Team &amp; Community →</a></p>
       </div>
 
     </div>

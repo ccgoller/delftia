@@ -79,6 +79,7 @@ jobs:
           set -euo pipefail
           expected_pages=(
             "index.html"
+            "atlas.html"
             "about.html"
             "news.html"
             "references.html"
