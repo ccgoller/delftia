@@ -1417,8 +1417,7 @@ body:not(.home) .hero-section .hero-subtitle {
 }
 
 /* Links (WCAG 1.4.1 — do not rely on color alone for body links) --- */
-main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):not([class*="btn-"]),
-.page-footer a:not(.btn):not([class*="btn-"]) {
+main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):not([class*="btn-"]) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -1444,17 +1443,35 @@ main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):not([class*="
 #quarto-footer,
 .page-footer {
   background-color: var(--delftia-umber);
-  color: var(--delftia-gold-glow);
-  padding: 2rem 1rem;
-  border-top: 3px solid var(--delftia-gold);
+  color: #D6CEC2;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid rgba(232, 149, 75, 0.25);
   transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+#quarto-footer .nav-footer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+  min-height: auto;
+  font-size: inherit;
+}
+
+#quarto-footer .nav-footer-left {
+  color: #C7BEB0;
+  font-size: 0.78rem;
 }
 
 #quarto-footer a,
 .page-footer a,
 #quarto-footer a:visited,
 .page-footer a:visited {
-  color: var(--delftia-gold-glow);
+  color: #E8E1D5;
+  text-decoration: none;
+  font-weight: 400;
 }
 
 #quarto-footer a:hover,
@@ -1462,6 +1479,8 @@ main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):not([class*="
 #quarto-footer a:focus,
 .page-footer a:focus {
   color: var(--delftia-gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ---- Content area styling for dark mode ------------------- */
@@ -1951,15 +1970,18 @@ html[data-reading-focus="true"] .cta-section {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
 }
 
 .footer-github-icon {
   display: inline-block;
-  vertical-align: middle;
-  color: var(--delftia-gold-glow);
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+  color: #E8E1D5;
   transition: color var(--transition-fast);
-  margin: 0 0.25rem;
+  margin: 0 0.1rem;
 }
 
 .nav-footer a:hover .footer-github-icon,
