@@ -2,6 +2,7 @@
 title: ""
 pagetitle: "Learn"
 description: "Explore Delftia through a visual presentation, course resources, the Delftia book, a plain-language glossary, and interactive knowledge checks."
+page-layout: full
 ---
 
 ```{=html}
@@ -14,7 +15,7 @@ description: "Explore Delftia through a visual presentation, course resources, t
 
 Explore microbiology and the genus *Delftia* with these open learning resources.
 
-::: {.card-grid}
+::: {.card-grid .card-grid--three}
 ::: {.feature-card}
 <div class="card-icon" aria-hidden="true">📊</div>
 
@@ -272,3 +273,15 @@ New to microbiology or genomics? Expand any term below for a plain-language defi
 ```
 
 Connect your learning to our [research projects](research.qmd), [genome comparison tool](dashboard-genome-comparison.qmd), and [publications](references.qmd).
+
+```{=html}
+<section class="cta-section" aria-labelledby="learn-cta-heading">
+  <h2 id="learn-cta-heading">Continue Exploring in the Delftia Atlas</h2>
+  <p>
+    Move from foundational concepts to interactive biogeography, chromosomal synteny,
+    and comparative genomics inside our open field guide.
+  </p>
+  <a href="atlas.html" class="btn-hero btn-primary-hero">Launch Delftia Atlas</a>
+  <a href="dashboard-genome-comparison.html" class="btn-hero btn-outline-hero">Compare Genomes</a>
+</section>
+```

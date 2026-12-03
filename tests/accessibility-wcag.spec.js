@@ -306,3 +306,83 @@ test('form controls have associated labels', async ({ page }) => {
     }
   }
 });
+
+// Test Research navbar dropdown accessibility and contrast in light and dark modes
+for (const theme of themesToTest) {
+  test(`Research navbar dropdown is accessible with valid contrast in ${theme} mode`, async ({ page }) => {
+    await page.addInitScript(value => localStorage.setItem('delftia-theme', value), theme);
+    await page.goto('/index.html');
+
+    if (test.info().project.name === 'mobile') {
+      await page.locator('.navbar-toggler').click();
+    }
+
+    const researchToggle = page.locator('#quarto-header .dropdown-toggle', { hasText: 'Research' });
+    await researchToggle.click();
+
+    const dropdown = page.locator('#quarto-header .dropdown-menu.show');
+    await expect(dropdown).toBeVisible();
+    await expect(dropdown.getByRole('link', { name: 'Research Projects' })).toBeVisible();
+    await expect(dropdown.getByRole('link', { name: 'Student Projects' })).toBeVisible();
+    await expect(dropdown.getByRole('link', { name: 'Publications' })).toBeVisible();
+
+    const results = await new AxeBuilder({ page })
+      .include('#quarto-header')
+      .withRules(['color-contrast'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
+
+// Test consistent footer link ordering matching primary navigation (WCAG 3.2.3)
+test('footer navigation links follow consistent site-wide order', async ({ page }) => {
+  await page.goto('/index.html');
+  const footerTexts = await page.locator('footer .nav-footer-right a').allTextContents();
+  expect(footerTexts.map(text => text.trim())).toEqual([
+    'Home',
+    'Atlas',
+    'About',
+    'Learn',
+    'Dashboard',
+    'Research',
+    'Student Projects',
+    'Publications',
+    'People',
+    'Delftia Project on GitHub',
+  ]);
+});
+
+// Test heading hierarchy across all 10 primary pages
+const allSitePages = [
+  'index.html',
+  'atlas.html',
+  'about.html',
+  'learn.html',
+  'research.html',
+  'news.html',
+  'people.html',
+  'references.html',
+  'dashboard.html',
+  'dashboard-genome-comparison.html',
+];
+
+for (const sitePage of allSitePages) {
+  test(`heading hierarchy has no skipped levels on ${sitePage}`, async ({ page }) => {
+    if (sitePage === 'atlas.html') {
+      await page.route('https://delftia-atlas.ai.studio/**', route =>
+        route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><body><main>Atlas mock</main></body></html>' }));
+    }
+    if (sitePage === 'dashboard.html' || sitePage === 'dashboard-genome-comparison.html') {
+      await page.route('https://www.ebi.ac.uk/**', route => route.fulfill({ json: [] }));
+      await page.route('https://api.ncbi.nlm.nih.gov/**', route => route.fulfill({ json: { total_count: 0, reports: [] } }));
+    }
+    await page.goto(`/${sitePage}`);
+    const levels = await page.locator('main h1, main h2, main h3, main h4, main h5, main h6').evaluateAll(nodes =>
+      nodes.map(node => Number(node.tagName.slice(1)))
+    );
+    expect(levels[0]).toBe(1);
+    for (let i = 1; i < levels.length; i++) {
+      expect(levels[i], `Heading level after h${levels[i - 1]} on ${sitePage}`).toBeLessThanOrEqual(levels[i - 1] + 1);
+    }
+  });
+}

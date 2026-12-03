@@ -2,6 +2,7 @@
 title: ""
 pagetitle: "Dashboard"
 description: "Interactive annual and cumulative Delftia publication counts, genome assembly counts, and latest research records."
+page-layout: full
 ---
 
 ```{=html}
@@ -14,7 +15,9 @@ description: "Interactive annual and cumulative Delftia publication counts, geno
 
 Explore peer-reviewed publications and genome assemblies across the entire genus *Delftia* (NCBI Taxonomy ID **80865**; [Wen et al., 1999](references.qmd#ext-wen-1999)). These live public database results reflect global scientific output and are not limited to The Delftia Project.
 
-[Compare features reported for two *Delftia* genomes](dashboard-genome-comparison.qmd).
+::: {.page-nav-strip}
+[Compare features reported for two *Delftia* genomes](dashboard-genome-comparison.qmd)
+:::
 
 ## Research Growth by Year
 
@@ -143,3 +146,15 @@ Up to 10 *Delftia* genome assemblies from the European Nucleotide Archive (ENA),
 :::
 
 For background and guided interpretation, explore our [research projects](research.qmd), [publications](references.qmd), and [learning resources & knowledge checks](learn.qmd#knowledge-check).
+
+```{=html}
+<section class="cta-section" aria-labelledby="dashboard-cta-heading">
+  <h2 id="dashboard-cta-heading">Compare Genomes or Launch the Delftia Atlas</h2>
+  <p>
+    Inspect database-reported assembly statistics side by side, or explore curated
+    biogeography and pangenomics inside the interactive Delftia Atlas.
+  </p>
+  <a href="dashboard-genome-comparison.html" class="btn-hero btn-primary-hero">Compare Genomes</a>
+  <a href="atlas.html" class="btn-hero btn-outline-hero">Launch Delftia Atlas</a>
+</section>
+```

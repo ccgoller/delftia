@@ -2,6 +2,7 @@
 title: ""
 pagetitle: "Research"
 description: "Explore Delftia research projects in hands-on microbiology, comparative genomics, small-molecule chassis biology, and community science."
+page-layout: full
 ---
 
 ```{=html}
@@ -123,7 +124,14 @@ Campus sampling, Hypothes.is article annotation, and WikiEDU editing broaden acc
     <p class="kc-score" role="status" aria-live="polite"></p>
   </div>
 </section>
+<script src="knowledge-check.js" defer></script>
+```
 
+## Explore and Participate
+
+Follow the [latest publications](dashboard.qmd#latest-publications), compare [published genomes](dashboard-genome-comparison.qmd), meet our [people](people.qmd), or [get involved](about.qmd#get-involved).
+
+```{=html}
 <section class="site-sources" aria-labelledby="res-sources-heading">
   <h2 id="res-sources-heading">Sources Cited on This Page</h2>
   <ol>
@@ -135,9 +143,14 @@ Campus sampling, Hypothes.is article annotation, and WikiEDU editing broaden acc
     <li id="res-ref-whitham">Whitham JM, Goller CC. 2026. Improving knowledge of metagenome-assembled genomes (MAGs) through bioinformatics and article annotation. <em>J Microbiol Biol Educ</em>. 27(1):e00226-25. <a href="https://doi.org/10.1128/jmbe.00226-25">doi:10.1128/jmbe.00226-25</a>.</li>
   </ol>
 </section>
-<script src="knowledge-check.js" defer></script>
+
+<section class="cta-section" aria-labelledby="research-cta-heading">
+  <h2 id="research-cta-heading">Explore Live Data or Launch the Delftia Atlas</h2>
+  <p>
+    Inspect global biogeography and comparative genomics in the interactive Delftia Atlas,
+    or track live PubMed and ENA records on our dashboard.
+  </p>
+  <a href="atlas.html" class="btn-hero btn-primary-hero">Launch Delftia Atlas</a>
+  <a href="dashboard.html" class="btn-hero btn-outline-hero">Open Live Dashboard</a>
+</section>
 ```
-
-## Explore and Participate
-
-Follow the [latest publications](dashboard.qmd#latest-publications), compare [published genomes](dashboard-genome-comparison.qmd), meet our [people](people.qmd), or [get involved](about.qmd#get-involved).

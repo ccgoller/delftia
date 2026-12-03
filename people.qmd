@@ -2,6 +2,7 @@
 title: ""
 pagetitle: "People"
 description: "Meet the educators, undergraduate researchers, lab alumni, and community contributors behind The Delftia Project."
+page-layout: full
 ---
 
 ```{=html}
@@ -16,7 +17,7 @@ The Delftia Project brings together educators, undergraduate researchers, and ci
 
 ## Project Contributors
 
-::: {.team-grid}
+::: {.team-grid .team-grid--featured}
 ::: {.team-card}
 ### Dr. Carlos C. Goller
 
@@ -78,5 +79,15 @@ Students, educators, citizen scientists, and collaborators are welcome. Visit [G
     <li id="people-ref-whitham">Whitham JM, Goller CC. 2026. Improving knowledge of metagenome-assembled genomes (MAGs) through bioinformatics and article annotation. <em>J Microbiol Biol Educ</em>. 27(1):e00226-25. <a href="https://doi.org/10.1128/jmbe.00226-25">doi:10.1128/jmbe.00226-25</a>.</li>
     <li id="people-ref-wikiedu">NC State University Pressbooks. <em>The Delftia Book</em> — WikiEdu chapter. <a href="https://ncstate.pressbooks.pub/delftia/chapter/66/">Read the WikiEdu chapter</a>.</li>
   </ol>
+</section>
+
+<section class="cta-section" aria-labelledby="people-cta-heading">
+  <h2 id="people-cta-heading">Become Part of the Community</h2>
+  <p>
+    Whether you are an undergraduate student, an educator designing a course-based
+    research experience, or a curious citizen scientist, we welcome new contributors.
+  </p>
+  <a href="about.html#get-involved" class="btn-hero btn-primary-hero">Get Involved</a>
+  <a href="news.html" class="btn-hero btn-outline-hero">Explore Student Projects</a>
 </section>
 ```

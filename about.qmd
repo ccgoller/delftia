@@ -157,4 +157,14 @@ Explore our [publications](references.qmd), [live research dashboard](dashboard.
     <li id="about-ref-wikiedu">NC State University Pressbooks. <em>The Delftia Book</em> — WikiEdu chapter. <a href="https://ncstate.pressbooks.pub/delftia/chapter/66/">Read the WikiEdu chapter</a>.</li>
   </ol>
 </section>
+
+<section class="cta-section" aria-labelledby="about-cta-heading">
+  <h2 id="about-cta-heading">Explore the Delftia Atlas &amp; Live Data</h2>
+  <p>
+    Launch our interactive field guide to biogeography and comparative genomics,
+    or browse peer-reviewed research from the Goller Lab.
+  </p>
+  <a href="atlas.html" class="btn-hero btn-primary-hero">Launch Delftia Atlas</a>
+  <a href="references.html" class="btn-hero btn-outline-hero">Browse Publications</a>
+</section>
 ```

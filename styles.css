@@ -282,9 +282,65 @@ body.home .hero-section,
   color: var(--delftia-gold-bright) !important;
 }
 
+/* Clear non-color active-page indicator in navigation (WCAG 1.4.1) */
+#quarto-header .nav-link.active {
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  #quarto-header .nav-link {
+    border-bottom: 2px solid transparent;
+  }
+
+  #quarto-header .nav-link.active {
+    border-bottom-color: var(--delftia-yellow);
+  }
+}
+
+@media (max-width: 991.98px) {
+  #quarto-header .nav-link.active {
+    border-left: 3px solid var(--delftia-yellow);
+    padding-left: 0.75rem;
+  }
+}
+
+/* Harmonized dark-umber dropdown menu for Research navigation */
+#quarto-header .dropdown-menu {
+  background-color: #1a1410;
+  border: 1px solid rgba(232, 149, 75, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  padding: 0.4rem;
+}
+
+#quarto-header .dropdown-item {
+  color: var(--delftia-gold-glow) !important;
+  border-radius: 6px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 500;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+#quarto-header .dropdown-item:hover,
+#quarto-header .dropdown-item:focus,
+#quarto-header .dropdown-item.active {
+  background-color: #2f2014 !important;
+  color: var(--delftia-yellow) !important;
+  text-decoration: none;
+}
+
+#quarto-header .navbar-toggler {
+  border-color: rgba(252, 228, 195, 0.45);
+  min-width: 44px;
+  min-height: 44px;
+}
+
 /* Ensure keyboard focus is visible on nav links */
-#quarto-header .nav-link:focus-visible {
-  outline: 2px solid var(--delftia-gold-bright);
+#quarto-header .nav-link:focus-visible,
+#quarto-header .dropdown-item:focus-visible {
+  outline: 2px solid var(--delftia-yellow);
   outline-offset: 2px;
 }
 
@@ -765,17 +821,15 @@ body.home .stats-bar {
 }
 
 .stats-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2rem 4rem;
-  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1.75rem 2.5rem;
+  max-width: 960px;
   margin: 0 auto;
 }
 
 .stat-item {
-  flex: 1 1 calc(33.333% - 2.666rem);
-  min-width: 150px;
+  min-width: 0;
 }
 
 .stat-item .stat-number {
@@ -2378,8 +2432,8 @@ body.atlas-page main.content {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 500;
-  padding: 0.4rem 0.85rem;
-  min-height: 36px;
+  padding: 0.45rem 0.9rem;
+  min-height: 44px;
   border-radius: 8px;
   border: 1px solid var(--page-border);
   background: var(--page-surface);
@@ -2605,10 +2659,168 @@ body.home .cta-section {
 .cta-section h2 {
   text-shadow: none;
   letter-spacing: -0.02em;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
-html[data-reading-focus="true"] .atlas-card-grid {
-  grid-template-columns: 1fr;
+/* Remove stray Cosmo h2 underlines inside Atlas banners, cards, and callouts */
+.discover-intro h2,
+.site-sources h2,
+.kc-header h2,
+.feature-card h2,
+.section-title {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Equal-height Atlas feature cards with bottom-aligned actions & tags */
+body:not(.home) .card-grid > .feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.feature-card > section {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.feature-card > p:last-child:has(> a:only-child),
+.feature-card > section > p:last-child:has(> a:only-child) {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-weight: 600;
+}
+
+.feature-card > .timeline-tags:last-child {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+/* Symmetrical 3-column grid for 3-card resource rows on desktop */
+@media (min-width: 900px) {
+  html:not([data-reading-focus="true"]) .card-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Editorial wayfinding banner (Dashboard <-> Genome Comparison) */
+.page-nav-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin: 0 0 1.75rem;
+  padding: 0.85rem 1.2rem;
+  background: var(--page-bg-secondary);
+  border: 1px solid var(--page-border);
+  border-left: 3px solid var(--page-decoration);
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.page-nav-strip p {
+  margin: 0;
+}
+
+/* Proportioned featured PI card on People page */
+.team-grid--featured {
+  max-width: 540px;
+}
+
+/* Clean dashboard filter controls & mobile species bar stacking */
+.dashboard-panel > label {
+  display: inline-block;
+  margin-right: 0.65rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: var(--page-heading);
+}
+
+.dashboard-panel select {
+  padding: 0.45rem 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.dashboard-panel > p[role="status"] {
+  margin-top: 0.25rem;
+}
+
+.dashboard-chart-row {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 540px) {
+  .dashboard-chart-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 0.65rem;
+  }
+
+  .dashboard-chart-row > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Override Quarto full-layout white table background for dark-mode contrast */
+.table,
+.page-columns .column-page table,
+.page-columns .genome-comparison-table-wrap table,
+.genome-comparison-table-wrap table {
+  --bs-table-bg: var(--page-surface);
+  --bs-table-color: var(--page-text);
+  --bs-table-border-color: var(--page-border);
+  background-color: var(--page-surface);
+  color: var(--page-text);
+}
+
+.genome-comparison-table-wrap td {
+  background-color: var(--page-surface);
+  color: var(--page-text);
+}
+
+.genome-comparison-table-wrap th {
+  background-color: var(--page-bg-secondary);
+  color: var(--page-heading);
+}
+
+.genome-comparison-table-wrap caption {
+  background-color: var(--page-bg);
+  color: var(--page-text-secondary);
+}
+
+/* Single-row balanced desktop footer navigation */
+@media (min-width: 992px) {
+  .nav-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .nav-footer-left {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .nav-footer-center {
+    display: none;
+  }
+
+  .nav-footer-right {
+    flex: 1 1 auto;
+  }
+
+  .nav-footer-right .footer-items {
+    justify-content: flex-end;
+    gap: 0.45rem 0.95rem;
+  }
+}
+
+html[data-reading-focus="true"] :is(.atlas-card-grid, .card-grid--three) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (forced-colors: active) {

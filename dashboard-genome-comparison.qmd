@@ -2,6 +2,7 @@
 title: ""
 pagetitle: "Genome Comparison"
 description: "Select two Delftia genome assemblies to compare their reported features, explore a published strain comparison, and check your understanding."
+page-layout: full
 ---
 
 ```{=html}
@@ -12,7 +13,9 @@ description: "Select two Delftia genome assemblies to compare their reported fea
 </section>
 ```
 
-[Back to the Dashboard](dashboard.qmd).
+::: {.page-nav-strip}
+[Back to the Dashboard](dashboard.qmd)
+:::
 
 ## Select genomes
 
@@ -146,10 +149,24 @@ The table summarizes features reported in the genome announcements for strains M
 <script src="knowledge-check.js" defer></script>
 ```
 
+::: {.site-sources}
 ## Sources
 
-- <span id="gc-ref-hou">Hou Q, Wang C, Guo H, et al. 2015. Draft genome sequence of *Delftia tsuruhatensis* MTQ3, a strain of plant growth-promoting rhizobacterium with antimicrobial activity. *Genome Announc*. 3(4):e00822-15. [DOI: 10.1128/genomeA.00822-15](https://doi.org/10.1128/genomeA.00822-15) · [Read the PubMed record](https://pubmed.ncbi.nlm.nih.gov/26251486/).</span>
-- <span id="gc-ref-guo">Guo H, Yang Y, Liu K, Xu W, Gao J, Duan H, Du B, Ding Y, Wang C. 2016. Comparative genomic analysis of *Delftia tsuruhatensis* MTQ3 and the identification of functional NRPS genes for siderophore production. *BioMed Res Int*. 2016:3687619. [Read the article](https://doi.org/10.1155/2016/3687619).</span>
-- <span id="gc-ref-wang">Wang SX, Park M, Kim SG. 2024. Complete genome sequence of *Delftia tsuruhatensis* strain HA60 isolated from a commercial hydroxyapatite nano-particle product (nano-hydroxyapatite). *Microbiol Resour Announc*. 13(6):e00171-24. [View HA60 on PubMed](https://pubmed.ncbi.nlm.nih.gov/38700346/) · [Read the full text in PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC11237730/) · [DOI: 10.1128/mra.00171-24](https://doi.org/10.1128/mra.00171-24).</span>
+1. <span id="gc-ref-hou">Hou Q, Wang C, Guo H, et al. 2015. Draft genome sequence of *Delftia tsuruhatensis* MTQ3, a strain of plant growth-promoting rhizobacterium with antimicrobial activity. *Genome Announc*. 3(4):e00822-15. [DOI: 10.1128/genomeA.00822-15](https://doi.org/10.1128/genomeA.00822-15) · [Read the PubMed record](https://pubmed.ncbi.nlm.nih.gov/26251486/).</span>
+2. <span id="gc-ref-guo">Guo H, Yang Y, Liu K, Xu W, Gao J, Duan H, Du B, Ding Y, Wang C. 2016. Comparative genomic analysis of *Delftia tsuruhatensis* MTQ3 and the identification of functional NRPS genes for siderophore production. *BioMed Res Int*. 2016:3687619. [Read the article](https://doi.org/10.1155/2016/3687619).</span>
+3. <span id="gc-ref-wang">Wang SX, Park M, Kim SG. 2024. Complete genome sequence of *Delftia tsuruhatensis* strain HA60 isolated from a commercial hydroxyapatite nano-particle product (nano-hydroxyapatite). *Microbiol Resour Announc*. 13(6):e00171-24. [View HA60 on PubMed](https://pubmed.ncbi.nlm.nih.gov/38700346/) · [Read the full text in PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC11237730/) · [DOI: 10.1128/mra.00171-24](https://doi.org/10.1128/mra.00171-24).</span>
 
 Genome sizes, G+C percentages, assembly status, isolation contexts, and descriptions above are reported by the cited articles. Accession links point to the deposited sequences. The studies used separate sequencing and annotation methods and are not a standardized reanalysis; differences should not be interpreted as species-wide traits.
+:::
+
+```{=html}
+<section class="cta-section" aria-labelledby="gc-cta-heading">
+  <h2 id="gc-cta-heading">Explore More Live Data &amp; the Delftia Atlas</h2>
+  <p>
+    Compare pangenomics and chromosomal synteny across 61 genomes in the Delftia Atlas,
+    or return to live PubMed and ENA trends on our dashboard.
+  </p>
+  <a href="atlas.html#genomics" class="btn-hero btn-primary-hero">Open Atlas Genomics</a>
+  <a href="dashboard.html" class="btn-hero btn-outline-hero">Open Live Dashboard</a>
+</section>
+```

@@ -91,3 +91,15 @@ Baldé CP, Kuehr R, Yamamoto T, McDonald R, D'Angelo E, Althaf S, et al. 2024. <
 </ol>
 
 </div>
+
+```{=html}
+<section class="cta-section" aria-labelledby="publications-cta-heading">
+  <h2 id="publications-cta-heading">Explore Live Literature &amp; the Delftia Atlas</h2>
+  <p>
+    Track global PubMed publications and genome assemblies in real time on our
+    dashboard, or launch the interactive Delftia Atlas field guide.
+  </p>
+  <a href="dashboard.html" class="btn-hero btn-primary-hero">Open Live Dashboard</a>
+  <a href="atlas.html" class="btn-hero btn-outline-hero">Launch Delftia Atlas</a>
+</section>
+```
