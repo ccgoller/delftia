@@ -229,6 +229,8 @@ a:focus {
 #quarto-header,
 #quarto-footer,
 .page-footer,
+footer.footer,
+.nav-footer,
 body.home .hero-section,
 .cta-section {
   color-scheme: dark;
@@ -1441,18 +1443,22 @@ main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):not([class*="
 
 /* ---- Footer & Page Footer ---------------------------------- */
 #quarto-footer,
-.page-footer {
+.page-footer,
+footer.footer {
   background-color: var(--delftia-umber);
-  color: #D6CEC2;
+  color: #E5DDD2;
   font-size: 0.8rem;
   line-height: 1.4;
   letter-spacing: 0.01em;
-  padding: 0.9rem 1.25rem;
-  border-top: 1px solid rgba(232, 149, 75, 0.25);
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid rgba(232, 149, 75, 0.28);
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-#quarto-footer .nav-footer {
+#quarto-footer .nav-footer,
+footer.footer .nav-footer {
+  background-color: transparent;
+  color: #E5DDD2;
   max-width: 1400px;
   margin: 0 auto;
   padding: 0;
@@ -1460,25 +1466,48 @@ main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):not([class*="
   font-size: inherit;
 }
 
-#quarto-footer .nav-footer-left {
-  color: #C7BEB0;
+footer.footer p,
+.nav-footer p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+#quarto-footer .nav-footer-left,
+footer.footer .nav-footer-left {
+  color: #E5DDD2;
   font-size: 0.78rem;
 }
 
 #quarto-footer a,
 .page-footer a,
+footer.footer a,
+footer.footer a.nav-link,
 #quarto-footer a:visited,
-.page-footer a:visited {
-  color: #E8E1D5;
+.page-footer a:visited,
+footer.footer a:visited,
+footer.footer a.nav-link:visited {
+  color: #F5EFE6;
   text-decoration: none;
   font-weight: 400;
+  opacity: 1;
+}
+
+footer.footer a.nav-link.active,
+footer.footer a.nav-link[aria-current="page"] {
+  color: #FFDA73;
+  font-weight: 600;
 }
 
 #quarto-footer a:hover,
 .page-footer a:hover,
+footer.footer a:hover,
+footer.footer a.nav-link:hover,
 #quarto-footer a:focus,
-.page-footer a:focus {
-  color: var(--delftia-gold-bright);
+.page-footer a:focus,
+footer.footer a:focus,
+footer.footer a.nav-link:focus {
+  color: #FFDA73;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1979,14 +2008,14 @@ html[data-reading-focus="true"] .cta-section {
   width: 15px;
   height: 15px;
   vertical-align: -2px;
-  color: #E8E1D5;
+  color: #F5EFE6;
   transition: color var(--transition-fast);
   margin: 0 0.1rem;
 }
 
 .nav-footer a:hover .footer-github-icon,
 .nav-footer a:focus .footer-github-icon {
-  color: var(--delftia-gold-bright);
+  color: #FFDA73;
 }
 
 /* ---- In-text citations & Sources blocks ------------------- */
