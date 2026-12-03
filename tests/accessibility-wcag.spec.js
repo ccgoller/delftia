@@ -352,6 +352,27 @@ test('footer navigation links follow consistent site-wide order', async ({ page 
   ]);
 });
 
+test('footer links maintain high contrast on dark background in light and dark modes', async ({ page }) => {
+  for (const theme of ['light', 'dark']) {
+    await page.addInitScript(value => localStorage.setItem('delftia-theme', value), theme);
+    await page.goto('/index.html');
+    const footer = page.locator('footer.footer');
+    await expect(footer).toHaveCSS('background-color', 'rgb(26, 20, 16)');
+    const visitedToken = await footer.evaluate(el =>
+      getComputedStyle(el).getPropertyValue('--page-link-visited').trim());
+    expect(visitedToken).not.toBe('#704A1F');
+    for (const link of await footer.locator('a.nav-link').all()) {
+      const color = await link.evaluate(el => getComputedStyle(el).color);
+      expect(['rgb(245, 239, 230)', 'rgb(255, 218, 115)']).toContain(color);
+    }
+    const results = await new AxeBuilder({ page })
+      .include('footer.footer')
+      .withRules(['color-contrast'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  }
+});
+
 // Test heading hierarchy across all 10 primary pages
 const allSitePages = [
   'index.html',
