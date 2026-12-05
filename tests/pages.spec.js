@@ -148,7 +148,7 @@ for (const path of ['research', 'people', 'dashboard', 'learn']) {
         await expect(cards.first().getByRole('link', { name: 'Explore the presentation' }))
           .toHaveAttribute('href', /delftia-in-big-numbers\.html$/);
         await expect(page.getByRole('link', { name: 'Visit MB 360' })).toHaveAttribute('href', 'https://go.ncsu.edu/mb360');
-        await expect(page.getByRole('link', { name: 'Read the Delftia book' })).toHaveAttribute('href', 'https://go.ncsu.edu/delftiabook');
+        await expect(page.getByRole('link', { name: 'Read the Delftia book' })).toHaveAttribute('href', 'https://ncstate.pressbooks.pub/delftia/');
       }
       await expect(page.getByRole('button', { name: 'Reading focus', exact: true })).toBeVisible();
       await page.getByRole('button', { name: 'Reading focus', exact: true }).click();
