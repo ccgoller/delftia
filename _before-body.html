@@ -5,15 +5,19 @@
   // Initialize theme based on user preference and localStorage
   (function() {
     const preference = window.matchMedia('(prefers-color-scheme: dark)');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let savedTheme;
+    let savedMotion;
     let readingFocus = false;
     try {
       savedTheme = localStorage.getItem('delftia-theme');
+      savedMotion = localStorage.getItem('delftia-motion');
       readingFocus = localStorage.getItem('delftia-reading-focus') === 'true';
     } catch {
       // Theme selection still works when browser storage is unavailable.
     }
     let explicitTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : null;
+    let explicitMotion = savedMotion === 'full' || savedMotion === 'reduced' ? savedMotion : null;
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
@@ -24,7 +28,20 @@
       }
     }
 
+    function applyMotion(motion) {
+      document.documentElement.setAttribute('data-motion', motion);
+      const button = document.querySelector('.motion-toggle');
+      if (button) {
+        const isReduced = motion === 'reduced';
+        button.textContent = isReduced ? 'Motion: Off' : 'Motion: On';
+        button.setAttribute('aria-pressed', String(!isReduced));
+        button.removeAttribute('aria-label');
+        button.title = isReduced ? 'Enable subtle hero background animations' : 'Pause hero background animations';
+      }
+    }
+
     applyTheme(explicitTheme || (preference.matches ? 'dark' : 'light'));
+    applyMotion(explicitMotion || (motionPreference.matches ? 'reduced' : 'full'));
     function applyReadingFocus() {
       document.documentElement.setAttribute('data-reading-focus', String(readingFocus));
       const button = document.querySelector('.reading-toggle');
@@ -33,6 +50,9 @@
     applyReadingFocus();
     preference.addEventListener('change', function(event) {
       if (!explicitTheme) applyTheme(event.matches ? 'dark' : 'light');
+    });
+    motionPreference.addEventListener('change', function(event) {
+      if (!explicitMotion) applyMotion(event.matches ? 'reduced' : 'full');
     });
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -47,6 +67,10 @@
       button.type = 'button';
       button.className = 'theme-toggle';
       container.appendChild(button);
+      const motionButton = document.createElement('button');
+      motionButton.type = 'button';
+      motionButton.className = 'motion-toggle';
+      container.appendChild(motionButton);
       const readingButton = document.createElement('button');
       readingButton.type = 'button';
       readingButton.className = 'reading-toggle';
@@ -62,6 +86,7 @@
         navContainer.appendChild(container);
       }
       applyTheme(document.documentElement.getAttribute('data-theme'));
+      applyMotion(document.documentElement.getAttribute('data-motion'));
       applyReadingFocus();
 
       readingButton.addEventListener('click', function() {
@@ -71,6 +96,16 @@
           localStorage.setItem('delftia-reading-focus', String(readingFocus));
         } catch {
           // Keep reading focus usable when browser storage is unavailable.
+        }
+      });
+
+      motionButton.addEventListener('click', function() {
+        explicitMotion = document.documentElement.getAttribute('data-motion') === 'reduced' ? 'full' : 'reduced';
+        applyMotion(explicitMotion);
+        try {
+          localStorage.setItem('delftia-motion', explicitMotion);
+        } catch {
+          // Keep the selected motion preference for this page even without storage.
         }
       });
 
