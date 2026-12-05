@@ -205,7 +205,7 @@ body-classes: home
 
     <div class="atlas-launcher-footer">
       <a href="atlas.html" class="btn btn-primary">Open Full Delftia Atlas</a>
-      <a href="dashboard.html" class="btn btn-outline-primary">View Live PubMed &amp; ENA Dashboard</a>
+      <a href="dashboard-genome-comparison.html" class="btn btn-outline-primary">Compare Published Genomes</a>
     </div>
   </div>
 </section>

@@ -5,44 +5,6 @@ const pages = ['index.html', 'about.html', 'news.html', 'references.html'];
 const themesToTest = ['light', 'dark'];
 
 // Test accessible names from visible form labels
-test('dashboard form controls have accessible names', async ({ page }) => {
-  await page.route('https://www.ebi.ac.uk/europepmc/webservices/rest/search?**', route =>
-    route.fulfill({ json: {
-      hitCount: 1,
-      resultList: { result: [{ id: '123', source: 'MED', title: 'Delftia research', pubYear: '2024' }] },
-    } }));
-  await page.route('https://www.ebi.ac.uk/ena/portal/api/search?**', route =>
-    route.fulfill({ json: [{
-      accession: 'GCA_000001001', scientific_name: 'Delftia acidovorans', last_updated: '2024-01-01',
-    }] }));
-  await page.route('https://api.ncbi.nlm.nih.gov/datasets/v2/genome/taxon/80865/dataset_report?**', route =>
-    route.fulfill({ json: {
-      reports: [{ accession: 'GCA_000001001.1', assembly_info: { release_date: '2024-01-01' } }],
-      total_count: 1,
-    } }));
-  await page.goto('/dashboard.html');
-  
-  // Check year range input (may be hidden until JavaScript loads)
-  const yearInput = page.locator('#growth-chart-year');
-  expect(await yearInput.count()).toBeGreaterThan(0);
-  await expect(yearInput).toHaveAccessibleName('Inspect year');
-  
-  // Check search input (may be hidden initially)
-  const searchInput = page.locator('#dashboard-search');
-  await expect(searchInput).toHaveAccessibleName('Filter loaded records');
-  
-  // Check publication sort select
-  const pubSort = page.locator('#publications-chart-sort');
-  await expect(pubSort).toHaveAccessibleName('Year order');
-  
-  // Check genomes chart sort
-  const genomeSort = page.locator('#genomes-chart-sort');
-  await expect(genomeSort).toHaveAccessibleName('Species order');
-  
-  // Check genomes table sort
-  const genomeTableSort = page.locator('#genomes-sort');
-  await expect(genomeTableSort).toHaveAccessibleName('Assembly order');
-});
 
 test('genome comparison form controls have accessible names', async ({ page }) => {
   await page.goto('/dashboard-genome-comparison.html');
@@ -192,9 +154,11 @@ for (const theme of themesToTest) {
   });
 }
 
-// Test ARIA live regions on dashboard
-test('dashboard status regions use proper ARIA live attributes', async ({ page }) => {
-  await page.goto('/dashboard.html');
+// Test ARIA live regions on genome comparison page
+test('genome comparison status regions use proper ARIA live attributes', async ({ page }) => {
+  await page.route('https://api.ncbi.nlm.nih.gov/datasets/v2/genome/taxon/80865/dataset_report?**',
+    route => route.fulfill({ json: { total_count: 0 } }));
+  await page.goto('/dashboard-genome-comparison.html');
   
   // Check various status regions
   const statusRegions = page.locator('[role="status"]');
@@ -253,10 +217,11 @@ test('images have alt text or aria-label', async ({ page }) => {
 
 // Test SVG accessibility
 test('SVG elements have accessible names', async ({ page }) => {
-  await page.goto('/dashboard.html');
+  await page.goto('/delftia-in-big-numbers.html');
   
   const svgs = page.locator('svg[role="img"]');
   const svgCount = await svgs.count();
+  expect(svgCount).toBeGreaterThan(0);
   
   for (let i = 0; i < svgCount; i++) {
     const svg = svgs.nth(i);
@@ -287,7 +252,9 @@ test('decorative emojis and icons use aria-hidden', async ({ page }) => {
 
 // Test form labels are associated with inputs
 test('form controls have associated labels', async ({ page }) => {
-  await page.goto('/dashboard.html');
+  await page.route('https://api.ncbi.nlm.nih.gov/datasets/v2/genome/taxon/80865/dataset_report?**',
+    route => route.fulfill({ json: { total_count: 0 } }));
+  await page.goto('/dashboard-genome-comparison.html');
   
   const inputs = page.locator('input[type="search"], input[type="range"]');
   const inputCount = await inputs.count();
@@ -341,13 +308,12 @@ test('footer navigation links follow consistent site-wide order', async ({ page 
   expect(footerTexts.map(text => text.trim())).toEqual([
     'Home',
     'Atlas',
-    'About',
     'Learn',
-    'Dashboard',
     'Research',
     'Student Projects',
     'Publications',
     'People',
+    'About',
     'Delftia Project on GitHub',
   ]);
 });
@@ -373,7 +339,7 @@ test('footer links maintain high contrast on dark background in light and dark m
   }
 });
 
-// Test heading hierarchy across all 10 primary pages
+// Test heading hierarchy across all primary pages
 const allSitePages = [
   'index.html',
   'atlas.html',
@@ -383,7 +349,6 @@ const allSitePages = [
   'news.html',
   'people.html',
   'references.html',
-  'dashboard.html',
   'dashboard-genome-comparison.html',
 ];
 
@@ -393,7 +358,7 @@ for (const sitePage of allSitePages) {
       await page.route('https://delftia-atlas.ai.studio/**', route =>
         route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><body><main>Atlas mock</main></body></html>' }));
     }
-    if (sitePage === 'dashboard.html' || sitePage === 'dashboard-genome-comparison.html') {
+    if (sitePage === 'dashboard-genome-comparison.html') {
       await page.route('https://www.ebi.ac.uk/**', route => route.fulfill({ json: [] }));
       await page.route('https://api.ncbi.nlm.nih.gov/**', route => route.fulfill({ json: { total_count: 0, reports: [] } }));
     }

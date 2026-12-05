@@ -140,7 +140,7 @@ Whether you are a student, educator, or curious community member, there are seve
 ```
 
 ::: {.involvement-note}
-Explore our [publications](references.qmd), [live research dashboard](dashboard.qmd), or [NC State Department of Biological Sciences profile](https://bio.sciences.ncsu.edu/people/ccgoller/).
+Explore our [publications](references.qmd), [Delftia Atlas](atlas.qmd), or [NC State Department of Biological Sciences profile](https://bio.sciences.ncsu.edu/people/ccgoller/).
 :::
 
 ```{=html}
