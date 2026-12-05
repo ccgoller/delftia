@@ -21,7 +21,7 @@ The Delftia Project brings together educators, undergraduate researchers, and ci
 ::: {.team-card}
 ### Dr. Carlos C. Goller
 
-Teaching Professor & Principal Investigator · Department of Biological Sciences & Biotechnology Program (BIT), NC State University ([faculty profile](https://bio.sciences.ncsu.edu/people/ccgoller/))
+Teaching Professor & Principal Investigator · Department of Biological Sciences, NC State University ([faculty profile](https://bio.sciences.ncsu.edu/people/ccgoller/))
 :::
 :::
 
