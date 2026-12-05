@@ -35,7 +35,7 @@
         const isReduced = motion === 'reduced';
         button.textContent = isReduced ? 'Motion: Off' : 'Motion: On';
         button.setAttribute('aria-pressed', String(!isReduced));
-        button.setAttribute('aria-label', isReduced ? 'Turn background animations on' : 'Turn background animations off');
+        button.removeAttribute('aria-label');
         button.title = isReduced ? 'Enable subtle hero background animations' : 'Pause hero background animations';
       }
     }
