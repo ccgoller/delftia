@@ -1541,8 +1541,9 @@ footer.footer a.nav-link:focus {
   border-top: 3px solid var(--page-decoration);
 }
 
-/* ---- Theme toggle button styling -------------------------- */
+/* ---- Theme & display toggle button styling ---------------- */
 .theme-toggle,
+.motion-toggle,
 .reading-toggle {
   background: transparent;
   border: 1.5px solid var(--delftia-gold-glow);
@@ -1562,6 +1563,8 @@ footer.footer a.nav-link:focus {
 
 .theme-toggle:hover,
 .theme-toggle:focus,
+.motion-toggle:hover,
+.motion-toggle:focus,
 .reading-toggle:hover,
 .reading-toggle:focus {
   background-color: rgba(232, 149, 75, 0.15);
@@ -1570,6 +1573,7 @@ footer.footer a.nav-link:focus {
 }
 
 .theme-toggle:focus-visible,
+.motion-toggle:focus-visible,
 .reading-toggle:focus-visible {
   outline: 3px solid var(--delftia-focus);
   outline-offset: 2px;
@@ -1676,6 +1680,7 @@ html[data-reading-focus="true"] .cta-section {
   }
 
   .display-controls {
+    flex-wrap: wrap;
     justify-content: center;
   }
 
@@ -2904,6 +2909,17 @@ body:not(.home) .card-grid > .feature-card {
     justify-content: flex-end;
     gap: 0.45rem 0.95rem;
   }
+}
+
+html[data-motion="reduced"] {
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="reduced"] .hero-section::before,
+html[data-motion="reduced"] .hero-section::after,
+html[data-motion="reduced"] .atlas-toolbar::before,
+html[data-motion="reduced"] .atlas-toolbar::after {
+  animation: none !important;
 }
 
 html[data-reading-focus="true"] :is(.atlas-card-grid, .card-grid--three) {

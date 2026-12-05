@@ -221,3 +221,28 @@ test('invalid reading preference is off by default', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Reading focus', exact: true }))
     .toHaveAttribute('aria-pressed', 'false');
 });
+
+test('motion toggle turns hero animations off and on and persists', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/index.html');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
+  const toggle = page.locator('.motion-toggle');
+  await expect(toggle).toHaveText('Motion: On');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+  await toggle.click();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+  await expect(toggle).toHaveText('Motion: Off');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  const animName = await page.locator('.hero-section').evaluate(el =>
+    getComputedStyle(el, '::before').animationName);
+  expect(animName).toBe('none');
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+  await expect(page.locator('.motion-toggle')).toHaveText('Motion: Off');
+
+  await page.locator('.motion-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
+  await expect(page.locator('.motion-toggle')).toHaveText('Motion: On');
+});
