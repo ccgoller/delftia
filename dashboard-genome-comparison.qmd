@@ -14,7 +14,7 @@ page-layout: full
 ```
 
 ::: {.page-nav-strip}
-[Back to the Dashboard](dashboard.qmd)
+[Back to the Delftia Atlas](atlas.qmd#genomics)
 :::
 
 ## Select genomes
@@ -161,12 +161,12 @@ Genome sizes, G+C percentages, assembly status, isolation contexts, and descript
 
 ```{=html}
 <section class="cta-section" aria-labelledby="gc-cta-heading">
-  <h2 id="gc-cta-heading">Explore More Live Data &amp; the Delftia Atlas</h2>
+  <h2 id="gc-cta-heading">Explore More Genomics in the Delftia Atlas</h2>
   <p>
     Compare pangenomics and chromosomal synteny across 61 genomes in the Delftia Atlas,
-    or return to live PubMed and ENA trends on our dashboard.
+    or browse our undergraduate research projects.
   </p>
   <a href="atlas.html#genomics" class="btn-hero btn-primary-hero">Open Atlas Genomics</a>
-  <a href="dashboard.html" class="btn-hero btn-outline-hero">Open Live Dashboard</a>
+  <a href="research.html" class="btn-hero btn-outline-hero">Explore Research</a>
 </section>
 ```

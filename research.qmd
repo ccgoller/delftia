@@ -31,7 +31,7 @@ Students in MB 360, LSC 170, and interdisciplinary courses investigate *Delftia*
 
 Using BLAST, comparative genomics, and cloud-based KBase metagenomics workflows, students investigate sequence diversity across *Delftia* strains and reconstruct metagenome-assembled genomes (MAGs) ([Riley et al., 2020](#res-ref-riley); [Whitham & Goller, 2026](#res-ref-whitham)).
 
-[Browse the genomes dashboard](dashboard.qmd#latest-genomes)
+[Explore comparative genomics in the Delftia Atlas](atlas.qmd#genomics)
 :::
 
 ::: {.feature-card}
@@ -129,7 +129,7 @@ Campus sampling, Hypothes.is article annotation, and WikiEDU editing broaden acc
 
 ## Explore and Participate
 
-Follow the [latest publications](dashboard.qmd#latest-publications), compare [published genomes](dashboard-genome-comparison.qmd), meet our [people](people.qmd), or [get involved](about.qmd#get-involved).
+Explore the [Delftia Atlas](atlas.qmd), compare [published genomes](dashboard-genome-comparison.qmd), read our [publications](references.qmd), meet our [people](people.qmd), or [get involved](about.qmd#get-involved).
 
 ```{=html}
 <section class="site-sources" aria-labelledby="res-sources-heading">
@@ -145,12 +145,12 @@ Follow the [latest publications](dashboard.qmd#latest-publications), compare [pu
 </section>
 
 <section class="cta-section" aria-labelledby="research-cta-heading">
-  <h2 id="research-cta-heading">Explore Live Data or Launch the Delftia Atlas</h2>
+  <h2 id="research-cta-heading">Explore Genomes or Launch the Delftia Atlas</h2>
   <p>
     Inspect global biogeography and comparative genomics in the interactive Delftia Atlas,
-    or track live PubMed and ENA records on our dashboard.
+    or compare published genome assemblies side by side.
   </p>
   <a href="atlas.html" class="btn-hero btn-primary-hero">Launch Delftia Atlas</a>
-  <a href="dashboard.html" class="btn-hero btn-outline-hero">Open Live Dashboard</a>
+  <a href="dashboard-genome-comparison.html" class="btn-hero btn-outline-hero">Compare Genomes</a>
 </section>
 ```

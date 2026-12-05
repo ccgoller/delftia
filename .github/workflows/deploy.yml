@@ -85,7 +85,6 @@ jobs:
             "references.html"
             "research.html"
             "people.html"
-            "dashboard.html"
             "dashboard-genome-comparison.html"
             "learn.html"
           )
@@ -171,12 +170,12 @@ jobs:
 
           urls=(
             "${base_url}/"
+            "${base_url}/atlas.html"
             "${base_url}/about.html"
             "${base_url}/news.html"
             "${base_url}/references.html"
             "${base_url}/research.html"
             "${base_url}/people.html"
-            "${base_url}/dashboard.html"
             "${base_url}/dashboard-genome-comparison.html"
             "${base_url}/learn.html"
           )
@@ -235,15 +234,14 @@ jobs:
           echo "Verifying deployed HTML and stylesheet match the build artifact..."
           content_paths=(
             "index.html"
+            "atlas.html"
             "about.html"
             "news.html"
             "references.html"
             "research.html"
             "people.html"
-            "dashboard.html"
             "dashboard-genome-comparison.html"
             "learn.html"
-            "dashboard.js"
             "knowledge-check.js"
             "styles.css"
           )

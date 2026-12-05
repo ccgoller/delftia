@@ -25,7 +25,7 @@ body-classes: atlas-page
         target="_blank"
         rel="noopener noreferrer"
       >Open Full Screen ↗</a>
-      <a href="dashboard.html" class="btn-hero btn-outline-hero btn-hero--compact">Live Database Dashboard</a>
+      <a href="dashboard-genome-comparison.html" class="btn-hero btn-outline-hero btn-hero--compact">Compare Genomes</a>
     </div>
   </div>
 
@@ -58,8 +58,8 @@ body-classes: atlas-page
     </p>
   </noscript>
   <p class="atlas-footnote">
-    Looking for course materials, live PubMed/ENA counts, or how to join?
-    Visit <a href="learn.html">Learn</a>, <a href="dashboard.html">Dashboard</a>, or
+    Looking for course materials, publications, or how to join?
+    Visit <a href="learn.html">Learn</a>, <a href="research.html">Research</a>, or
     <a href="about.html#get-involved">Get Involved</a>.
   </p>
 </section>
