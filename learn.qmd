@@ -43,7 +43,7 @@ Access the NC State MB 360 course resource for hands-on microbiology inquiry and
 
 Explore *The Delftia Book* on NC State Pressbooks — including LSC 170 *Microbial Superheroes* modules, student essays, and WikiEDU contributions.
 
-[Read the Delftia book](https://go.ncsu.edu/delftiabook)
+[Read the Delftia book](https://ncstate.pressbooks.pub/delftia/)
 :::
 
 :::
