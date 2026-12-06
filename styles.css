@@ -44,9 +44,9 @@ html[data-theme="light"] {
   --page-shadow-color: rgba(23, 23, 23, 0.06);
   --page-hover-shadow-color: rgba(23, 23, 23, 0.11);
   --page-image-shadow-color: rgba(23, 23, 23, 0.10);
-  --page-button-bg:    #1a1410;
-  --page-button-text:  #ffffff;
-  --page-button-hover: #3D2F0F;
+  --page-button-bg:    #E39E3D;
+  --page-button-text:  #171717;
+  --page-button-hover: #D48B28;
   --delftia-text:      var(--page-text);
   --delftia-muted:     var(--page-text-secondary);
   
@@ -748,6 +748,12 @@ body.home .discover-tagline {
   letter-spacing: -0.02em;
 }
 
+.discover-delftia .discover-grid > .discover-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
 .discover-card h3 {
   margin-top: 0.45rem;
 }
@@ -757,17 +763,22 @@ body.home .discover-tagline {
 }
 
 body.home .discover-card summary {
-  background: var(--page-button-bg);
-  color: var(--page-button-text);
-  padding: 0.65rem 1rem;
+  background: var(--page-chip-bg);
+  color: var(--page-accent);
+  border: 1px solid var(--page-border);
+  padding: 0.55rem 0.95rem;
   border-radius: 8px;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
-body.home .discover-card summary:hover {
-  background: var(--page-button-hover);
+body.home .discover-card summary:hover,
+body.home .discover-card details[open] > summary {
+  background: var(--page-button-bg);
+  color: var(--page-button-text);
+  border-color: #C98627;
 }
 
 .discover-card summary:focus-visible {
@@ -786,21 +797,46 @@ body.home .discover-card summary:hover {
 }
 
 .discover-card .discover-source {
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
   font-family: var(--font-mono);
   font-size: 0.82rem;
 }
 
 .discover-sources {
-  padding: 1.75rem clamp(1rem, 3vw, 2rem);
+  padding: 1.5rem clamp(1rem, 3vw, 2rem);
   border-top: 1px solid var(--page-border);
   overflow-wrap: anywhere;
 }
 
 .discover-sources h3,
-.discover-sources ol {
+.discover-sources-toggle {
   max-width: 1200px;
-  margin: 0 auto 0.85rem;
+  margin: 0 auto 0.75rem;
+}
+
+.discover-sources-toggle summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--page-border);
+  background: var(--page-surface);
+  color: var(--page-link);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.discover-sources-toggle summary:hover {
+  border-color: var(--page-decoration);
+  background: var(--page-chip-bg);
+}
+
+.discover-sources-toggle ol {
+  max-width: 1200px;
+  margin: 1rem auto 0;
 }
 
 /* ---- Stats bar -------------------------------------------- */
@@ -880,6 +916,8 @@ body.home .stats-bar {
   height: 180px;
   object-fit: cover;
   border-radius: var(--card-radius);
+  border: 1px solid var(--page-border);
+  background: var(--page-surface);
   box-shadow: 0 2px 10px var(--page-image-shadow-color);
 }
 
@@ -2920,6 +2958,15 @@ html[data-motion="reduced"] .hero-section::after,
 html[data-motion="reduced"] .atlas-toolbar::before,
 html[data-motion="reduced"] .atlas-toolbar::after {
   animation: none !important;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  border-color: #C98627;
 }
 
 html[data-reading-focus="true"] :is(.atlas-card-grid, .card-grid--three) {
