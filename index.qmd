@@ -116,18 +116,21 @@ body-classes: home
   </div>
   <div class="discover-sources" role="group" aria-labelledby="discover-sources-heading">
     <h3 id="discover-sources-heading">Explore the Sources</h3>
-    <ol>
-      <li id="discover-ref-genus">Wen A, Fegan M, Hayward C, Chakraborty S, Sly LI. 1999. Phylogenetic relationships among members of the Comamonadaceae, and description of <em>Delftia acidovorans</em> (den Dooren de Jong 1926 and Tamaoka et al. 1987) gen. nov., comb. nov. <em>Int J Syst Bacteriol</em>. 49(2):567–576.
-        <a href="https://doi.org/10.1099/00207713-49-2-567">doi:10.1099/00207713-49-2-567</a> ·
-        <a href="https://lpsn.dsmz.de/genus/delftia">LPSN genus record</a>.</li>
-      <li id="discover-ref-genome">Hou Q, Wang C, Guo H, et al. 2015. Draft genome sequence of <em>Delftia tsuruhatensis</em> MTQ3, a strain of plant growth-promoting rhizobacterium with antimicrobial activity. <em>Genome Announc</em>. 3(4):e00822-15.
-        <a href="https://doi.org/10.1128/genomeA.00822-15">doi:10.1128/genomeA.00822-15</a> ·
-        <a href="https://pubmed.ncbi.nlm.nih.gov/26251486/">PubMed: 26251486</a>.</li>
-      <li id="discover-ref-gold">Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. 2013. Gold biomineralization by a metallophore from a gold-associated microbe. <em>Nat Chem Biol</em>. 9(4):241–243.
-        <a href="https://doi.org/10.1038/nchembio.1179">doi:10.1038/nchembio.1179</a>.</li>
-      <li id="discover-ref-community">Spence PL, Goller C, Riley N, Norman D, Leggett Z. 2025. Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum. <em>J Microbiol Biol Educ</em>. 26(1):e00088-24.
-        <a href="https://doi.org/10.1128/jmbe.00088-24">doi:10.1128/jmbe.00088-24</a>.</li>
-    </ol>
+    <details class="discover-sources-toggle">
+      <summary>View 4 foundational references</summary>
+      <ol>
+        <li id="discover-ref-genus">Wen A, Fegan M, Hayward C, Chakraborty S, Sly LI. 1999. Phylogenetic relationships among members of the Comamonadaceae, and description of <em>Delftia acidovorans</em> (den Dooren de Jong 1926 and Tamaoka et al. 1987) gen. nov., comb. nov. <em>Int J Syst Bacteriol</em>. 49(2):567–576.
+          <a href="https://doi.org/10.1099/00207713-49-2-567">doi:10.1099/00207713-49-2-567</a> ·
+          <a href="https://lpsn.dsmz.de/genus/delftia">LPSN genus record</a>.</li>
+        <li id="discover-ref-genome">Hou Q, Wang C, Guo H, et al. 2015. Draft genome sequence of <em>Delftia tsuruhatensis</em> MTQ3, a strain of plant growth-promoting rhizobacterium with antimicrobial activity. <em>Genome Announc</em>. 3(4):e00822-15.
+          <a href="https://doi.org/10.1128/genomeA.00822-15">doi:10.1128/genomeA.00822-15</a> ·
+          <a href="https://pubmed.ncbi.nlm.nih.gov/26251486/">PubMed: 26251486</a>.</li>
+        <li id="discover-ref-gold">Johnston CW, Wyatt MA, Li X, Ibrahim A, Shuster J, Southam G, Magarvey NA. 2013. Gold biomineralization by a metallophore from a gold-associated microbe. <em>Nat Chem Biol</em>. 9(4):241–243.
+          <a href="https://doi.org/10.1038/nchembio.1179">doi:10.1038/nchembio.1179</a>.</li>
+        <li id="discover-ref-community">Spence PL, Goller C, Riley N, Norman D, Leggett Z. 2025. Where is <em>Delftia</em>? Implementing citizen science into the biotechnology and environmental science curriculum. <em>J Microbiol Biol Educ</em>. 26(1):e00088-24.
+          <a href="https://doi.org/10.1128/jmbe.00088-24">doi:10.1128/jmbe.00088-24</a>.</li>
+      </ol>
+    </details>
   </div>
 </section>
 
