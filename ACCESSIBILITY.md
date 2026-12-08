@@ -8,24 +8,26 @@ This document outlines the accessibility architecture and WCAG 2.2 Level AA/AAA 
 
 ### 1. Form Control & Interactive Labeling (WCAG 1.3.1, 2.5.3, 3.3.2, 4.1.2)
 - All dashboard controls (`#growth-chart-year`, `#dashboard-search`, `#publications-chart-sort`, `#genomes-chart-sort`, `#genomes-sort`) and genome comparison controls (`#genome-first-filter`, `#genome-first`, `#genome-second-filter`, `#genome-second`) use explicit, visible `<label for="...">` elements so visible labels match accessible names (WCAG 2.5.3 Label in Name).
-- Interactive Knowledge Checks use semantic `<fieldset>` and `<legend>` elements for each question, `<label>`-wrapped radio buttons with minimum 44px touch targets (WCAG 2.5.8), and `role="status" aria-live="polite"` regions for immediate answer feedback and score announcements.
+- Interactive Knowledge Checks use semantic `<fieldset>` and `<legend>` elements for each question (with floated `<legend class="kc-legend">` inside a `flow-root` container so multi-line questions stay cleanly inside their card rectangles), `<label>`-wrapped radio buttons with minimum 44px touch targets (WCAG 2.5.8), and `role="status" aria-live="polite"` regions for immediate answer feedback and score announcements.
 - Progressive enhancement ensures Knowledge Checks remain fully usable without JavaScript via native `<details class="kc-answer-key">` disclosures.
 
 ### 2. Navigation, Bypass Blocks & Landmarks (WCAG 1.3.1, 2.4.1, 2.4.4, 3.2.3)
 - A single high-contrast skip link (`.skip-link` -> `#quarto-document-content`) uses dark umber (`#1a1410`) with white text (`18.2:1` contrast) and a visible focus ring.
-- Primary header navigation, the `Research` dropdown menu (`#1a1410` dark umber with cream/gold text), and footer links follow a consistent site-wide order (`Home, Atlas, About, Learn, Dashboard, Research, Student Projects, Publications, People, GitHub`) across every page (WCAG 3.2.3 Consistent Navigation).
-- Active navigation links combine font-weight emphasis with a non-color border indicator (gold bottom rule on desktop, left bar on mobile) so current-page location never relies on color alone (WCAG 1.4.1).
-- Atlas chapter jump controls and mobile navigation toggles use a minimum `44px` height for comfortable touch interaction (WCAG 2.5.8).
+- Primary header navigation (`aria-label="Primary"`), the `Research` dropdown menu (`#1a1410` dark umber with cream/gold text), and single-row desktop/tablet footer links (`role="navigation" aria-label="Footer"`) follow a consistent site-wide order (`Home, Atlas, Learn, Research, Student Projects, Publications, People, About, Delftia Project on GitHub`) across every page (WCAG 3.2.3 Consistent Navigation).
+- Footer navigation links enforce at least `28px` touch targets (WCAG 2.5.8 Target Size) and combine gold color with an underline indicator for the active page (`aria-current="page"`, WCAG 1.4.1).
+- Active primary navigation links combine font-weight emphasis with a non-color border indicator (gold bottom rule on desktop, left bar on mobile) so current-page location never relies on color alone (WCAG 1.4.1).
+- Mobile navigation toggle removes Quarto's non-standard `role="menu"` attribute (`aria-allowed-role`) and uses a minimum `44px` touch target alongside Atlas chapter jump controls (WCAG 2.5.8).
 - The GitHub footer icon link includes `<span class="visually-hidden">Delftia Project on GitHub</span>` while marking the decorative `<svg>` with `aria-hidden="true"`.
-- Major content sections (`discover-delftia`, `knowledge-check`, `site-sources`, `selected-genome-comparison`, `genome-comparison-table`) use semantic landmarks, `aria-labelledby`, or `aria-label`, and all 10 primary pages maintain a continuous heading hierarchy without skipped levels.
+- Major content sections (`discover-delftia`, `knowledge-check`, `site-sources`, `selected-genome-comparison`, `genome-comparison-table`) use semantic landmarks, `aria-labelledby`, or `aria-label`, and all 9 primary pages maintain a continuous heading hierarchy without skipped levels.
+- The RevealJS presentation (`delftia-in-big-numbers.html`) preserves pinch/browser zoom (`user-scalable=yes`), provides `alt` text for the slide logo, and gives the slide menu toggle an accessible name.
 
 ### 3. Visual Presentation, Contrast & Focus (WCAG 1.4.1, 1.4.3, 1.4.11, 2.4.7)
-- **Non-color link cues (WCAG 1.4.1)**: Inline links across main content (including the homepage) and footer are underlined so links never rely on color alone.
+- **Non-color link cues (WCAG 1.4.1)**: Inline links across main content (including the homepage) and active footer links are underlined so links never rely on color alone.
 - **Non-color feedback cues (WCAG 1.4.1)**: Knowledge Check feedback pairs clear text verdicts (`✓ Correct!` / `✗ Not quite`) with borders and AAA-contrast surface colors.
 - **Data tables in both themes**: Genome comparison tables explicitly override Quarto's `.page-columns .column-page table` background and map Bootstrap table tokens (`--bs-table-bg`, `--bs-table-color`, `--bs-table-border-color`) to the active light or dark surface palette so cells and captions remain high-contrast in both themes.
 - **Universal focus indicators (WCAG 2.4.7)**: `:focus-visible` renders a `3px` high-contrast focus ring (`--delftia-focus`: `#0055B8` in light mode, `#FFDA73` in dark mode) across all interactive controls on every page.
 - **High-contrast / Forced Colors**: `@media (forced-colors: active)` preserves visible borders on interactive quiz states.
-- **Reduced Motion**: `@media (prefers-reduced-motion: reduce)` disables decorative animations and smooth scrolling.
+- **Reduced Motion & Motion Toggle**: `@media (prefers-reduced-motion: reduce)` and the persistent header `Motion: On/Off` control disable decorative hero/toolbar animations and smooth scrolling.
 - **Reading Focus Mode**: Available from the header without expanding mobile navigation; enforces single-column reading layout, `1.125rem` font size, generous line height (`1.85`), and persists via `localStorage` with `aria-pressed` state.
 
 ## Color Contrast Verification

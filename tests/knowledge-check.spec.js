@@ -24,13 +24,61 @@ for (const { path, questionCount, firstCorrect, firstWrong } of quizPages) {
       const questions = section.locator('[data-kc-question]');
       await expect(questions).toHaveCount(questionCount);
 
+      for (const question of await questions.all()) {
+        const legendText = (await question.locator('.kc-legend').textContent()).trim();
+        await expect(question).toHaveAccessibleName(legendText);
+
+        const containment = await question.evaluate(fs => {
+          const fsRect = fs.getBoundingClientRect();
+          const legendRect = fs.querySelector('.kc-legend').getBoundingClientRect();
+          const optionsRect = fs.querySelector('.kc-options').getBoundingClientRect();
+          const optionsFit = [...fs.querySelectorAll('.kc-option')].every(opt => {
+            const optRect = opt.getBoundingClientRect();
+            const spanRect = opt.querySelector('span').getBoundingClientRect();
+            return (
+              optRect.left >= fsRect.left + 10 &&
+              optRect.right <= fsRect.right - 10 &&
+              spanRect.right <= optRect.right - 8 &&
+              spanRect.bottom <= optRect.bottom + 1
+            );
+          });
+          return {
+            legendInsideTop: legendRect.top >= fsRect.top + 12,
+            legendInsideLeft: legendRect.left >= fsRect.left + 12,
+            legendInsideRight: legendRect.right <= fsRect.right - 12,
+            legendAboveOptions: legendRect.bottom <= optionsRect.top + 1,
+            optionsFit,
+          };
+        });
+        expect(containment).toEqual({
+          legendInsideTop: true,
+          legendInsideLeft: true,
+          legendInsideRight: true,
+          legendAboveOptions: true,
+          optionsFit: true,
+        });
+      }
+
       const firstQuestion = questions.first();
       // Native no-JS answer key is hidden once JS upgrades the quiz.
       await expect(firstQuestion.locator('.kc-answer-key')).toBeHidden();
 
+      async function expectFeedbackContained(questionEl) {
+        const boxCheck = await questionEl.evaluate(fs => {
+          const fsRect = fs.getBoundingClientRect();
+          const fbRect = fs.querySelector('.kc-feedback').getBoundingClientRect();
+          return {
+            bottomContained: fbRect.bottom <= fsRect.bottom - 10,
+            rightContained: fbRect.right <= fsRect.right - 10,
+          };
+        });
+        expect(boxCheck).toEqual({ bottomContained: true, rightContained: true });
+      }
+
       // Checking without selection shows an accessible prompt.
       await firstQuestion.getByRole('button', { name: 'Check answer' }).click();
       await expect(firstQuestion.locator('.kc-feedback')).toContainText('Please select an answer option first.');
+      await expectFeedbackContained(firstQuestion);
 
       // Selecting a wrong answer shows incorrect verdict and cited explanation.
       await firstQuestion.locator(`input[type="radio"][value="${firstWrong}"]`).check();
@@ -40,6 +88,7 @@ for (const { path, questionCount, firstCorrect, firstWrong } of quizPages) {
         await firstQuestion.locator('.kc-explanation a').count()
       );
       await expect(section.locator('.kc-score')).toContainText(`0 of ${questionCount} correct`);
+      await expectFeedbackContained(firstQuestion);
 
       // Contrast & WCAG checks with incorrect feedback visible.
       let axeResults = await new AxeBuilder({ page })
@@ -53,6 +102,7 @@ for (const { path, questionCount, firstCorrect, firstWrong } of quizPages) {
       await firstQuestion.getByRole('button', { name: 'Check answer' }).click();
       await expect(firstQuestion.locator('.kc-feedback')).toContainText('Correct!');
       await expect(section.locator('.kc-score')).toContainText(`1 of ${questionCount} correct`);
+      await expectFeedbackContained(firstQuestion);
 
       // Contrast & WCAG checks with correct feedback visible.
       axeResults = await new AxeBuilder({ page })
@@ -85,6 +135,23 @@ test('knowledge checks remain usable without JavaScript', async ({ browser }, te
   await expect(firstQuestion.locator('.kc-check-btn')).toBeHidden();
   await details.locator('summary').click();
   await expect(details.locator('.kc-explanation')).toBeVisible();
+  const noJsContainment = await firstQuestion.evaluate(fs => {
+    const fsRect = fs.getBoundingClientRect();
+    const legendRect = fs.querySelector('.kc-legend').getBoundingClientRect();
+    const expRect = fs.querySelector('.kc-explanation').getBoundingClientRect();
+    return {
+      legendInsideTop: legendRect.top >= fsRect.top + 12,
+      legendInsideRight: legendRect.right <= fsRect.right - 12,
+      explanationInsideBottom: expRect.bottom <= fsRect.bottom - 10,
+      explanationInsideRight: expRect.right <= fsRect.right - 10,
+    };
+  });
+  expect(noJsContainment).toEqual({
+    legendInsideTop: true,
+    legendInsideRight: true,
+    explanationInsideBottom: true,
+    explanationInsideRight: true,
+  });
   await context.close();
 });
 

@@ -372,3 +372,86 @@ for (const sitePage of allSitePages) {
     }
   });
 }
+
+// Comprehensive WCAG 2.2 AA & best-practice check across all site pages
+for (const sitePage of allSitePages) {
+  for (const theme of themesToTest) {
+    test(`${sitePage} passes WCAG 2.2 AA and best-practice axe checks in ${theme} mode`, async ({ page }) => {
+      await page.addInitScript(value => localStorage.setItem('delftia-theme', value), theme);
+      if (sitePage === 'atlas.html') {
+        await page.route('https://delftia-atlas.ai.studio/**', route =>
+          route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><body><main>Atlas mock</main></body></html>' }));
+      }
+      if (sitePage === 'dashboard-genome-comparison.html') {
+        await page.route('https://www.ebi.ac.uk/**', route => route.fulfill({ json: [] }));
+        await page.route('https://api.ncbi.nlm.nih.gov/**', route => route.fulfill({ json: { total_count: 0, reports: [] } }));
+      }
+      await page.goto(`/${sitePage}`);
+      let builder = new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+        .options({ rules: { 'target-size': { enabled: true } } });
+      if (sitePage === 'atlas.html') {
+        builder = builder.exclude('#delftia-atlas-frame');
+      }
+      const results = await builder.analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+}
+
+test('RevealJS presentation passes WCAG 2.2 AA and best-practice axe checks', async ({ page }) => {
+  await page.goto('/delftia-in-big-numbers.html');
+  await page.waitForFunction(() => window.Reveal?.isReady());
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+    .options({ rules: { 'target-size': { enabled: true } } })
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test('footer stays single-row on tablet/desktop viewports and meets WCAG 2.2 target size', async ({ page }) => {
+  if (test.info().project.name === 'desktop') {
+    for (const width of [768, 992, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/index.html');
+      const layout = await page.evaluate(() => {
+        const footer = document.querySelector('footer.footer');
+        const center = footer.querySelector('.nav-footer-center');
+        const left = footer.querySelector('.nav-footer-left');
+        const links = [...footer.querySelectorAll('.footer-items .nav-link')];
+        const leftRect = left.getBoundingClientRect();
+        const leftMidY = leftRect.top + leftRect.height / 2;
+        const linkMidYs = links.map(link => {
+          const rect = link.getBoundingClientRect();
+          return rect.top + rect.height / 2;
+        });
+        return {
+          centerDisplay: center ? getComputedStyle(center).display : 'none',
+          singleRow: linkMidYs.every(midY => Math.abs(midY - leftMidY) <= 3),
+          noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth,
+        };
+      });
+      expect(layout.centerDisplay).toBe('none');
+      expect(layout.singleRow).toBe(true);
+      expect(layout.noHorizontalOverflow).toBe(true);
+    }
+  }
+
+  await page.goto('/references.html');
+  const linkMetrics = await page.evaluate(() => {
+    const links = [...document.querySelectorAll('footer.footer .footer-items .nav-link')];
+    const active = document.querySelector('footer.footer a.nav-link.active');
+    return {
+      targets: links.map(link => {
+        const rect = link.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+      }),
+      activeTextDecoration: active ? getComputedStyle(active).textDecorationLine : '',
+    };
+  });
+  for (const target of linkMetrics.targets) {
+    expect(target.width).toBeGreaterThanOrEqual(24);
+    expect(target.height).toBeGreaterThanOrEqual(24);
+  }
+  expect(linkMetrics.activeTextDecoration).toContain('underline');
+});

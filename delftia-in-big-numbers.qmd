@@ -12,6 +12,42 @@ format:
     height: 720
     slide-number: true
     transition: fade
+    include-after-body:
+      - text: |
+          <script>
+            (function () {
+              const ACCESSIBLE_VIEWPORT = 'width=device-width, initial-scale=1.0, user-scalable=yes';
+              function enhanceRevealAccessibility() {
+                const viewport = document.querySelector('meta[name="viewport"]');
+                if (viewport && viewport.getAttribute('content') !== ACCESSIBLE_VIEWPORT) {
+                  viewport.setAttribute('content', ACCESSIBLE_VIEWPORT);
+                }
+                for (const logo of document.querySelectorAll('img.slide-logo')) {
+                  if (!logo.hasAttribute('alt')) {
+                    logo.setAttribute('alt', 'Delftia Project logo');
+                  }
+                }
+                for (const menuLink of document.querySelectorAll('.slide-menu-button a')) {
+                  if (!menuLink.getAttribute('aria-label')) {
+                    menuLink.setAttribute('aria-label', 'Open slide navigation menu');
+                  }
+                  for (const icon of menuLink.querySelectorAll('i')) {
+                    if (icon.getAttribute('aria-hidden') !== 'true') {
+                      icon.setAttribute('aria-hidden', 'true');
+                    }
+                  }
+                }
+              }
+              enhanceRevealAccessibility();
+              document.addEventListener('DOMContentLoaded', enhanceRevealAccessibility);
+              window.addEventListener('load', enhanceRevealAccessibility);
+              if (window.Reveal && typeof window.Reveal.on === 'function') {
+                window.Reveal.on('ready', enhanceRevealAccessibility);
+              }
+              const observer = new MutationObserver(enhanceRevealAccessibility);
+              observer.observe(document.documentElement, { childList: true, subtree: true });
+            })();
+          </script>
 ---
 
 ## One genus. Many research questions.
@@ -118,7 +154,7 @@ This is evidence for a studied strain, not a universal trait of *Delftia*.
 
 ::: {.deck-grid .deck-grid--two}
 ::: {}
-![Spot plate showing bacterial growth in a Delftia Project laboratory activity.](images/Spot_Plate_10ul_48hrs.jpg){.deck-photo}
+![Spot plate showing bacterial growth in a Delftia Project laboratory activity.](images/Spot_Plate_10ul_48hrs.jpg){.deck-photo fig-alt="Spot plate showing bacterial growth in a Delftia Project laboratory activity."}
 :::
 ::: {}
 A **2025 education publication** brings citizen science into biotechnology and environmental science curricula. [6]

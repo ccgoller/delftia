@@ -59,6 +59,20 @@
       const header = document.querySelector('#quarto-header');
       if (!header) return;
 
+      const toggler = header.querySelector('.navbar-toggler[role="menu"]');
+      if (toggler) toggler.removeAttribute('role');
+
+      const primaryNav = header.querySelector('nav.navbar');
+      if (primaryNav && !primaryNav.getAttribute('aria-label')) {
+        primaryNav.setAttribute('aria-label', 'Primary');
+      }
+
+      const footerRight = document.querySelector('footer.footer .nav-footer-right');
+      if (footerRight && !footerRight.getAttribute('role')) {
+        footerRight.setAttribute('role', 'navigation');
+        footerRight.setAttribute('aria-label', 'Footer');
+      }
+
       const container = document.createElement('div');
       container.className = 'display-controls';
       container.setAttribute('role', 'group');

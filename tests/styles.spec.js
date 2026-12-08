@@ -246,3 +246,37 @@ test('motion toggle turns hero animations off and on and persists', async ({ pag
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
   await expect(page.locator('.motion-toggle')).toHaveText('Motion: On');
 });
+
+for (const width of [992, 1024, 1120, 1280, 1440]) {
+  test(`desktop navbar and display controls stay unclipped on one row at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/index.html');
+    await ready(page);
+    const header = page.locator('#quarto-header');
+    const themeToggle = page.locator('.theme-toggle');
+    const motionToggle = page.locator('.motion-toggle');
+    const readingToggle = page.getByRole('button', { name: 'Reading focus', exact: true });
+
+    await expect(themeToggle).toBeVisible();
+    await expect(motionToggle).toBeVisible();
+    await expect(readingToggle).toBeVisible();
+
+    const metrics = await page.evaluate(() => {
+      const hdr = document.querySelector('#quarto-header');
+      const tools = hdr.querySelector('.quarto-navbar-tools');
+      const navLinks = [...hdr.querySelectorAll('.navbar-nav > .nav-item > .nav-link')];
+      const buttons = [...hdr.querySelectorAll('.display-controls button')];
+      const boxes = [...navLinks, ...buttons].map(el => el.getBoundingClientRect());
+      const mids = boxes.map(box => Math.round(box.top + box.height / 2));
+      return {
+        headerScrollW: hdr.scrollWidth,
+        toolsRight: Math.round(tools.getBoundingClientRect().right),
+        sameRow: mids.every(mid => Math.abs(mid - mids[0]) <= 3),
+      };
+    });
+
+    expect(metrics.headerScrollW).toBeLessThanOrEqual(width);
+    expect(metrics.toolsRight).toBeLessThanOrEqual(width);
+    expect(metrics.sameRow).toBe(true);
+  });
+}
