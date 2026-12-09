@@ -130,7 +130,7 @@ for (const path of pages) {
       expect(await page.locator('#quarto-document-content').evaluate(element =>
         parseFloat(getComputedStyle(element).fontSize) /
         parseFloat(getComputedStyle(document.documentElement).fontSize))).toBe(1.125);
-      for (const grid of await page.locator('.card-grid, .news-grid, .team-grid, .research-spotlight').all()) {
+      for (const grid of await page.locator('.card-grid, .news-grid, .team-grid, .research-spotlight, .stats-grid, .gallery-grid').all()) {
         expect(await grid.evaluate(element =>
           getComputedStyle(element).gridTemplateColumns.split(' ').length)).toBe(1);
       }
@@ -151,6 +151,56 @@ test('display controls and cards reflow on narrow screens', async ({ page }) => 
   await page.goto('/index.html');
   await expect(page.getByRole('button', { name: 'Reading focus', exact: true })).toBeVisible();
   await checkStyles(page, 'light');
+
+  await page.route('https://api.ncbi.nlm.nih.gov/**', route => route.fulfill({
+    json: {
+      total_count: 2,
+      reports: [
+        {
+          accession: 'GCA_001267805.1',
+          organism: { organism_name: 'Delftia tsuruhatensis', infraspecific_names: { strain: 'MTQ3-extended-strain-label' } },
+          assembly_info: { assembly_name: 'ASM126780v1', assembly_level: 'Scaffold', release_date: '2015-08-06' },
+          assembly_stats: { total_sequence_length: 6271147, gc_percent: 66.6, number_of_contigs: 109, contig_n50: 112405, number_of_scaffolds: 95 },
+        },
+        {
+          accession: 'GCA_037126125.1',
+          organism: { organism_name: 'Delftia tsuruhatensis', infraspecific_names: { strain: 'HA60' } },
+          assembly_info: { assembly_name: 'ASM3712612v1', assembly_level: 'Complete Genome', release_date: '2024-03-01' },
+          assembly_stats: { total_sequence_length: 6917629, gc_percent: 66.5, number_of_contigs: 1, contig_n50: 6917629, number_of_scaffolds: 1 },
+        },
+      ],
+    },
+  }));
+
+  for (const narrowPage of ['references.html', 'dashboard-genome-comparison.html', 'learn.html']) {
+    await page.goto(`/${narrowPage}`);
+    const overflows = await page.evaluate(() => {
+      const bad = [];
+      for (const el of document.querySelectorAll('main *')) {
+        if (el.classList.contains('visually-hidden') || el.classList.contains('anchorjs-link')) continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.display === 'inline' || cs.visibility === 'hidden') continue;
+        if (cs.overflowX === 'auto' || cs.overflowX === 'scroll') continue;
+        if (el.closest('.genome-comparison-table-wrap, .table-responsive')) continue;
+        if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
+          bad.push(`${el.tagName}.${el.className}#${el.id} ${el.scrollWidth}>${el.clientWidth}`);
+        }
+      }
+      return bad;
+    });
+    expect(overflows, `${narrowPage} element overflow at 320px`).toEqual([]);
+  }
+
+  await page.setViewportSize({ width: 480, height: 800 });
+  await page.goto('/learn.html');
+  const buttonGap = await page.evaluate(() => {
+    const btns = [...document.querySelectorAll('.cta-section a.btn-hero')];
+    const r0 = btns[0].getBoundingClientRect();
+    const r1 = btns[1].getBoundingClientRect();
+    const sameRow = Math.abs(r0.top - r1.top) < 10;
+    return sameRow ? r1.left - r0.right : r1.top - r0.bottom;
+  });
+  expect(buttonGap).toBeGreaterThanOrEqual(8);
 });
 
 test('navbar logo scales down on mobile', async ({ page }) => {
@@ -230,13 +280,23 @@ test('motion toggle turns hero animations off and on and persists', async ({ pag
   await expect(toggle).toHaveText('Motion: On');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 
+  const fullAnim = await page.locator('.hero-section').evaluate(el => ({
+    before: getComputedStyle(el, '::before').animationName,
+    after: getComputedStyle(el, '::after').animationName,
+  }));
+  expect(fullAnim.before).toContain('hero-microbe-drift');
+  expect(fullAnim.after).toContain('hero-metabolite-drift');
+
   await toggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
   await expect(toggle).toHaveText('Motion: Off');
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  const animName = await page.locator('.hero-section').evaluate(el =>
-    getComputedStyle(el, '::before').animationName);
-  expect(animName).toBe('none');
+  const reducedAnim = await page.locator('.hero-section').evaluate(el => ({
+    before: getComputedStyle(el, '::before').animationName,
+    after: getComputedStyle(el, '::after').animationName,
+  }));
+  expect(reducedAnim.before).toBe('none');
+  expect(reducedAnim.after).toBe('none');
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');

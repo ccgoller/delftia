@@ -333,6 +333,13 @@ body.home .hero-section,
   text-decoration: none;
 }
 
+#quarto-header .dropdown-item.active,
+#quarto-header .dropdown-item[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 #quarto-header .navbar-toggler {
   border-color: rgba(252, 228, 195, 0.45);
   min-width: 44px;
@@ -397,7 +404,7 @@ body.home .hero-section,
   }
 
   #quarto-header .navbar-brand {
-    gap: 0.45rem;
+    gap: 0.35rem;
     font-size: 1rem;
   }
 
@@ -528,12 +535,13 @@ select:focus-visible,
 .hero-section::before {
   content: "";
   position: absolute;
-  inset: -24px;
+  inset: 0;
   background-image: url("images/microbial-pattern.svg");
   background-size: 320px 240px;
   background-repeat: repeat;
-  opacity: 0.45;
-  animation: hero-microbe-drift 48s linear infinite, hero-sparkle 14s ease-in-out infinite;
+  background-position: 0px 0px;
+  opacity: 0.5;
+  animation: hero-microbe-drift 34s linear infinite, hero-sparkle 10s ease-in-out infinite;
   transform-origin: center;
   z-index: 0;
   pointer-events: none;
@@ -543,28 +551,80 @@ select:focus-visible,
   content: "";
   position: absolute;
   inset: 0;
-  background:
+  background-image:
+    radial-gradient(circle at 28px 34px, rgba(255, 199, 44, 0.82) 0 2.5px, rgba(255, 199, 44, 0.22) 5.5px, transparent 7px),
+    radial-gradient(circle at 116px 88px, rgba(255, 218, 115, 0.75) 0 2.1px, rgba(244, 168, 84, 0.18) 4.8px, transparent 6px),
+    radial-gradient(circle at 58px 28px, rgba(244, 168, 84, 0.72) 0 2.3px, rgba(232, 149, 75, 0.16) 5px, transparent 6.5px),
+    radial-gradient(circle at 152px 106px, rgba(255, 199, 44, 0.68) 0 2px, transparent 3.5px),
+    radial-gradient(circle at 24px 62px, rgba(255, 218, 115, 0.62) 0 1.7px, transparent 3px),
     radial-gradient(ellipse at 18% 92%, rgba(255, 199, 44, 0.09), transparent 55%),
     radial-gradient(ellipse at 85% 12%, rgba(255, 218, 115, 0.07), transparent 55%);
-  animation: hero-ambience 22s ease-in-out infinite alternate;
+  background-size:
+    160px 120px,
+    160px 120px,
+    200px 150px,
+    200px 150px,
+    120px 90px,
+    100% 100%,
+    100% 100%;
+  background-repeat:
+    repeat,
+    repeat,
+    repeat,
+    repeat,
+    repeat,
+    no-repeat,
+    no-repeat;
+  background-position:
+    0px 0px,
+    0px 0px,
+    0px 0px,
+    0px 0px,
+    0px 0px,
+    0 0,
+    0 0;
+  animation: hero-metabolite-drift 18s linear infinite, hero-ambience 14s ease-in-out infinite alternate;
   z-index: 1;
   pointer-events: none;
 }
 
 @keyframes hero-sparkle {
   0%,
-  100% { opacity: 0.36; }
-  50% { opacity: 0.56; }
+  100% { opacity: 0.42; }
+  50% { opacity: 0.62; }
 }
 
 @keyframes hero-ambience {
-  from { opacity: 0.75; transform: scale(1); }
-  to { opacity: 1; transform: scale(1.03); }
+  from { opacity: 0.78; }
+  to { opacity: 1; }
 }
 
 @keyframes hero-microbe-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-18px, 12px, 0); }
+  from { background-position: 0px 0px; }
+  to { background-position: -320px 240px; }
+}
+
+@keyframes hero-metabolite-drift {
+  from {
+    background-position:
+      0px 0px,
+      0px 0px,
+      0px 0px,
+      0px 0px,
+      0px 0px,
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      160px -120px,
+      160px -120px,
+      -200px -150px,
+      -200px -150px,
+      120px 90px,
+      0 0,
+      0 0;
+  }
 }
 
 .hero-section > *,
@@ -1419,7 +1479,10 @@ body.home .cta-section {
   list-style: none;
   padding: 0;
   max-width: 860px;
+  min-width: 0;
   margin: 2rem auto 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .ref-list li {
@@ -1432,6 +1495,14 @@ body.home .cta-section {
   line-height: 1.6;
   border-left: 3px solid var(--page-decoration);
   color: var(--delftia-muted);
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.ref-list a,
+.site-sources a {
+  overflow-wrap: anywhere;
 }
 
 /* ---- Visually-hidden utility (WCAG — off-screen text for AT) */
@@ -1449,23 +1520,32 @@ body.home .cta-section {
 
 /* ---- Skip navigation link (WCAG 2.4.1 Bypass Blocks) ----- */
 .skip-link {
-  position: absolute;
-  top: -100%;
+  position: fixed;
+  top: 0;
   left: 0;
   z-index: 9999;
-  padding: 0.5rem 1.2rem;
+  padding: 0.55rem 1.2rem;
   background: var(--delftia-umber);
   color: white !important;
   font-weight: 600;
   text-decoration: none !important;
   border-radius: 0 0 8px 0;
-  transition: top 0.15s ease;
+  transform: translateY(-120%);
+  pointer-events: none;
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   top: 0;
+  transform: translateY(0);
+  pointer-events: auto;
   outline: 3px solid var(--delftia-focus);
   outline-offset: 2px;
+}
+
+#quarto-document-content:focus,
+#quarto-document-content:focus-visible {
+  outline: none;
 }
 
 /* Hero section on non-home pages (WCAG 2.2 AA compliant) ---------- */
@@ -1494,6 +1574,23 @@ main a:not(.btn):not(.nav-link):not(.navbar-brand):not(.skip-link):not([class*="
 :focus-visible {
   outline: 3px solid var(--delftia-focus);
   outline-offset: 3px;
+}
+
+.anchorjs-link:focus,
+.anchorjs-link:focus-visible {
+  opacity: 1 !important;
+}
+
+main [id],
+:target {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (max-width: 991.98px) {
+  main [id],
+  :target {
+    scroll-margin-top: 7.5rem;
+  }
 }
 
 /* ---- Reduced-motion (progressive enhancement for vestibular users) ------ */
@@ -1721,7 +1818,9 @@ html[data-reading-focus="true"] :is(.feature-card, .news-card, .team-card, .time
 }
 
 html[data-reading-focus="true"] .hero-section::before,
-html[data-reading-focus="true"] .hero-section::after {
+html[data-reading-focus="true"] .hero-section::after,
+html[data-reading-focus="true"] .atlas-toolbar::before,
+html[data-reading-focus="true"] .atlas-toolbar::after {
   display: none;
 }
 
@@ -1788,12 +1887,16 @@ html[data-reading-focus="true"] .cta-section {
   .btn-hero {
     max-width: 100%;
     padding-inline: 1rem;
-    margin-inline: 0;
+    margin: 0.35rem 0.3rem;
     white-space: normal;
   }
 
   .feature-card {
     padding: 1.5rem 1rem;
+  }
+
+  .ref-list li {
+    padding: 1rem 1.05rem;
   }
 
   .knowledge-check {
@@ -1888,6 +1991,10 @@ html[data-reading-focus="true"] .cta-section {
 .dashboard-panel {
   margin: 1rem 0 2rem;
   padding: 1.25rem;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
   border: 1px solid var(--page-border);
   border-radius: var(--card-radius);
   background: var(--page-surface);
@@ -1898,8 +2005,22 @@ html[data-reading-focus="true"] .cta-section {
   margin-bottom: 0;
 }
 
+#genome-selection-controls {
+  max-width: 100%;
+  min-width: 0;
+}
+
 .genome-selection-field {
   margin-bottom: 1rem;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+#genome-selection-status,
+.genome-selection-field p[role="status"] {
+  overflow-wrap: anywhere;
 }
 
 .genome-selection-field label {
@@ -1910,6 +2031,7 @@ html[data-reading-focus="true"] .cta-section {
 .genome-selection-field select,
 .genome-selection-field input {
   width: 100%;
+  max-width: 100%;
   min-width: 0;
   padding: 0.5rem;
   border: 1px solid var(--page-border);
@@ -2140,13 +2262,15 @@ footer.footer .footer-items .nav-link {
 /* ---- In-text citations & Sources blocks ------------------- */
 .site-sources {
   max-width: 1100px;
+  min-width: 0;
   margin: 2.5rem auto 2rem;
   padding: 1.5rem 1.75rem;
   background: var(--page-bg-secondary);
   border: 1px solid var(--page-border);
   border-left: 4px solid var(--page-decoration);
   border-radius: var(--card-radius);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .site-sources h2 {
@@ -2164,6 +2288,9 @@ footer.footer .footer-items .nav-link {
   margin-bottom: 0.65rem;
   line-height: 1.6;
   color: var(--page-text);
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .site-sources li:last-child {
@@ -2560,12 +2687,13 @@ body.atlas-page main.content {
 body:not(.home) .hero-section::before {
   content: "";
   position: absolute;
-  inset: -24px;
+  inset: 0;
   background-image: url("images/microbial-pattern.svg");
   background-size: 320px 240px;
   background-repeat: repeat;
-  opacity: 0.24;
-  animation: hero-microbe-drift 48s linear infinite, hero-interior-shimmer 16s ease-in-out infinite;
+  background-position: 0px 0px;
+  opacity: 0.28;
+  animation: hero-microbe-drift 34s linear infinite, hero-interior-shimmer 12s ease-in-out infinite;
   transform-origin: center;
   z-index: 0;
   pointer-events: none;
@@ -2576,10 +2704,39 @@ body:not(.home) .hero-section::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
+  background-image:
+    radial-gradient(circle at 28px 34px, rgba(217, 138, 43, 0.44) 0 2.4px, rgba(227, 158, 61, 0.14) 5px, transparent 6.5px),
+    radial-gradient(circle at 116px 88px, rgba(232, 149, 75, 0.40) 0 2px, transparent 4px),
+    radial-gradient(circle at 58px 28px, rgba(227, 158, 61, 0.38) 0 2.2px, transparent 4.5px),
+    radial-gradient(circle at 152px 106px, rgba(217, 138, 43, 0.36) 0 1.9px, transparent 3.5px),
+    radial-gradient(circle at 24px 62px, rgba(232, 149, 75, 0.34) 0 1.6px, transparent 3px),
     radial-gradient(ellipse at 90% 20%, rgba(227, 158, 61, 0.10), transparent 55%),
     linear-gradient(90deg, var(--page-bg) 0%, transparent 72%);
-  animation: hero-ambience 22s ease-in-out infinite alternate;
+  background-size:
+    160px 120px,
+    160px 120px,
+    200px 150px,
+    200px 150px,
+    120px 90px,
+    100% 100%,
+    100% 100%;
+  background-repeat:
+    repeat,
+    repeat,
+    repeat,
+    repeat,
+    repeat,
+    no-repeat,
+    no-repeat;
+  background-position:
+    0px 0px,
+    0px 0px,
+    0px 0px,
+    0px 0px,
+    0px 0px,
+    0 0,
+    0 0;
+  animation: hero-metabolite-drift 20s linear infinite, hero-ambience 16s ease-in-out infinite alternate;
   z-index: 1;
   pointer-events: none;
 }
@@ -3096,7 +3253,7 @@ html[data-motion="reduced"] .atlas-toolbar::after {
   border-color: #C98627;
 }
 
-html[data-reading-focus="true"] :is(.atlas-card-grid, .card-grid--three) {
+html[data-reading-focus="true"] :is(.atlas-card-grid, .card-grid--three, .stats-grid, .gallery-grid) {
   grid-template-columns: minmax(0, 1fr);
 }
 

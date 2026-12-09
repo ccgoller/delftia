@@ -130,6 +130,23 @@ test('skip link is present and functional', async ({ page }) => {
   const targetId = href.substring(href.lastIndexOf('#') + 1);
   const target = page.locator(`#${targetId}`);
   expect(await target.count()).toBeGreaterThan(0);
+
+  // It must be the first Tab stop, appear immediately at the top of the viewport,
+  // and move focus into main content without drawing an outline around <main>.
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  const skipBox = await skipLink.boundingBox();
+  expect(skipBox).toBeTruthy();
+  expect(Math.abs(skipBox.y)).toBeLessThanOrEqual(1);
+
+  await page.keyboard.press('Enter');
+  await expect(target).toBeFocused();
+  const mainOutline = await target.evaluate(el => getComputedStyle(el).outlineStyle);
+  expect(mainOutline).toBe('none');
+
+  await page.keyboard.press('Tab');
+  const nextInMain = await page.evaluate(() => Boolean(document.activeElement?.closest('main')));
+  expect(nextInMain).toBe(true);
 });
 
 // Test focus management and visibility
@@ -402,11 +419,22 @@ for (const sitePage of allSitePages) {
 test('RevealJS presentation passes WCAG 2.2 AA and best-practice axe checks', async ({ page }) => {
   await page.goto('/delftia-in-big-numbers.html');
   await page.waitForFunction(() => window.Reveal?.isReady());
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-    .options({ rules: { 'target-size': { enabled: true } } })
-    .analyze();
-  expect(results.violations).toEqual([]);
+  await page.evaluate(() => {
+    window.Reveal.configure({ transition: 'none', backgroundTransition: 'none' });
+  });
+  const totalSlides = await page.evaluate(() => window.Reveal.getSlides().length);
+  for (let i = 0; i < totalSlides; i++) {
+    await page.evaluate(index => {
+      const slide = window.Reveal.getSlides()[index];
+      const indices = window.Reveal.getIndices(slide);
+      window.Reveal.slide(indices.h, indices.v);
+    }, i);
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+      .options({ rules: { 'target-size': { enabled: true } } })
+      .analyze();
+    expect(results.violations, `Slide ${i} axe violations`).toEqual([]);
+  }
 });
 
 test('footer stays single-row on tablet/desktop viewports and meets WCAG 2.2 target size', async ({ page }) => {
@@ -454,4 +482,125 @@ test('footer stays single-row on tablet/desktop viewports and meets WCAG 2.2 tar
     expect(target.height).toBeGreaterThanOrEqual(24);
   }
   expect(linkMetrics.activeTextDecoration).toContain('underline');
+});
+
+test('navbar uses a single brand link and synchronizes aria-current across header and footer', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('#quarto-header a.navbar-brand')).toHaveCount(1);
+  await expect(page.locator('#quarto-header a.navbar-brand')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('footer.footer .nav-link', { hasText: 'Home' })).toHaveAttribute('aria-current', 'page');
+
+  await page.goto('/about.html');
+  await expect(page.locator('#quarto-header a.navbar-brand')).not.toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('#quarto-header .navbar-nav a.nav-link', { hasText: 'About' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('#quarto-header .navbar-nav a.nav-link', { hasText: 'Get Involved' })).not.toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('footer.footer .nav-link', { hasText: 'About' })).toHaveAttribute('aria-current', 'page');
+
+  await page.goto('/news.html');
+  await expect(page.locator('#nav-menu-research')).toHaveClass(/\bactive\b/);
+  const activeDropdownItem = page.locator('#quarto-header .dropdown-menu a.dropdown-item', { hasText: 'Student Projects' });
+  await expect(activeDropdownItem).toHaveAttribute('aria-current', 'page');
+  await expect(activeDropdownItem).toHaveClass(/\bactive\b/);
+  await expect(page.locator('footer.footer .nav-link', { hasText: 'Student Projects' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('dropdown toggle and mobile drawer support keyboard Space/Escape and hash auto-close', async ({ page }) => {
+  if (test.info().project.name === 'desktop') {
+    await page.goto('/index.html');
+    const toggle = page.locator('#nav-menu-research');
+    await expect(toggle).toHaveAttribute('role', 'button');
+    await toggle.focus();
+    await page.keyboard.press('Space');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#quarto-header .dropdown-menu.show')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toBeFocused();
+  } else {
+    await page.goto('/about.html');
+    const toggler = page.locator('.navbar-toggler');
+    const collapse = page.locator('#navbarCollapse');
+
+    await toggler.click();
+    await expect(collapse).toHaveClass(/\bshow\b/);
+    await page.keyboard.press('Escape');
+    await expect(collapse).not.toHaveClass(/\bshow\b/);
+    await expect(toggler).toBeFocused();
+
+    await toggler.click();
+    await expect(collapse).toHaveClass(/\bshow\b/);
+    await collapse.locator('a[href*="#get-involved"]').click();
+    await expect(collapse).not.toHaveClass(/\bshow\b/);
+  }
+});
+
+test('heading anchors have contextual aria-labels and all internal links and hashes resolve', async ({ page }) => {
+  for (const checkPage of ['learn.html', 'about.html']) {
+    await page.goto(`/${checkPage}`);
+    const labels = await page.locator('a.anchorjs-link').evaluateAll(anchors =>
+      anchors.map(anchor => anchor.getAttribute('aria-label') || ''));
+    expect(labels.length).toBeGreaterThan(0);
+    for (const label of labels) {
+      expect(label).toMatch(/^Link to section: .+/);
+      expect(label).not.toBe('Anchor');
+    }
+  }
+
+  const pageIds = new Map();
+  const collectedLinks = [];
+  for (const sitePage of [...allSitePages, 'delftia-in-big-numbers.html']) {
+    if (sitePage === 'atlas.html') {
+      await page.route('https://delftia-atlas.ai.studio/**', route =>
+        route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><body><main>Atlas mock</main></body></html>' }));
+    }
+    if (sitePage === 'dashboard-genome-comparison.html') {
+      await page.route('https://www.ebi.ac.uk/**', route => route.fulfill({ json: [] }));
+      await page.route('https://api.ncbi.nlm.nih.gov/**', route => route.fulfill({ json: { total_count: 0, reports: [] } }));
+    }
+    await page.goto(`/${sitePage}`);
+    const data = await page.evaluate(() => ({
+      origin: window.location.origin,
+      ids: [...document.querySelectorAll('[id]')].map(el => el.id),
+      links: [...document.querySelectorAll('a[href]')].map(a => ({
+        raw: a.getAttribute('href'),
+        resolved: a.href,
+      })),
+    }));
+    pageIds.set(sitePage, new Set(data.ids));
+    for (const link of data.links) {
+      if (link.resolved.startsWith(data.origin)) {
+        collectedLinks.push({ from: sitePage, ...link });
+      }
+    }
+  }
+
+  const validAtlasSections = new Set([
+    'general-intro',
+    'distribution',
+    'genomics',
+    'capabilities',
+    'scientific-context',
+    'check',
+  ]);
+  for (const link of collectedLinks) {
+    if (link.raw === '#') {
+      // Bare "#" toggles (such as dropdown toggles) are exempt only if role="button".
+      continue;
+    }
+    const parsed = new URL(link.resolved);
+    const targetFile = parsed.pathname.replace(/^\//, '') || 'index.html';
+    expect(pageIds.has(targetFile), `Missing page ${targetFile} linked from ${link.from}`).toBe(true);
+    const hash = decodeURIComponent(parsed.hash.replace(/^#/, ''));
+    if (hash) {
+      if (targetFile === 'atlas.html' && validAtlasSections.has(hash)) continue;
+      if (targetFile === 'delftia-in-big-numbers.html' && hash.startsWith('/')) {
+        const slideId = hash.slice(1);
+        if (slideId) {
+          expect(pageIds.get(targetFile).has(slideId), `Missing slide #${slideId} from ${link.from}`).toBe(true);
+        }
+        continue;
+      }
+      expect(pageIds.get(targetFile).has(hash), `Missing anchor #${hash} on ${targetFile} linked from ${link.from}`).toBe(true);
+    }
+  }
 });

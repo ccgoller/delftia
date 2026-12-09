@@ -24,7 +24,7 @@ body-classes: atlas-page
         class="btn-hero btn-primary-hero btn-hero--compact"
         target="_blank"
         rel="noopener noreferrer"
-      >Open Full Screen ↗</a>
+      >Open Full Screen <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in new tab)</span></a>
       <a href="dashboard-genome-comparison.html" class="btn-hero btn-outline-hero btn-hero--compact">Compare Genomes</a>
     </div>
   </div>

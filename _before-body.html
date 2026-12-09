@@ -1,4 +1,14 @@
 <a class="skip-link" href="#quarto-document-content">Skip to main content</a>
+<script>
+  // Quarto injects this include after the navbar. Move the skip link to the very
+  // start of <body> so it is the first Tab stop, and make its target focusable.
+  (function() {
+    const link = document.querySelector('a.skip-link');
+    if (link && document.body.firstChild !== link) document.body.insertBefore(link, document.body.firstChild);
+    const main = document.getElementById('quarto-document-content');
+    if (main && !main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+  })();
+</script>
 
 <!-- Theme Toggle and Initialization -->
 <script>
@@ -71,6 +81,146 @@
       if (footerRight && !footerRight.getAttribute('role')) {
         footerRight.setAttribute('role', 'navigation');
         footerRight.setAttribute('aria-label', 'Footer');
+      }
+
+      const logoBrand = header.querySelector('a.navbar-brand-logo');
+      const textBrand = header.querySelector('a.navbar-brand:not(.navbar-brand-logo)');
+      if (logoBrand && textBrand) {
+        for (const img of [...logoBrand.querySelectorAll('img')]) {
+          img.setAttribute('alt', '');
+          textBrand.insertBefore(img, textBrand.firstChild);
+        }
+        logoBrand.remove();
+      }
+
+      for (const dropdownToggle of header.querySelectorAll('.dropdown-toggle[data-bs-toggle="dropdown"]')) {
+        const rawHref = (dropdownToggle.getAttribute('href') || '').trim();
+        if (!rawHref || rawHref === '#' || rawHref.endsWith('#')) {
+          dropdownToggle.setAttribute('role', 'button');
+          dropdownToggle.addEventListener('keydown', function(event) {
+            if (event.key === ' ' || event.key === 'Spacebar') {
+              event.preventDefault();
+              dropdownToggle.click();
+            }
+          });
+        }
+      }
+
+      function normalizePage(urlLike) {
+        try {
+          const parsed = new URL(urlLike, window.location.href);
+          if (parsed.origin !== window.location.origin) return null;
+          const clean = parsed.pathname.replace(/\/+$/, '');
+          const last = clean.split('/').pop() || 'index.html';
+          return {
+            page: last.endsWith('.html') ? last : `${last}.html`,
+            hasHash: Boolean(parsed.hash),
+          };
+        } catch {
+          return null;
+        }
+      }
+
+      const current = normalizePage(window.location.href);
+      if (current) {
+        const brandLink = header.querySelector('a.navbar-brand');
+        if (brandLink) {
+          const brandTarget = normalizePage(brandLink.href);
+          if (brandTarget && !brandTarget.hasHash && brandTarget.page === current.page) {
+            brandLink.setAttribute('aria-current', 'page');
+          } else {
+            brandLink.removeAttribute('aria-current');
+          }
+        }
+
+        const navCandidates = [
+          ...header.querySelectorAll('.navbar-nav a.nav-link:not(.dropdown-toggle), .dropdown-menu a.dropdown-item'),
+          ...document.querySelectorAll('footer.footer .footer-items a.nav-link'),
+        ];
+        for (const link of navCandidates) {
+          const target = normalizePage(link.href);
+          const isMatch = Boolean(target && !target.hasHash && target.page === current.page);
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'page');
+            const parentDropdown = link.closest('.nav-item.dropdown');
+            const parentToggle = parentDropdown ? parentDropdown.querySelector('.dropdown-toggle') : null;
+            if (parentToggle) parentToggle.classList.add('active');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+      }
+
+      const navCollapse = header.querySelector('#navbarCollapse');
+      const navToggler = header.querySelector('.navbar-toggler');
+      if (navCollapse && navToggler) {
+        function closeMobileDrawer(restoreFocus) {
+          if (!navCollapse.classList.contains('show')) return;
+          const bsCollapse = window.bootstrap && window.bootstrap.Collapse
+            ? window.bootstrap.Collapse.getOrCreateInstance(navCollapse, { toggle: false })
+            : null;
+          if (bsCollapse) {
+            bsCollapse.hide();
+          } else {
+            navToggler.click();
+          }
+          if (restoreFocus) navToggler.focus();
+        }
+
+        let escapeHadOpenDropdown = false;
+        document.addEventListener('keydown', function(event) {
+          if (event.key === 'Escape') {
+            escapeHadOpenDropdown = Boolean(navCollapse.querySelector('.dropdown-menu.show'));
+          }
+        }, true);
+
+        document.addEventListener('keydown', function(event) {
+          if (event.key === 'Escape' && navCollapse.classList.contains('show') && !escapeHadOpenDropdown) {
+            closeMobileDrawer(true);
+          }
+        });
+
+        navCollapse.addEventListener('click', function(event) {
+          const link = event.target.closest('a[href]');
+          if (!link || link.classList.contains('dropdown-toggle')) return;
+          try {
+            const parsed = new URL(link.href, window.location.href);
+            if (parsed.origin === window.location.origin &&
+                parsed.pathname === window.location.pathname &&
+                parsed.hash) {
+              closeMobileDrawer(false);
+            }
+          } catch {
+            // Ignore malformed URLs.
+          }
+        });
+      }
+
+      function enhanceHeadingAnchors() {
+        for (const anchor of document.querySelectorAll('a.anchorjs-link')) {
+          const heading = anchor.closest('h1, h2, h3, h4, h5, h6');
+          if (!heading) continue;
+          const clone = heading.cloneNode(true);
+          for (const extra of clone.querySelectorAll('.anchorjs-link, .visually-hidden')) {
+            extra.remove();
+          }
+          const title = clone.textContent.replace(/\s+/g, ' ').trim();
+          if (title) {
+            anchor.setAttribute('aria-label', `Link to section: ${title}`);
+          }
+        }
+      }
+      setTimeout(enhanceHeadingAnchors, 0);
+      window.addEventListener('load', enhanceHeadingAnchors);
+      const mainContent = document.getElementById('quarto-document-content');
+      if (mainContent && typeof MutationObserver === 'function') {
+        const anchorObserver = new MutationObserver(enhanceHeadingAnchors);
+        anchorObserver.observe(mainContent, { childList: true, subtree: true });
+        window.addEventListener('load', function() {
+          enhanceHeadingAnchors();
+          anchorObserver.disconnect();
+        }, { once: true });
       }
 
       const container = document.createElement('div');

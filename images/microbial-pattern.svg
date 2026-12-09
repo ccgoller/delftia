@@ -29,10 +29,15 @@
       <circle cx="206" cy="168" r="1.5" fill="#ffc72c" fill-opacity=".34" stroke="none"/>
     </g>
 
-    <!-- Dispersed gold nanoparticle precipitates -->
-    <circle cx="244" cy="54" r="2.8" fill="#ffc72c" fill-opacity=".36" stroke="#f4a854" stroke-opacity=".45" stroke-width="0.8"/>
-    <circle cx="251" cy="60" r="1.7" fill="#ffda73" fill-opacity=".34" stroke="none"/>
-    <circle cx="102" cy="184" r="2.4" fill="#ffc72c" fill-opacity=".32" stroke="#f4a854" stroke-opacity=".42" stroke-width="0.8"/>
-    <circle cx="172" cy="96" r="1.8" fill="#ffda73" fill-opacity=".30" stroke="none"/>
+    <!-- Dispersed gold nanoparticle precipitates & delftibactin complexes -->
+    <circle cx="244" cy="54" r="2.8" fill="#ffc72c" fill-opacity=".40" stroke="#f4a854" stroke-opacity=".48" stroke-width="0.8"/>
+    <circle cx="251" cy="60" r="1.7" fill="#ffda73" fill-opacity=".36" stroke="none"/>
+    <circle cx="102" cy="184" r="2.4" fill="#ffc72c" fill-opacity=".36" stroke="#f4a854" stroke-opacity=".44" stroke-width="0.8"/>
+    <circle cx="172" cy="96" r="1.8" fill="#ffda73" fill-opacity=".34" stroke="none"/>
+    <circle cx="42" cy="138" r="2.1" fill="#f4a854" fill-opacity=".38" stroke="#ffc72c" stroke-opacity=".42" stroke-width="0.7"/>
+    <circle cx="148" cy="42" r="2.5" fill="#ffc72c" fill-opacity=".42" stroke="#f4a854" stroke-opacity=".46" stroke-width="0.8"/>
+    <circle cx="282" cy="118" r="1.9" fill="#ffda73" fill-opacity=".38" stroke="none"/>
+    <circle cx="188" cy="212" r="2.3" fill="#ffc72c" fill-opacity=".38" stroke="#f4a854" stroke-opacity=".45" stroke-width="0.75"/>
+    <circle cx="68" cy="206" r="1.6" fill="#ffda73" fill-opacity=".35" stroke="none"/>
   </g>
 </svg>
