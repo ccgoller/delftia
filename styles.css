@@ -601,7 +601,7 @@ select:focus-visible,
 
 @keyframes hero-microbe-drift {
   from { background-position: 0px 0px; }
-  to { background-position: -320px 240px; }
+  to { background-position: 320px -240px; }
 }
 
 @keyframes hero-metabolite-drift {
@@ -3399,6 +3399,12 @@ body:not(.home) .card-grid > .feature-card {
     padding: 0.2rem clamp(0.22rem, 0.45vw, 0.48rem);
     font-size: clamp(0.75rem, 0.88vw, 0.8125rem);
   }
+}
+
+html[data-motion="full"] .hero-section::before,
+html[data-motion="full"] .atlas-toolbar::before,
+html[data-motion="full"] body:not(.home) .hero-section::before {
+  background-image: url("images/microbial-pattern-animated.svg");
 }
 
 html[data-motion="reduced"] {

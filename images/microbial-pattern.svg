@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
   <g stroke="#d98a2b" stroke-width="1.35" stroke-linecap="round">
-    <!-- Delftia bacillus 1 with polar flagellum, nanorods, and gold precipitation -->
-    <g transform="rotate(-22 76 68)">
+    <!-- Delftia bacillus 1 with trailing polar flagellum, nanorods, and gold precipitation -->
+    <g transform="rotate(-36 76 68)">
       <rect x="54" y="61" width="42" height="14" rx="7" fill="#e8954b" fill-opacity=".11" stroke-opacity=".38"/>
-      <!-- polar flagellum -->
-      <path d="M54 68c-6-4-10 4-16 0s-10 4-15 0" stroke-opacity=".26"/>
+      <!-- trailing polar flagellar tuft -->
+      <path d="M54 68 c -4 -4.5, -8 -4.5, -12 0 c -4 4.5, -8 4.5, -12 0 c -4 -4.5, -8 -4.5, -12 0" stroke-width="1.5" stroke-opacity=".46"/>
+      <path d="M54 70 c -3.5 3.5, -7 3.5, -10.5 0 c -3.5 -3.5, -7 -3.5, -10.5 0 c -3.5 3.5, -6.5 3.5, -9.5 0" stroke-width="1.05" stroke-opacity=".26"/>
       <!-- extracellular nanorods / nanopods -->
       <line x1="68" y1="61" x2="64" y2="49" stroke-opacity=".32"/>
       <line x1="82" y1="75" x2="86" y2="87" stroke-opacity=".30"/>
@@ -15,18 +16,20 @@
       <circle cx="86" cy="74" r="1.7" fill="#ffc72c" fill-opacity=".35" stroke="none"/>
     </g>
 
-    <!-- Delftia bacillus 2 with polar flagellum, nanorods, and gold precipitation -->
-    <g transform="rotate(18 228 170)">
+    <!-- Delftia bacillus 2 with trailing polar flagellum, nanorods, and gold precipitation -->
+    <g transform="rotate(-34 228 170)">
       <rect x="206" y="163" width="44" height="14" rx="7" fill="#e8954b" fill-opacity=".10" stroke-opacity=".36"/>
-      <!-- polar flagellum -->
-      <path d="M250 170c6-4 10 4 16 0s10 4 15 0" stroke-opacity=".24"/>
+      <!-- trailing polar flagellar tuft -->
+      <path d="M206 170 c -4 4.5, -8 4.5, -12 0 c -4 -4.5, -8 -4.5, -12 0 c -4 4.5, -8 4.5, -12 0" stroke-width="1.5" stroke-opacity=".44"/>
+      <path d="M206 168 c -3.5 -3.5, -7 -3.5, -10.5 0 c -3.5 3.5, -7 3.5, -10.5 0 c -3.5 -3.5, -6.5 -3.5, -9.5 0" stroke-width="1.05" stroke-opacity=".24"/>
       <!-- extracellular nanorods / nanopods -->
       <line x1="219" y1="163" x2="215" y2="151" stroke-opacity=".30"/>
       <line x1="236" y1="177" x2="241" y2="188" stroke-opacity=".28"/>
+      <line x1="250" y1="167" x2="260" y2="163" stroke-opacity=".26"/>
       <!-- precipitated Au0 nanoparticles -->
-      <circle cx="211" cy="173" r="2.5" fill="#ffc72c" fill-opacity=".40" stroke="#f4a854" stroke-opacity=".52" stroke-width="0.9"/>
-      <circle cx="216" cy="164" r="1.9" fill="#ffda73" fill-opacity=".38" stroke="#f4a854" stroke-opacity=".48" stroke-width="0.8"/>
-      <circle cx="206" cy="168" r="1.5" fill="#ffc72c" fill-opacity=".34" stroke="none"/>
+      <circle cx="244" cy="164" r="2.5" fill="#ffc72c" fill-opacity=".40" stroke="#f4a854" stroke-opacity=".52" stroke-width="0.9"/>
+      <circle cx="249" cy="171" r="1.9" fill="#ffda73" fill-opacity=".38" stroke="#f4a854" stroke-opacity=".48" stroke-width="0.8"/>
+      <circle cx="239" cy="176" r="1.5" fill="#ffc72c" fill-opacity=".34" stroke="none"/>
     </g>
 
     <!-- Dispersed gold nanoparticle precipitates & delftibactin complexes -->

@@ -1,3 +1,5 @@
+const fs = require('fs');
+const nodePath = require('path');
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
@@ -272,7 +274,21 @@ test('invalid reading preference is off by default', async ({ page }) => {
     .toHaveAttribute('aria-pressed', 'false');
 });
 
-test('motion toggle turns hero animations off and on and persists', async ({ page }) => {
+test('motion toggle turns hero animations off and on and persists', async ({ page, request }) => {
+  const staticSvg = fs.readFileSync(nodePath.resolve(__dirname, '../images/microbial-pattern.svg'), 'utf8');
+  const animatedSvg = fs.readFileSync(nodePath.resolve(__dirname, '../images/microbial-pattern-animated.svg'), 'utf8');
+  for (const svg of [staticSvg, animatedSvg]) {
+    expect(svg).toContain('transform="rotate(-36 76 68)"');
+    expect(svg).toContain('transform="rotate(-34 228 170)"');
+    expect(svg).toContain('d="M54 68');
+    expect(svg).toContain('d="M206 170');
+  }
+  expect(animatedSvg).toContain('attributeName="d"');
+  expect(animatedSvg).toContain('attributeName="transform"');
+
+  const animResp = await request.get('/images/microbial-pattern-animated.svg');
+  expect(animResp.status()).toBe(200);
+
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/index.html');
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
@@ -280,22 +296,50 @@ test('motion toggle turns hero animations off and on and persists', async ({ pag
   await expect(toggle).toHaveText('Motion: On');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 
-  const fullAnim = await page.locator('.hero-section').evaluate(el => ({
-    before: getComputedStyle(el, '::before').animationName,
-    after: getComputedStyle(el, '::after').animationName,
-  }));
+  const fullAnim = await page.locator('.hero-section').evaluate(el => {
+    const beforeStyle = getComputedStyle(el, '::before');
+    let driftTo = '';
+    for (const sheet of document.styleSheets) {
+      let rules;
+      try {
+        rules = sheet.cssRules;
+      } catch {
+        continue;
+      }
+      for (const rule of rules || []) {
+        if (rule.type === CSSRule.KEYFRAMES_RULE && rule.name === 'hero-microbe-drift') {
+          const toRule = [...rule.cssRules].find(r => r.keyText === 'to' || r.keyText === '100%');
+          if (toRule) driftTo = toRule.style.backgroundPosition;
+        }
+      }
+    }
+    return {
+      before: beforeStyle.animationName,
+      beforeBg: beforeStyle.backgroundImage,
+      after: getComputedStyle(el, '::after').animationName,
+      driftTo,
+    };
+  });
   expect(fullAnim.before).toContain('hero-microbe-drift');
+  expect(fullAnim.beforeBg).toContain('microbial-pattern-animated.svg');
   expect(fullAnim.after).toContain('hero-metabolite-drift');
+  expect(fullAnim.driftTo).toBe('320px -240px');
 
   await toggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
   await expect(toggle).toHaveText('Motion: Off');
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  const reducedAnim = await page.locator('.hero-section').evaluate(el => ({
-    before: getComputedStyle(el, '::before').animationName,
-    after: getComputedStyle(el, '::after').animationName,
-  }));
+  const reducedAnim = await page.locator('.hero-section').evaluate(el => {
+    const beforeStyle = getComputedStyle(el, '::before');
+    return {
+      before: beforeStyle.animationName,
+      beforeBg: beforeStyle.backgroundImage,
+      after: getComputedStyle(el, '::after').animationName,
+    };
+  });
   expect(reducedAnim.before).toBe('none');
+  expect(reducedAnim.beforeBg).toContain('microbial-pattern.svg');
+  expect(reducedAnim.beforeBg).not.toContain('microbial-pattern-animated.svg');
   expect(reducedAnim.after).toBe('none');
 
   await page.reload();
@@ -305,6 +349,9 @@ test('motion toggle turns hero animations off and on and persists', async ({ pag
   await page.locator('.motion-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
   await expect(page.locator('.motion-toggle')).toHaveText('Motion: On');
+  const restoredBg = await page.locator('.hero-section').evaluate(el =>
+    getComputedStyle(el, '::before').backgroundImage);
+  expect(restoredBg).toContain('microbial-pattern-animated.svg');
 });
 
 for (const width of [992, 1024, 1120, 1280, 1440]) {
