@@ -63,15 +63,15 @@ Campus sampling, Hypothes.is article annotation, and WikiEDU editing broaden acc
       <legend class="kc-legend">1. In Sai et al. (2026), what does evaluating <em>Delftia</em> as a “small-molecule chassis” emphasize?</legend>
       <div class="kc-options">
         <label class="kc-option">
-          <input type="radio" name="res-kc-q1" value="a">
+          <input type="radio" name="res-kc-q1" value="a" data-feedback="Correct: small-molecule activity, persistence, and opportunistic safety vary strongly across strains and must be demonstrated rather than extrapolated.">
           <span>Testing strain-resolved evidence — community persistence, niche retention, measurable extracellular activity, and genetic basis — rather than assuming all <em>Delftia</em> share the same traits.</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="res-kc-q1" value="b">
+          <input type="radio" name="res-kc-q1" value="b" data-feedback="Incorrect: some Delftia lineages are linked to opportunistic clinical infections, and biosynthetic clusters differ across genomes.">
           <span>Assuming every <em>Delftia</em> species is automatically safe and identical for industrial deployment.</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="res-kc-q1" value="c">
+          <input type="radio" name="res-kc-q1" value="c" data-feedback="Not quite: Sai et al. explicitly compare multiple metabolites across lineages, including delftibactin and harmane.">
           <span>Studying only gold precipitation and ignoring other secreted metabolites such as harmane.</span>
         </label>
       </div>
@@ -83,7 +83,7 @@ Campus sampling, Hypothes.is article annotation, and WikiEDU editing broaden acc
         <summary>Reveal answer and explanation</summary>
         <div class="kc-explanation">
           <p><strong>Answer:</strong> Testing strain-resolved evidence — community persistence, niche retention, measurable extracellular activity, and genetic basis — rather than assuming all <em>Delftia</em> share the same traits.</p>
-          <p>Sai, Hoyek, and Goller (2026) emphasize that small-molecule traits are lineage- and strain-specific and that some <em>Delftia</em> lineages are represented among opportunistic clinical isolates, requiring careful, case-by-case evaluation (<a href="#res-ref-sai">Sai et al., 2026</a>).</p>
+          <p>Sai, Hoyek, and Goller (2026) emphasize that small-molecule traits such as <a href="learn.html#term-delftibactin">delftibactin</a> and <a href="learn.html#term-harmane">harmane</a> reflect an <a href="learn.html#term-pangenome">open pangenome</a> and that some <em>Delftia</em> lineages are represented among opportunistic clinical isolates, requiring careful, case-by-case evaluation (<a href="#res-ref-sai">Sai et al., 2026</a>).</p>
         </div>
       </details>
     </fieldset>
@@ -92,15 +92,15 @@ Campus sampling, Hypothes.is article annotation, and WikiEDU editing broaden acc
       <legend class="kc-legend">2. In the KBase metagenomics case study described by Whitham &amp; Goller (2026), what happens when students mine real environmental metagenomes for <em>Delftia</em> MAGs?</legend>
       <div class="kc-options">
         <label class="kc-option">
-          <input type="radio" name="res-kc-q2" value="a">
+          <input type="radio" name="res-kc-q2" value="a" data-feedback="Incorrect: environmental datasets vary in community composition, read depth, and assembly completeness, so recovering a complete target MAG is never guaranteed.">
           <span>Every environmental dataset always yields a 100% complete <em>Delftia</em> genome on the first try.</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="res-kc-q2" value="b">
+          <input type="radio" name="res-kc-q2" value="b" data-feedback="Exactly right: encountering empty or partial results pushes students to compare assemblers and reason critically about metagenomic assumptions.">
           <span>Students test multiple assembly tools and sometimes find no <em>Delftia</em> MAGs — reflecting authentic scientific discovery and teaching the assumptions behind bioinformatics pipelines.</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="res-kc-q2" value="c">
+          <input type="radio" name="res-kc-q2" value="c" data-feedback="Not quite: reading and annotating primary bioinformatics articles is paired directly with KBase narratives in the course design.">
           <span>Students skip reading primary literature and rely solely on automated output without interpretation.</span>
         </label>
       </div>
@@ -112,7 +112,7 @@ Campus sampling, Hypothes.is article annotation, and WikiEDU editing broaden acc
         <summary>Reveal answer and explanation</summary>
         <div class="kc-explanation">
           <p><strong>Answer:</strong> Students test multiple assembly tools and sometimes find no <em>Delftia</em> MAGs — reflecting authentic scientific discovery and teaching the assumptions behind bioinformatics pipelines.</p>
-          <p>Pairing guided KBase narratives with collaborative annotation of primary bioinformatics articles strengthens conceptual understanding of how metagenome-assembled genomes are built and interpreted (<a href="#res-ref-whitham">Whitham &amp; Goller, 2026</a>).</p>
+          <p>Pairing guided KBase narratives with collaborative annotation of primary bioinformatics articles strengthens conceptual understanding of how <a href="learn.html#term-mag">metagenome-assembled genomes (MAGs)</a> are built and interpreted (<a href="#res-ref-whitham">Whitham &amp; Goller, 2026</a>).</p>
         </div>
       </details>
     </fieldset>

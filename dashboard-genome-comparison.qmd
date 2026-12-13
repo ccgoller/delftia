@@ -85,15 +85,15 @@ The table summarizes features reported in the genome announcements for strains M
       <legend class="kc-legend">1. What does comparing two assemblies in the tool above provide?</legend>
       <div class="kc-options">
         <label class="kc-option">
-          <input type="radio" name="gc-kc-q1" value="a">
+          <input type="radio" name="gc-kc-q1" value="a" data-feedback="Not quite: this explorer fetches summary metrics (length, G+C%, contigs, release date) rather than running pairwise whole-genome sequence alignments or ANI calculations.">
           <span>A full whole-genome sequence alignment and average nucleotide identity (ANI) score</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="gc-kc-q1" value="b">
+          <input type="radio" name="gc-kc-q1" value="b" data-feedback="Correct: summary statistics give a quick structural overview while still depending on each project's sequencing chemistry and assembler.">
           <span>Side-by-side database-reported assembly statistics (such as length, G+C content, contigs, and assembly level) that depend on how each genome was sequenced and assembled</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="gc-kc-q1" value="c">
+          <input type="radio" name="gc-kc-q1" value="c" data-feedback="Incorrect: assembly metrics cannot prove shared metabolic behavior; functional traits must be established experimentally and vary across strains.">
           <span>Proof that both strains perform the exact same metabolic functions in nature</span>
         </label>
       </div>
@@ -105,7 +105,7 @@ The table summarizes features reported in the genome announcements for strains M
         <summary>Reveal answer and explanation</summary>
         <div class="kc-explanation">
           <p><strong>Answer:</strong> Side-by-side database-reported assembly statistics (such as length, G+C content, contigs, and assembly level) that depend on how each genome was sequenced and assembled.</p>
-          <p>Assembly summaries from NCBI Datasets are a helpful starting point, not a standardized reannotation or ANI alignment. Separate studies (like <a href="#gc-ref-hou">Hou et al., 2015</a> and <a href="#gc-ref-wang">Wang et al., 2024</a>) use different sequencing technologies and assemblers.</p>
+          <p>Assembly summaries from NCBI Datasets are a helpful starting point for comparing strains in an <a href="learn.html#term-pangenome">open pangenome</a>, not a standardized reannotation or ANI alignment. Separate studies (like <a href="#gc-ref-hou">Hou et al., 2015</a> and <a href="#gc-ref-wang">Wang et al., 2024</a>) use different sequencing technologies and assemblers.</p>
         </div>
       </details>
     </fieldset>
@@ -114,15 +114,15 @@ The table summarizes features reported in the genome announcements for strains M
       <legend class="kc-legend">2. Strain HA60 was isolated from a commercial nano-hydroxyapatite product. What can we safely conclude from that isolation context alone?</legend>
       <div class="kc-options">
         <label class="kc-option">
-          <input type="radio" name="gc-kc-q2" value="a">
+          <input type="radio" name="gc-kc-q2" value="a" data-feedback="Incorrect: recovering a microbe from a material does not mean the microbe synthesizes that industrial product.">
           <span>HA60 manufactures commercial nano-hydroxyapatite at industrial scale.</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="gc-kc-q2" value="b">
+          <input type="radio" name="gc-kc-q2" value="b" data-feedback="Not quite: even closely related D. tsuruhatensis strains differ in assembled genome length (for example, MTQ3 at 6.27 Mb draft vs. HA60 at ~6.92 Mb).">
           <span>Every <em>D. tsuruhatensis</em> strain has a 6.92 Mb circular genome.</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="gc-kc-q2" value="c">
+          <input type="radio" name="gc-kc-q2" value="c" data-feedback="Correct: isolation source documents where a strain was found, whereas metabolic synthesis or degradation claims require direct experimental testing.">
           <span>Isolation context tells us where the strain was found and provides a reference genome, but does not by itself prove that HA60 makes or degrades the product.</span>
         </label>
       </div>
@@ -134,7 +134,7 @@ The table summarizes features reported in the genome announcements for strains M
         <summary>Reveal answer and explanation</summary>
         <div class="kc-explanation">
           <p><strong>Answer:</strong> Isolation context tells us where the strain was found and provides a reference genome, but does not by itself prove that HA60 makes or degrades the product.</p>
-          <p>Experimental testing — such as the gene-knockout siderophore assays performed by <a href="#gc-ref-guo">Guo et al. (2016)</a> on MTQ3 — is needed to confirm predicted functions beyond sequence reports (<a href="#gc-ref-wang">Wang et al., 2024</a>).</p>
+          <p>Experimental testing — such as the gene-knockout <a href="learn.html#term-siderophore">siderophore</a> assays performed by <a href="#gc-ref-guo">Guo et al. (2016)</a> on MTQ3 — is needed to confirm predicted functions beyond sequence reports (<a href="#gc-ref-wang">Wang et al., 2024</a>).</p>
         </div>
       </details>
     </fieldset>

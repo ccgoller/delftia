@@ -82,6 +82,14 @@
         verdict.append(strong);
         feedback.append(verdict);
 
+        const optionFeedback = selected.dataset.feedback || selectedOption?.dataset.feedback || '';
+        if (optionFeedback) {
+          const optionNote = document.createElement('p');
+          optionNote.className = 'kc-option-feedback';
+          optionNote.textContent = optionFeedback;
+          feedback.append(optionNote);
+        }
+
         if (explanation) {
           for (const child of explanation.childNodes) {
             feedback.append(child.cloneNode(true));
@@ -150,9 +158,129 @@
     }
   }
 
+  function initGlossary(container) {
+    const items = [...container.querySelectorAll('.glossary-item')];
+    if (!items.length) return;
+
+    const searchInput = container.querySelector('.glossary-search-input');
+    const filterButtons = [...container.querySelectorAll('[data-glossary-filter]')];
+    const expandAllBtn = container.querySelector('.glossary-expand-all');
+    const collapseAllBtn = container.querySelector('.glossary-collapse-all');
+    const statusEl = container.querySelector('.glossary-status');
+    const emptyEl = container.querySelector('.glossary-empty');
+    const resetBtn = container.querySelector('.glossary-reset-btn');
+    let activeCategory = 'all';
+
+    if (expandAllBtn) expandAllBtn.hidden = false;
+    if (collapseAllBtn) collapseAllBtn.hidden = false;
+
+    function syncFilterButtons() {
+      for (const button of filterButtons) {
+        const isCurrent = (button.dataset.glossaryFilter || 'all') === activeCategory;
+        button.classList.toggle('is-active', isCurrent);
+        button.setAttribute('aria-pressed', String(isCurrent));
+      }
+    }
+
+    function applyFilters() {
+      const terms = (searchInput?.value || '')
+        .trim()
+        .toLocaleLowerCase()
+        .split(/\s+/)
+        .filter(Boolean);
+      let visibleCount = 0;
+
+      for (const item of items) {
+        const categoryMatches = activeCategory === 'all' || item.dataset.category === activeCategory;
+        const searchable = `${item.textContent} ${item.dataset.keywords || ''}`.toLocaleLowerCase();
+        const searchMatches = terms.every(term => searchable.includes(term));
+        const visible = categoryMatches && searchMatches;
+        item.hidden = !visible;
+        if (visible) visibleCount++;
+      }
+
+      if (emptyEl) {
+        emptyEl.hidden = visibleCount > 0;
+      }
+
+      if (statusEl) {
+        if (visibleCount === 0) {
+          statusEl.textContent = `No glossary terms match your current filters (0 of ${items.length}).`;
+        } else if (visibleCount === items.length && activeCategory === 'all' && !terms.length) {
+          statusEl.textContent = `Showing all ${items.length} glossary terms.`;
+        } else {
+          statusEl.textContent = `Showing ${visibleCount} of ${items.length} glossary terms.`;
+        }
+      }
+    }
+
+    function resetFilters(focusSearch = false) {
+      if (searchInput) searchInput.value = '';
+      activeCategory = 'all';
+      syncFilterButtons();
+      applyFilters();
+      if (focusSearch && searchInput) searchInput.focus();
+    }
+
+    function openTargetFromHash(hash) {
+      if (!hash || !hash.startsWith('#term-')) return false;
+      const target = container.querySelector(`#${CSS.escape(hash.slice(1))}`);
+      if (!target || !target.classList.contains('glossary-item')) return false;
+      if (target.hidden) {
+        resetFilters(false);
+      }
+      target.open = true;
+      return true;
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+
+    for (const button of filterButtons) {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.glossaryFilter || 'all';
+        syncFilterButtons();
+        applyFilters();
+      });
+    }
+
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener('click', () => {
+        for (const item of items) {
+          if (!item.hidden) item.open = true;
+        }
+      });
+    }
+
+    if (collapseAllBtn) {
+      collapseAllBtn.addEventListener('click', () => {
+        for (const item of items) {
+          item.open = false;
+        }
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => resetFilters(true));
+    }
+
+    openTargetFromHash(window.location.hash);
+    window.addEventListener('hashchange', () => openTargetFromHash(window.location.hash));
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#term-"]');
+      if (link) {
+        openTargetFromHash(link.getAttribute('href'));
+      }
+    });
+  }
+
   function initAll() {
     for (const section of document.querySelectorAll('[data-knowledge-check]')) {
       initKnowledgeCheck(section);
+    }
+    for (const glossary of document.querySelectorAll('[data-glossary]')) {
+      initGlossary(glossary);
     }
   }
 

@@ -338,15 +338,15 @@ Today, *Delftia* species are detected across soil, freshwater, plant rhizosphere
       <legend class="kc-legend">1. How does delftibactin protect <em>Delftia acidovorans</em> from dissolved gold ions (Au³⁺)?</legend>
       <div class="kc-options">
         <label class="kc-option">
-          <input type="radio" name="home-kc-q1" value="a">
+          <input type="radio" name="home-kc-q1" value="a" data-feedback="Not quite: bacteria lack a membrane-bound nucleus and do not create gold atoms via nuclear reactions.">
           <span>It synthesizes brand-new gold atoms inside the bacterial nucleus.</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="home-kc-q1" value="b">
+          <input type="radio" name="home-kc-q1" value="b" data-feedback="Correct: delftibactin is secreted outside the cell to chelate and reduce toxic soluble Au³⁺ ions into harmless solid gold nanoparticles.">
           <span>It binds and reduces toxic dissolved gold ions into inert solid gold nanoparticles outside the cell.</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="home-kc-q1" value="c">
+          <input type="radio" name="home-kc-q1" value="c" data-feedback="Incorrect: gold is an element that cannot be turned into carbon dioxide, and delftibactin acts on dissolved gold ions rather than bulk electronics.">
           <span>It converts solid gold electronics directly into harmless carbon dioxide.</span>
         </label>
       </div>
@@ -358,7 +358,7 @@ Today, *Delftia* species are detected across soil, freshwater, plant rhizosphere
         <summary>Reveal answer and explanation</summary>
         <div class="kc-explanation">
           <p><strong>Answer:</strong> It binds and reduces toxic dissolved gold ions into inert solid gold nanoparticles outside the cell.</p>
-          <p>Delftibactin is a secreted nonribosomal peptide metallophore that detoxifies soluble gold by precipitating it as solid nanoparticles — gold changes form rather than being created from nothing (<a href="#discover-ref-gold">Johnston et al., 2013</a>; <a href="#ref-sai-2026">Sai et al., 2026</a>).</p>
+          <p><a href="learn.html#term-delftibactin">Delftibactin</a> is a secreted nonribosomal peptide metallophore that detoxifies soluble gold through extracellular <a href="learn.html#term-biomineralization">biomineralization</a> — gold changes form rather than being created from nothing (<a href="#discover-ref-gold">Johnston et al., 2013</a>; <a href="#ref-sai-2026">Sai et al., 2026</a>).</p>
         </div>
       </details>
     </fieldset>
@@ -367,15 +367,15 @@ Today, *Delftia* species are detected across soil, freshwater, plant rhizosphere
       <legend class="kc-legend">2. In campus citizen science sampling at NC State, where were the highest <em>Delftia</em> DNA counts most frequently detected?</legend>
       <div class="kc-options">
         <label class="kc-option">
-          <input type="radio" name="home-kc-q2" value="a">
+          <input type="radio" name="home-kc-q2" value="a" data-feedback="Incorrect: although D. acidovorans was studied in gold-bearing habitats, campus citizen scientists swabbed everyday built environments rather than mines.">
           <span>Only in deep underground gold mines</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="home-kc-q2" value="b">
+          <input type="radio" name="home-kc-q2" value="b" data-feedback="Not quite: soil and root environments can harbor Delftia, yet the highest target-gene counts in the campus survey came from wet indoor fixtures.">
           <span>Exclusively in dry outdoor soil</span>
         </label>
         <label class="kc-option">
-          <input type="radio" name="home-kc-q2" value="c">
+          <input type="radio" name="home-kc-q2" value="c" data-feedback="Correct: wet sink and drain biofilms repeatedly yielded the strongest Delftia qPCR signal across campus buildings.">
           <span>Swabs from indoor sinks and drains</span>
         </label>
       </div>
@@ -387,7 +387,7 @@ Today, *Delftia* species are detected across soil, freshwater, plant rhizosphere
         <summary>Reveal answer and explanation</summary>
         <div class="kc-explanation">
           <p><strong>Answer:</strong> Swabs from indoor sinks and drains.</p>
-          <p>In the NC State Wolfpack Citizen Science Challenge, 92.6% of matched samples had detectable <em>Delftia</em> target DNA, and the 20 samples with the highest counts came primarily from swabs of sinks and drains (<a href="#ref-riley-2020">Riley et al., 2020</a>).</p>
+          <p>In the NC State Wolfpack Citizen Science Challenge, 92.6% of matched samples had detectable <em>Delftia</em> target DNA, and the 20 samples with the highest counts came primarily from swabs of sinks and drains (<a href="#ref-riley-2020">Riley et al., 2020</a>; see also <a href="learn.html#glossary">Interactive Glossary</a>).</p>
         </div>
       </details>
     </fieldset>

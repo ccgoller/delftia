@@ -2477,6 +2477,11 @@ footer.footer .footer-items .nav-link {
   font-weight: 700;
 }
 
+.kc-option-feedback {
+  font-weight: 500;
+  margin: 0 0 0.55rem;
+}
+
 .kc-answer-key {
   margin-top: 0.9rem;
 }
@@ -2517,34 +2522,197 @@ footer.footer .footer-items .nav-link {
   color: var(--page-heading);
 }
 
-/* ---- Plain-language Glossary ------------------------------ */
+/* ---- Interactive Glossary --------------------------------- */
+.glossary-section {
+  max-width: 960px;
+  margin: 1.25rem auto 2rem;
+}
+
+.glossary-controls {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 100%;
+  min-width: 0;
+  padding: 1.15rem clamp(0.95rem, 2.5vw, 1.35rem);
+  margin-bottom: 1rem;
+  background: var(--page-bg-secondary);
+  border: 1px solid var(--page-border);
+  border-radius: var(--card-radius);
+}
+
+.glossary-search-row {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.glossary-search-label {
+  font-weight: 700;
+  color: var(--page-heading);
+}
+
+.glossary-search-input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 1.5px solid var(--page-border);
+  border-radius: 8px;
+  background: var(--page-surface);
+  color: var(--page-text);
+  font-size: 0.98rem;
+}
+
+.glossary-search-input::placeholder {
+  color: var(--page-text-secondary);
+  opacity: 0.9;
+}
+
+.glossary-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  min-width: 0;
+}
+
+.glossary-filter-group,
+.glossary-bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.glossary-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--page-border);
+  background: var(--page-surface);
+  color: var(--page-text);
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: normal;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.glossary-filter-btn:hover,
+.glossary-filter-btn:focus-visible {
+  background: var(--page-chip-bg);
+  color: var(--page-text);
+  border-color: var(--page-decoration);
+}
+
+.glossary-filter-btn.is-active {
+  background: #E39E3D;
+  color: #171717;
+  border-color: #C98627;
+  font-weight: 700;
+}
+
+.glossary-expand-all,
+.glossary-collapse-all,
+.glossary-reset-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.86rem;
+}
+
+.glossary-status {
+  margin: 0;
+  color: var(--page-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .glossary-list {
   display: grid;
   gap: 0.75rem;
-  margin: 1.25rem 0 2rem;
+  margin: 1rem 0 1.5rem;
+  min-width: 0;
 }
 
 .glossary-item {
+  max-width: 100%;
+  min-width: 0;
   background: var(--page-surface);
   border: 1px solid var(--page-border);
   border-left: 4px solid var(--page-decoration);
   border-radius: 8px;
   padding: 0.85rem 1.15rem;
+  overflow-wrap: break-word;
+}
+
+.glossary-item[hidden] {
+  display: none;
 }
 
 .glossary-item summary {
   font-weight: 700;
   color: var(--page-heading);
   cursor: pointer;
-  min-height: 36px;
+  min-height: 44px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  min-width: 0;
+}
+
+.glossary-term-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.glossary-badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--page-border);
+  background: var(--page-chip-bg);
+  color: var(--page-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: normal;
 }
 
 .glossary-item p {
   margin: 0.65rem 0 0;
   color: var(--page-text);
   line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.glossary-quiz-link {
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.glossary-empty {
+  padding: 1.25rem;
+  border: 1px dashed var(--page-border);
+  border-radius: 8px;
+  background: var(--page-surface);
+  text-align: center;
+}
+
+.glossary-empty p {
+  margin: 0 0 0.75rem;
+  color: var(--page-text);
 }
 
 html[data-reading-focus="true"] .kc-question {

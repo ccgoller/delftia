@@ -80,10 +80,12 @@ for (const { path, questionCount, firstCorrect, firstWrong } of quizPages) {
       await expect(firstQuestion.locator('.kc-feedback')).toContainText('Please select an answer option first.');
       await expectFeedbackContained(firstQuestion);
 
-      // Selecting a wrong answer shows incorrect verdict and cited explanation.
+      // Selecting a wrong answer shows incorrect verdict, option-specific feedback, and cited explanation.
       await firstQuestion.locator(`input[type="radio"][value="${firstWrong}"]`).check();
       await firstQuestion.getByRole('button', { name: 'Check answer' }).click();
       await expect(firstQuestion.locator('.kc-feedback')).toContainText('Not quite');
+      await expect(firstQuestion.locator('.kc-option-feedback')).toBeVisible();
+      expect((await firstQuestion.locator('.kc-option-feedback').textContent()).trim().length).toBeGreaterThan(10);
       await expect(firstQuestion.locator('.kc-feedback a')).toHaveCount(
         await firstQuestion.locator('.kc-explanation a').count()
       );
@@ -97,10 +99,12 @@ for (const { path, questionCount, firstCorrect, firstWrong } of quizPages) {
         .analyze();
       expect(axeResults.violations).toEqual([]);
 
-      // Selecting the correct answer updates verdict and score.
+      // Selecting the correct answer updates verdict, option feedback, and score.
       await firstQuestion.locator(`input[type="radio"][value="${firstCorrect}"]`).check();
       await firstQuestion.getByRole('button', { name: 'Check answer' }).click();
       await expect(firstQuestion.locator('.kc-feedback')).toContainText('Correct!');
+      await expect(firstQuestion.locator('.kc-option-feedback')).toBeVisible();
+      expect((await firstQuestion.locator('.kc-option-feedback').textContent()).trim().length).toBeGreaterThan(10);
       await expect(section.locator('.kc-score')).toContainText(`1 of ${questionCount} correct`);
       await expectFeedbackContained(firstQuestion);
 
@@ -120,6 +124,59 @@ for (const { path, questionCount, firstCorrect, firstWrong } of quizPages) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
   }
+}
+
+for (const theme of ['light', 'dark']) {
+  test(`interactive glossary supports search, topic filtering, expand/collapse, and hash deep-linking in ${theme} mode`, async ({ page }) => {
+    await page.addInitScript(value => localStorage.setItem('delftia-theme', value), theme);
+    await page.goto('/learn.html');
+
+    const glossary = page.locator('[data-glossary]');
+    const items = glossary.locator('.glossary-item');
+    const search = page.getByLabel('Filter glossary terms');
+    const status = glossary.locator('#glossary-status');
+
+    await expect(items).toHaveCount(10);
+    await expect(status).toContainText('Showing all 10 glossary terms.');
+
+    // Filter by topic
+    const genomicsBtn = glossary.getByRole('button', { name: 'Genomics & Bioinformatics' });
+    await genomicsBtn.click();
+    await expect(genomicsBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(glossary.locator('.glossary-item:visible')).toHaveCount(2);
+    await expect(status).toContainText('Showing 2 of 10 glossary terms.');
+
+    // Search within topic and clear to test empty state + reset
+    await search.fill('no-such-term');
+    await expect(glossary.locator('.glossary-item:visible')).toHaveCount(0);
+    await expect(glossary.locator('.glossary-empty')).toBeVisible();
+    await glossary.getByRole('button', { name: 'Reset glossary filters' }).click();
+    await expect(glossary.locator('.glossary-item:visible')).toHaveCount(10);
+    await expect(search).toHaveValue('');
+
+    // Search across categories & Expand/Collapse all
+    await search.fill('delftibactin');
+    await expect(glossary.locator('.glossary-item:visible')).toHaveCount(3);
+    await glossary.getByRole('button', { name: 'Expand all' }).click();
+    await expect(glossary.locator('#term-delftibactin')).toHaveAttribute('open', '');
+    await glossary.getByRole('button', { name: 'Collapse all' }).click();
+    await expect(glossary.locator('#term-delftibactin')).not.toHaveAttribute('open', '');
+
+    // Deep-link from hash resets hiding filters and opens target entry
+    await search.fill('pangenome');
+    await expect(glossary.locator('#term-biomineralization')).toBeHidden();
+    await page.goto('/learn.html#term-biomineralization');
+    await expect(glossary.locator('#term-biomineralization')).toBeVisible();
+    await expect(glossary.locator('#term-biomineralization')).toHaveAttribute('open', '');
+
+    const axeResults = await new AxeBuilder({ page })
+      .include('[data-glossary]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'])
+      .options({ rules: { 'target-size': { enabled: true } } })
+      .analyze();
+    expect(axeResults.violations).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
 }
 
 test('knowledge checks remain usable without JavaScript', async ({ browser }, testInfo) => {
