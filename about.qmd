@@ -85,7 +85,7 @@ These course-based undergraduate research experiences (CUREs) build practical sk
 
 <a href="news.html" class="btn-hero btn-primary-hero btn-hero--compact">See Student Work →</a>
 :::
-![Spot plate with *Delftia* colonies](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Spot plate showing Delftia bacterial colonies after 48 hours of growth" .spotlight-image}
+![Spot plate with *Delftia* colonies](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Spot plate showing Delftia bacterial colonies after 48 hours of growth" .spotlight-image loading="lazy" decoding="async"}
 :::
 
 ::: {.research-spotlight .reverse .research-spotlight--alt}

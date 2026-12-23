@@ -1,10 +1,12 @@
 <a class="skip-link" href="#quarto-document-content">Skip to main content</a>
 <script>
   // Quarto injects this include after the navbar. Move the skip link to the very
-  // start of <body> so it is the first Tab stop, and make its target focusable.
+  // start of the header landmark (or <body> if no header exists) so it is both
+  // contained in a landmark and the first Tab stop, and make its target focusable.
   (function() {
     const link = document.querySelector('a.skip-link');
-    if (link && document.body.firstChild !== link) document.body.insertBefore(link, document.body.firstChild);
+    const host = document.getElementById('quarto-header') || document.body;
+    if (link && host.firstChild !== link) host.insertBefore(link, host.firstChild);
     const main = document.getElementById('quarto-document-content');
     if (main && !main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
   })();
@@ -33,7 +35,9 @@
       document.documentElement.setAttribute('data-theme', theme);
       const button = document.querySelector('.theme-toggle');
       if (button) {
-        button.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+        const icon = theme === 'dark' ? '☀️' : '🌙';
+        const label = theme === 'dark' ? 'Light' : 'Dark';
+        button.innerHTML = `<span aria-hidden="true">${icon}</span> ${label}`;
         button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
       }
     }
@@ -285,3 +289,4 @@
     });
   })();
 </script>
+<script src="site-tools.js" defer></script>

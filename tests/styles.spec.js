@@ -8,6 +8,7 @@ const pages = ['index.html', 'about.html', 'news.html', 'references.html'];
 async function ready(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
+    document.querySelectorAll('img[loading="lazy"]').forEach(image => { image.loading = 'eager'; });
     await Promise.all([...document.images].map(image => image.decode().catch(() => {})));
   });
 }

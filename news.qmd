@@ -95,7 +95,7 @@ Course-based research experiences give students the opportunity to ask original 
 
 <a href="about.html#get-involved" class="btn-hero btn-primary-hero btn-hero--compact">Get Involved →</a>
 :::
-![Spot plate with *Delftia* colonies](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Spot plate showing Delftia bacterial colonies after 48 hours of growth" .spotlight-image}
+![Spot plate with *Delftia* colonies](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Spot plate showing Delftia bacterial colonies after 48 hours of growth" .spotlight-image loading="lazy" decoding="async"}
 :::
 
 ```{=html}

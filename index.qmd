@@ -232,7 +232,7 @@ Today, *Delftia* species are detected across soil, freshwater, plant rhizosphere
 <a href="references.html" class="btn-hero btn-primary-hero btn-hero--compact">View Publications →</a>
 :::
 
-![Colonies of *Delftia acidovorans* on agar](images/photo.jpg){fig-alt="Colonies of Delftia acidovorans growing on an agar plate" .spotlight-image}
+![Colonies of *Delftia acidovorans* on agar](images/photo.jpg){fig-alt="Colonies of Delftia acidovorans growing on an agar plate" .spotlight-image loading="lazy" decoding="async"}
 :::
 
 ---
@@ -292,14 +292,14 @@ Today, *Delftia* species are detected across soil, freshwater, plant rhizosphere
 
 ::: {.gallery-grid}
 ::: {.gallery-item}
-![Spot plate showing *Delftia* growth](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Laboratory spot plate showing Delftia colonies after 48 hours of growth"}
+![Spot plate showing *Delftia* growth](images/Spot_Plate_10ul_48hrs.jpg){fig-alt="Laboratory spot plate showing Delftia colonies after 48 hours of growth" loading="lazy" decoding="async"}
 
 **Spot Plate — 48 hrs**  
 *MB 360 course-based research*
 :::
 
 ::: {.gallery-item}
-![LSC 170 Microbial Superheroes](images/LSC-170-Goller-Microbial-Superheroes.jpg){fig-alt="LSC 170 Microbial Superheroes students analyzing Delftia publications"}
+![LSC 170 Microbial Superheroes](images/LSC-170-Goller-Microbial-Superheroes.jpg){fig-alt="LSC 170 Microbial Superheroes students analyzing Delftia publications" loading="lazy" decoding="async"}
 
 **LSC 170 — Microbial Superheroes**  
 *Publication analysis workshop*
