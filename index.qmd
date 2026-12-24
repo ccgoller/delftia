@@ -17,8 +17,8 @@ body-classes: home
     built environments, and power hands-on undergraduate research and citizen science.
   </p>
   <div class="hero-actions">
-    <a href="atlas.html" class="btn-hero btn-primary-hero">Launch Delftia Atlas</a>
-    <a href="#research-highlights" class="btn-hero btn-outline-hero">Explore Research</a>
+    <a href="atlas.html" class="btn-hero btn-outline-hero">Launch Delftia Atlas</a>
+    <a href="#research-highlights" class="btn-hero btn-primary-hero">Explore Research</a>
     <a href="about.html#get-involved" class="btn-hero btn-outline-hero">Get Involved</a>
   </div>
   <div class="hero-actions hero-actions--labs" role="group" aria-label="Interactive explorers and virtual labs">
