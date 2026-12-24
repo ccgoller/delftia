@@ -212,6 +212,57 @@ body-classes: home
     </div>
   </div>
 </section>
+
+<!-- ===== INTERACTIVE EXPLORERS & VIRTUAL LABS ===== -->
+<section id="interactive-labs" class="interactive-labs section-alt" aria-labelledby="interactive-labs-heading">
+  <div class="atlas-launcher-inner">
+    <div class="atlas-launcher-header">
+      <p class="atlas-eyebrow atlas-eyebrow--light">Interactive Apps · Cell, Lab &amp; Biofilm</p>
+      <h2 id="interactive-labs-heading" class="section-title">Interactive Explorers &amp; Virtual Labs</h2>
+      <p class="section-subtitle">
+        Explore <em>Delftia</em> cell structure, practice hands-on microbiology workflows, and investigate biofilm dynamics in interactive web apps.
+      </p>
+    </div>
+
+    <div class="card-grid card-grid--three">
+      <article class="feature-card">
+        <div class="card-icon" aria-hidden="true">🦠</div>
+        <h3>Delftia Cell Explorer</h3>
+        <p>
+          Explore the cellular anatomy, surface structures, and key biological features of
+          <em>Delftia acidovorans</em> in an interactive model.
+        </p>
+        <p class="card-section-link">
+          <a href="https://delftiacellexplorer.ai.studio" target="_blank" rel="noopener noreferrer">Open Cell Explorer <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="card-icon" aria-hidden="true">🧪</div>
+        <h3>Virtual Labs</h3>
+        <p>
+          Practice MB 360 laboratory concepts and experimental workflows in an interactive virtual lab
+          environment built for hands-on learning.
+        </p>
+        <p class="card-section-link">
+          <a href="https://mb360lab.ai.studio" target="_blank" rel="noopener noreferrer">Open Virtual Labs <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <div class="card-icon" aria-hidden="true">🧫</div>
+        <h3>Biofilm Explorer</h3>
+        <p>
+          Investigate how <em>Delftia</em> forms and persists within biofilms across metal-rich and
+          built environments.
+        </p>
+        <p class="card-section-link">
+          <a href="https://delftia-biofilm-lab.ai.studio" target="_blank" rel="noopener noreferrer">Open Biofilm Explorer <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
 ```
 
 ## What is *Delftia acidovorans*? {#about-delftia}

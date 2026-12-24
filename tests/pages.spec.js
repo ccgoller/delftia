@@ -255,3 +255,31 @@ test('homepage Atlas launcher links directly into Atlas chapters', async ({ page
   }
 });
 
+test('homepage and Labs menu link to Delftia Cell Explorer, Virtual Labs, and Biofilm Explorer', async ({ page }) => {
+  await page.goto('/index.html');
+  const expected = [
+    ['Delftia Cell Explorer', 'https://delftiacellexplorer.ai.studio'],
+    ['Virtual Labs', 'https://mb360lab.ai.studio'],
+    ['Biofilm Explorer', 'https://delftia-biofilm-lab.ai.studio'],
+  ];
+
+  // Homepage section
+  const labsSection = page.locator('#interactive-labs');
+  await expect(labsSection).toBeVisible();
+  for (const [name, href] of expected) {
+    await expect(labsSection.getByRole('heading', { level: 3, name })).toBeVisible();
+    await expect(labsSection.locator(`a[href^="${href}"]`)).toHaveCount(1);
+  }
+
+  // Primary navigation dropdown (desktop & mobile)
+  if (test.info().project.name === 'mobile') {
+    await page.locator('.navbar-toggler').click();
+  }
+  await page.locator('#quarto-header .dropdown-toggle', { hasText: 'Labs' }).click();
+  for (const [name, href] of expected) {
+    const item = page.locator('#quarto-header .dropdown-menu a.dropdown-item', { hasText: name });
+    await expect(item).toBeVisible();
+    await expect(item).toHaveAttribute('href', new RegExp(`^${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$`));
+  }
+});
+

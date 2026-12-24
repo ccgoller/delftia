@@ -397,7 +397,7 @@ body.home .hero-section,
   }
 }
 
-@media (min-width: 992px) and (max-width: 1219.98px) {
+@media (min-width: 992px) and (max-width: 1279.98px) {
   #quarto-header > nav.navbar {
     padding-left: 0.6rem;
     padding-right: 0.6rem;
@@ -431,6 +431,48 @@ body.home .hero-section,
     padding: 0.28rem 0.48rem;
     font-size: 0.76rem;
     min-height: 34px;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1079.98px) {
+  #quarto-header > nav.navbar {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+
+  #quarto-header .navbar-brand {
+    gap: 0.25rem;
+    font-size: 0.88rem;
+  }
+
+  #quarto-header .navbar-brand .navbar-logo {
+    height: 32px;
+    max-height: 32px;
+    padding: 2px 4px;
+  }
+
+  #quarto-header .navbar-nav {
+    gap: 0;
+  }
+
+  #quarto-header .nav-link {
+    padding: 0.36rem 0.28rem;
+    font-size: 0.79rem;
+  }
+
+  #quarto-header .quarto-navbar-tools {
+    margin-left: 0.2rem;
+  }
+
+  .display-controls {
+    gap: 0.2rem;
+  }
+
+  .theme-toggle,
+  .motion-toggle,
+  .reading-toggle {
+    padding: 0.24rem 0.36rem;
+    font-size: 0.72rem;
   }
 }
 
@@ -3738,4 +3780,21 @@ html[data-motion="full"][data-page-hidden] .atlas-toolbar::before {
   .back-to-top {
     display: none !important;
   }
+}
+
+.interactive-labs {
+  padding: 4rem 1.5rem;
+  border-top: 1px solid var(--page-border);
+  border-bottom: 1px solid var(--page-border);
+}
+
+.interactive-labs .feature-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.interactive-labs .feature-card .card-section-link {
+  margin-top: auto;
+  padding-top: 0.75rem;
 }

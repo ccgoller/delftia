@@ -30,6 +30,14 @@ website:
     right:
       - href: atlas.qmd
         text: Atlas
+      - text: Labs
+        menu:
+          - text: Delftia Cell Explorer
+            href: "https://delftiacellexplorer.ai.studio"
+          - text: Virtual Labs
+            href: "https://mb360lab.ai.studio"
+          - text: Biofilm Explorer
+            href: "https://delftia-biofilm-lab.ai.studio"
       - href: learn.qmd
         text: Learn
       - text: Research
