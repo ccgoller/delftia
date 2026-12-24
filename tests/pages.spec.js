@@ -263,6 +263,15 @@ test('homepage and Labs menu link to Delftia Cell Explorer, Virtual Labs, and Bi
     ['Biofilm Explorer', 'https://delftia-biofilm-lab.ai.studio'],
   ];
 
+  // Hero eyebrow and lab buttons
+  const hero = page.locator('.hero-section');
+  await expect(hero.locator('.hero-eyebrow')).toContainText('Delftia spp.');
+  for (const [name, href] of expected) {
+    const heroBtn = hero.locator(`.hero-actions--labs a[href^="${href}"]`);
+    await expect(heroBtn).toHaveCount(1);
+    await expect(heroBtn).toContainText(name);
+  }
+
   // Homepage section
   const labsSection = page.locator('#interactive-labs');
   await expect(labsSection).toBeVisible();

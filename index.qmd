@@ -9,17 +9,22 @@ body-classes: home
 ```{=html}
 <!-- ===== HERO ===== -->
 <section class="hero-section" aria-labelledby="hero-heading">
-  <p class="hero-eyebrow">Delftia acidovorans · Interactive Field Guide &amp; Research Hub</p>
+  <p class="hero-eyebrow"><span class="hero-taxon"><em>Delftia</em> spp.</span> · Interactive Field Guide &amp; Research Hub</p>
   <h1 id="hero-heading">The Delftia Project</h1>
   <p class="hero-subtitle">
-    Exploring the biology of <em>Delftia acidovorans</em> — a remarkable Gram-negative
-    bacterium whose characterized strains biomineralize gold, persist in metal-rich and
+    Exploring the biology of <em>Delftia</em> spp. — remarkable Gram-negative
+    bacteria whose characterized strains biomineralize gold, persist in metal-rich and
     built environments, and power hands-on undergraduate research and citizen science.
   </p>
   <div class="hero-actions">
     <a href="atlas.html" class="btn-hero btn-primary-hero">Launch Delftia Atlas</a>
     <a href="#research-highlights" class="btn-hero btn-outline-hero">Explore Research</a>
     <a href="about.html#get-involved" class="btn-hero btn-outline-hero">Get Involved</a>
+  </div>
+  <div class="hero-actions hero-actions--labs" role="group" aria-label="Interactive explorers and virtual labs">
+    <a href="https://delftiacellexplorer.ai.studio" class="btn-hero btn-outline-hero btn-hero--compact" target="_blank" rel="noopener noreferrer">Delftia Cell Explorer <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+    <a href="https://mb360lab.ai.studio" class="btn-hero btn-outline-hero btn-hero--compact" target="_blank" rel="noopener noreferrer">Virtual Labs <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+    <a href="https://delftia-biofilm-lab.ai.studio" class="btn-hero btn-outline-hero btn-hero--compact" target="_blank" rel="noopener noreferrer">Biofilm Explorer <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
   </div>
 </section>
 

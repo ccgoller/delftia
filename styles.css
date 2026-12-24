@@ -3798,3 +3798,17 @@ html[data-motion="full"][data-page-hidden] .atlas-toolbar::before {
   margin-top: auto;
   padding-top: 0.75rem;
 }
+
+.hero-eyebrow .hero-taxon {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 0.88rem;
+}
+
+.hero-actions--labs {
+  margin-top: 0.5rem;
+}
+
+.hero-actions--labs .btn-hero--compact {
+  gap: 0.3rem;
+}
