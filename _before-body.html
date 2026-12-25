@@ -156,6 +156,27 @@
         }
       }
 
+      // External links in navbar dropdowns (e.g. Labs menu) should match the
+      // homepage cards and hero buttons: open in a new tab with a clear cue.
+      for (const link of header.querySelectorAll('.dropdown-menu a.dropdown-item[href]')) {
+        try {
+          const parsed = new URL(link.href, window.location.href);
+          if (parsed.origin !== window.location.origin && !link.hasAttribute('target')) {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+            const arrow = document.createElement('span');
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = ' ↗';
+            const hint = document.createElement('span');
+            hint.className = 'visually-hidden';
+            hint.textContent = ' (opens in a new tab)';
+            link.append(arrow, hint);
+          }
+        } catch {
+          // Ignore malformed URLs.
+        }
+      }
+
       const navCollapse = header.querySelector('#navbarCollapse');
       const navToggler = header.querySelector('.navbar-toggler');
       if (navCollapse && navToggler) {

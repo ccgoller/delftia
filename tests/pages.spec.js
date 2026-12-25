@@ -289,6 +289,9 @@ test('homepage and Labs menu link to Delftia Cell Explorer, Virtual Labs, and Bi
     const item = page.locator('#quarto-header .dropdown-menu a.dropdown-item', { hasText: name });
     await expect(item).toBeVisible();
     await expect(item).toHaveAttribute('href', new RegExp(`^${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$`));
+    await expect(item).toHaveAttribute('target', '_blank');
+    await expect(item).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(item).toContainText('(opens in a new tab)');
   }
 });
 

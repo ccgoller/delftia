@@ -1,7 +1,7 @@
 ---
 title: ""
 pagetitle: "The Delftia Project"
-description: "Explore the biology, genomics, gold biomineralization, and educational citizen science of Delftia acidovorans through NC State's Delftia Project."
+description: "Explore the biology, genomics, gold biomineralization, and educational citizen science of Delftia spp. through NC State's Delftia Project."
 page-layout: full
 body-classes: home
 ---
