@@ -143,6 +143,118 @@ Whether you are a student, educator, or curious community member, there are seve
 Explore our [publications](references.qmd), [Delftia Atlas](atlas.qmd), or [NC State Department of Biological Sciences profile](https://bio.sciences.ncsu.edu/people/ccgoller/).
 :::
 
+---
+
+## Contact Information {#contact}
+
+```{=html}
+<div class="card-grid about-meta-grid">
+  <div class="feature-card about-info-card">
+    <div class="card-icon" aria-hidden="true">📬</div>
+    <h3>Project Lead</h3>
+    <p>
+      <strong>Dr. Carlos C. Goller</strong><br>
+      Teaching Professor &amp; Principal Investigator<br>
+      Department of Biological Sciences<br>
+      North Carolina State University, Raleigh, NC
+    </p>
+    <p class="card-section-link">
+      <a href="https://bio.sciences.ncsu.edu/people/ccgoller/" target="_blank" rel="noopener noreferrer">NC State faculty profile <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+    </p>
+  </div>
+  <div class="feature-card about-info-card">
+    <div class="card-icon" aria-hidden="true">💬</div>
+    <h3>Questions, Feedback &amp; Corrections</h3>
+    <p>
+      For inquiries about collaboration, teaching resources, or undergraduate research,
+      reach out via Dr. Goller’s NC State faculty profile. To report a bug, suggest a
+      correction, or contribute content, open an issue on GitHub.
+    </p>
+    <p class="card-section-link">
+      <a href="https://github.com/ccgoller/delftia/issues" target="_blank" rel="noopener noreferrer">Open a GitHub issue <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+    </p>
+  </div>
+</div>
+```
+
+---
+
+## Open License {#license}
+
+```{=html}
+<div class="feature-card about-info-card about-license-card">
+  <div class="about-license-header">
+    <span class="cc-badge" aria-hidden="true">CC BY 4.0</span>
+    <p class="about-license-title"><strong>Creative Commons Attribution 4.0 International</strong></p>
+  </div>
+  <p>
+    Unless otherwise noted, original text, educational guides, and curated project materials on
+    <strong>The Delftia Project</strong> (<a href="https://delftia.org/">delftia.org</a>) are
+    licensed under a
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International License (CC BY 4.0) <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>.
+  </p>
+  <p>
+    You are free to <strong>share</strong> (copy and redistribute) and <strong>adapt</strong>
+    (remix, transform, and build upon) the material for any purpose — including in classrooms,
+    workshops, and research — provided you give appropriate credit, link to the license, and
+    indicate if changes were made.
+  </p>
+  <p class="about-license-note">
+    <em>Exceptions:</em> Cited peer-reviewed publications, third-party photographs or graphics,
+    external databases (e.g., NCBI), and linked web applications retain their own stated
+    copyrights and licenses. Website source code is available in the
+    <a href="https://github.com/ccgoller/delftia" target="_blank" rel="noopener noreferrer">GitHub repository <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>.
+  </p>
+</div>
+```
+
+---
+
+## Suggested Citation {#citation}
+
+When referencing this website or its educational resources in teaching materials, reports, or publications, please use the following citation:
+
+```{=html}
+<div class="citation-box" role="region" aria-labelledby="citation-text-label">
+  <p id="citation-text-label" class="citation-label">General / APA-style citation</p>
+  <blockquote id="delftia-citation-text" class="citation-text">
+    Goller, C. C., &amp; The Delftia Project Contributors. (2026). <em>The Delftia Project: Exploring the biology and applications of Delftia spp.</em> North Carolina State University. https://delftia.org/
+  </blockquote>
+  <div class="citation-actions">
+    <button type="button" class="btn btn-primary citation-copy-btn" data-copy-target="delftia-citation-text" hidden>Copy citation</button>
+    <span class="citation-copy-status" role="status" aria-live="polite"></span>
+  </div>
+  <details class="citation-bibtex">
+    <summary>View BibTeX entry</summary>
+    <pre tabindex="0"><code id="delftia-bibtex-text">@misc{delftiaproject2026,
+  author       = {Goller, Carlos C. and {The Delftia Project Contributors}},
+  title        = {The Delftia Project: Exploring the biology and applications of {Delftia} spp.},
+  year         = {2026},
+  howpublished = {North Carolina State University},
+  url          = {https://delftia.org/},
+  note         = {Licensed under CC BY 4.0}
+}</code></pre>
+  </details>
+</div>
+<script>
+  (function () {
+    const btn = document.querySelector('.citation-copy-btn');
+    const status = document.querySelector('.citation-copy-status');
+    const target = document.getElementById('delftia-citation-text');
+    if (!btn || !target || !navigator.clipboard) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      const text = target.textContent.replace(/\s+/g, ' ').trim();
+      navigator.clipboard.writeText(text).then(function () {
+        if (status) status.textContent = 'Citation copied to clipboard.';
+      }).catch(function () {
+        if (status) status.textContent = 'Could not copy automatically. Please select and copy the citation text.';
+      });
+    });
+  })();
+</script>
+```
+
 ```{=html}
 <section class="site-sources" aria-labelledby="about-sources-heading">
   <h2 id="about-sources-heading">Sources Cited on This Page</h2>
