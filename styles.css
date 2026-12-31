@@ -3933,3 +3933,37 @@ html[data-motion="full"][data-page-hidden] .atlas-toolbar::before {
     border: 2px solid CanvasText;
   }
 }
+
+/* ---- Keyboard tips & short-viewport navigation ------------- */
+.keyboard-tips ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.keyboard-tips li + li {
+  margin-top: 0.5rem;
+}
+
+.keyboard-tips kbd {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.85em;
+}
+
+/* Keep the expanded mobile menu inside the viewport so it never hides page content or becomes unreachable. */
+@media (max-width: 991.98px) {
+  #quarto-header .navbar-collapse.show,
+  #quarto-header .navbar-collapse.collapsing {
+    max-height: calc(100vh - 11rem);
+    overflow-y: auto;
+  }
+
+  #quarto-header .navbar-collapse .dropdown-menu {
+    position: static;
+    float: none;
+    width: 100%;
+  }
+}

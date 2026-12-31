@@ -179,6 +179,22 @@ Explore our [publications](references.qmd), [Delftia Atlas](atlas.qmd), or [NC S
 
 ---
 
+## Keyboard Navigation Tips {#keyboard-tips}
+
+```{=html}
+<div class="feature-card about-info-card keyboard-tips">
+  <ul>
+    <li><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> moves forward and backward through links and controls. The first stop is <strong>Skip to main content</strong>.</li>
+    <li><kbd>Enter</kbd> or <kbd>Space</kbd> opens the <strong>Labs</strong> and <strong>Research</strong> menus; <kbd>↑</kbd> / <kbd>↓</kbd> move between menu items and <kbd>Esc</kbd> closes the menu and returns focus to its button.</li>
+    <li>On small screens, use the menu button to open navigation; <kbd>Esc</kbd> closes it.</li>
+    <li><kbd>Enter</kbd> or <kbd>Space</kbd> toggles the <strong>Dark/Light</strong>, <strong>Motion</strong>, and <strong>Reading focus</strong> display buttons.</li>
+    <li>Glossary terms and answer keys are expandable with <kbd>Enter</kbd> or <kbd>Space</kbd>; quiz options use the arrow keys.</li>
+  </ul>
+</div>
+```
+
+---
+
 ## Open License {#license}
 
 ```{=html}
