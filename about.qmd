@@ -160,6 +160,8 @@ Explore our [publications](references.qmd), [Delftia Atlas](atlas.qmd), or [NC S
     </p>
     <p class="card-section-link">
       <a href="https://bio.sciences.ncsu.edu/people/ccgoller/" target="_blank" rel="noopener noreferrer">NC State faculty profile <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      &nbsp;·&nbsp;
+      <a href="https://ccgoller.github.io/ccg/" target="_blank" rel="noopener noreferrer">Personal website <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
     </p>
   </div>
   <div class="feature-card about-info-card">
